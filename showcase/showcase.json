@@ -3,7 +3,7 @@
   "title": "Murmell: invisible watermark localisation",
   "tagline": "Find the parts of an edited image that still carry an invisible provenance watermark.",
   "problem": "An image may still carry bits of a watermark after splicing, inpainting, or cropping.",
-  "approach": "Decode TrustMark, then localise cells in the decoded view with a decoder-initialised U-Net.",
+  "approach": "Turn the local bit logits of the TrustMark, WAM and PixelSeal decoders into evidence maps and fuse them with a U-Net.",
   "stack": [
     "Python",
     "PyTorch",
@@ -26,14 +26,20 @@
   ],
   "results": [
     {
-      "label": "Task 1: known-message TrustMark mIoU (hard / held-out)",
-      "value": "0.6257 / 0.4093",
+      "label": "Task 1: blind mIoU on unseen photos, TrustMark + WAM + PixelSeal pooled",
+      "value": "0.5960 [0.5622, 0.6321] vs 0.5172 (Evidence head)",
       "command": "See benchmarks/README.md",
-      "setup": "Three seeds, 128 px, Intel(R) Xeon(R) Processor, 8 threads"
+      "setup": "One model, three seeds, 450 held-out scenes, 128 px, bootstrap 95% interval"
+    },
+    {
+      "label": "Task 1: unknown-message decode acceptance on held-out (full frame / with local windows)",
+      "value": "4/60 / 13/60",
+      "command": "make weights",
+      "setup": "Gates fit on dev; held-out false accepts: 1"
     },
     {
       "label": "Task 1: U-Net latency (PyTorch / ONNX Runtime)",
-      "value": "81.27 / 16.26 ms per image",
+      "value": "21.62 / 9.99 ms per image",
       "command": "See benchmarks/README.md",
       "setup": "Batch 1, 128 px, Intel(R) Xeon(R) Processor, 8 threads"
     },
@@ -51,7 +57,8 @@
     }
   ],
   "limits": [
-    "The benchmark knows the embedded message; the product abstains if global decoding is not confident.",
+    "The product ships the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
+    "Full frames with small holes are the weakest regime on TrustMark and PixelSeal.",
     "An empty mask does not establish that a watermark is absent.",
     "Tasks 2 and 3 simulate their competition settings."
   ],

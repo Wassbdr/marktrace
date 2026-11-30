@@ -28,5 +28,5 @@ print(result.regime)
 ```
 
 Open `python task1_watermark_localisation/app.py` at <http://127.0.0.1:7860> to see the overlay.
-Use `murmell-export detector.onnx` to export the U-Net, not the decoder, confidence gate or box search.
+Use `murmell-export detector.onnx` to export the U-Net, not the decoder, confidence gate or window search.
 See the [model card](model_card.md) for the mask format and known failure modes.

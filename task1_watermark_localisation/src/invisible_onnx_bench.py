@@ -12,12 +12,11 @@ import onnxruntime as ort
 import torch
 from numpy.typing import NDArray
 from torch import Tensor
+from torch.nn import functional as F
 
 from murmell.invisible_model import ResNetUnet
 from murmell.onnx import ProbabilityMask, export_mask_model
 from murmell.provenance import DEFAULT_WEIGHTS
-
-from .invisible_bench import Corpus, input_tensor
 
 
 def milliseconds(run: Callable[[Tensor], NDArray], sample: Tensor, repeats: int = 50) -> float:
@@ -58,8 +57,9 @@ def main() -> None:
         return session.run(["probability"], {"rgb": image.numpy()})[0]
 
     with np.load(args.corpus) as data:
-        corpus = Corpus(data["images"], data["masks"], data["messages"])
-    inputs = (input_tensor(corpus, resolution).float() / 255).contiguous()
+        images = torch.from_numpy(data["images"][:60]).permute(0, 3, 1, 2).float() / 255
+    inputs = F.interpolate(images, size=(resolution, resolution), mode="bilinear", align_corners=False,
+                           antialias=True).contiguous()
     error = max(float(np.abs(torch_probs(image) - onnx_probs(image)).max()) for image in inputs.split(1))
     hardware = next(row.partition(":")[2].strip() for row in Path("/proc/cpuinfo").read_text().splitlines()
                     if row.startswith("model name"))

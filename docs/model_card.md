@@ -8,37 +8,36 @@ uses a 128 px RGB input and a ResNet-50 U-Net initialized from the official Trus
 
 ## Data and measurement
 
-The public [measurement protocol and tables](../benchmarks/results.md) separate the hard and held-out
-splits and report both mIoU and foreground IoU. The main corpus has 1,500 training images,
-48 calibration images and 60 images per test split. Each split is balanced across full frames with
-holes, rectangular pastes and irregular pastes. The held-out generator varies the photos and edit ranges.
+The public [protocol and tables](../benchmarks/results.md) use 266 CC0 photos from Wikimedia Commons, split
+into 152 training, 38 dev and 76 held-out photos. The product U-Net is trained on 1,200 TrustMark scenes;
+dev, hard and held-out have 150 scenes each, balanced across full frames with holes, rectangular pastes and
+irregular pastes. [Sources and licences](../benchmarks/invisible-sources.md) list the photo manifest and the
+official MIT model terms. No competition photos or messages were used.
 
-[Sources and licences](../benchmarks/invisible-sources.md) list the CC0 and public-domain photos and
-the official MIT model terms. No competition photos or messages were used.
-
-| Seed-0 known-message recipe | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| U-Net with calibrated global regime | 0.6200 | 0.5993 | 0.3884 | 0.2109 |
-| U-Net with bounded box search and MobileSAM | 0.6259 | 0.6124 | 0.4227 | 0.2703 |
-
-The first row uses the mask recipe chosen for the product. Neither row measures the product's
-unknown-message accuracy; both give the decoder the original message for scoring agreement.
+The headline benchmark model (one U-Net fused with decoder evidence for TrustMark, WAM and PixelSeal,
+0.5960 held-out mIoU) is not the packaged product. The product keeps the TrustMark decoder U-Net, which scores
+0.3612 held-out mIoU [0.3263, 0.3971] on its own over three seeds.
 
 ## Confidence and failures
 
-The product globally decodes a BCH message and checks calibrated soft agreement with its reconstructed
-bits. If decoding fails or the confidence is below the threshold, it reports `no confident decode`
-and returns an empty mask without running the U-Net. The threshold is selected on separate synthetic
-marked and clean calibration scenes, not on the scored test splits. For the known-message benchmark,
-agreement uses the original message, and low global agreement can still trigger a local search.
-At the fitted 0.28 confidence threshold, 14 of 48 marked calibration scenes yielded the correct
-message and none of 48 clean scenes passed. These are calibration counts, not test accuracy.
+The product decodes a BCH message from the full frame and checks soft agreement with its re-encoded bits.
+Below the gate it decodes crops around the U-Net mask and on a fixed grid of 142 windows, and uses the best
+valid crop as the mask if it passes a second gate. Otherwise it reports `no confident decode` and returns an
+empty mask. Each gate sits halfway between the highest false decode and the lowest correct decode above it on
+60 marked and 60 unmarked dev scenes: 0.55 for the full frame and 0.78 for crops.
 
-Small splices may not decode globally even when a region carries the mark. Crop, resize and JPEG
-may weaken the signal. Box masks can include pixels outside irregular pastes, and thresholded
-probabilities can miss edit holes. The generator labels where the mark was applied, not exactly where
-every bit remains recoverable. The four source photos and TrustMark Q setup do not establish accuracy
-on arbitrary photographs or other watermark decoders.
+| Split | Decoding | Correct accepts | False accepts | Recall | Precision |
+|---|---|---:|---:|---:|---:|
+| Hard | Full frame | 17/60 | 0 | 0.283 | 1.000 |
+| Hard | Full frame, then local windows | 19/60 | 0 | 0.317 | 1.000 |
+| Held-out | Full frame | 4/60 | 0 | 0.067 | 1.000 |
+| Held-out | Full frame, then local windows | 13/60 | 1 | 0.217 | 0.929 |
+
+A false accept is a wrong message or any message from an unmarked scene. Most marked scenes are still
+rejected: small pastes rarely yield a valid BCH decode after crop, resize and JPEG.
+A local accept returns the decoded crop as a box, which can include cells outside an irregular paste.
+The generator labels where the mark was applied, not where every bit remains recoverable. Synthetic edits of
+266 photos with TrustMark Q do not establish accuracy on arbitrary photographs or other decoders.
 
 On very wide or tall inputs, TrustMark Q's official preprocessing decodes a central region rather than
 the whole image. If that decode is confident, the product localises within the decoded region and
@@ -50,21 +49,13 @@ that the predicted mask can miss.
 
 Run `make weights` to rebuild the seed-0 detector and its calibration card. The checkpoint
 is stored outside the package under `~/.cache/murmell/`. The reference checkpoint is 97,405,542 bytes,
-with SHA-256 `15ca4f20bd244da31e4a84b39169e6fa9e790443bf19244bd764a1f699e88ac8`.
+with SHA-256 `05091731bd4df683faf6840716b74067c32fbe6fea1d9451295899c2231937f1`.
 The command records the digest in the calibration card. Do not use weights from an untrusted source.
 
 `murmell-export detector.onnx` exports just the U-Net and its RGB normalization and sigmoid.
 The graph takes float32 NCHW RGB in `[0, 1]` with a dynamic batch axis and emits cell probabilities.
-Decoder, gate, box search and overlay run outside the graph.
+Decoder, gates, window search and overlay run outside the graph.
 
-The U-Net was timed on an Intel Xeon CPU with 8 threads, batch 1 at 128 px. Each number is the median
-of 50 forwards after five warm-up calls. It includes input normalization and sigmoid, but excludes
-file I/O, resizing, global decoding, and post-processing.
-
-| Runtime | ms/image |
-|---|---:|
-| PyTorch 2.5.1+cpu | 81.27 |
-| ONNX Runtime 1.20.1 | 16.26 |
-
-Maximum absolute difference across the 60 hard-set probability maps was `2.1457672119140625e-06`.
-The product uses the calibration-selected regime-only mask, not the benchmark's MobileSAM chain.
+The U-Net was timed on an Intel Xeon CPU with 8 threads, batch 1 at 128 px, including input normalization
+and sigmoid but not file I/O, decoding or the window search: 21.62 ms per image in PyTorch 2.5.1+cpu and
+9.99 ms in ONNX Runtime 1.20.1. Maximum absolute difference over 60 hard-set probability maps was 2.4e-07.

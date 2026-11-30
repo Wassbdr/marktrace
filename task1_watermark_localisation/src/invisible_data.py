@@ -1,18 +1,22 @@
-"""Seeded invisible-watermark edits on public-domain and CC0 photographs."""
+"""Seeded invisible-watermark edits on the CC0 photo pool listed in benchmarks/photos.csv."""
 
+import csv
 import io
-from dataclasses import dataclass
+import os
+from dataclasses import dataclass, replace
 from functools import lru_cache
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
 from numpy.typing import NDArray
 from PIL import Image, ImageDraw
-from skimage import data
 
 SIZE = 512
 CELLS = 128
 REGIMES = ("holes", "rectangle", "object")
+MANIFEST = Path(__file__).resolve().parents[2] / "benchmarks" / "photos.csv"
+PHOTO_ROOT = Path(os.environ.get("MURMELL_PHOTOS", Path(__file__).resolve().parents[1] / "work" / "photos"))
 
 
 class Embedder(Protocol):
@@ -24,7 +28,7 @@ class Embedder(Protocol):
 
 @dataclass(frozen=True)
 class EditConfig:
-    photos: tuple[str, ...]
+    pool: str
     jpeg: tuple[int, int]
     crop: tuple[int, int]
     patch: tuple[int, int]
@@ -32,8 +36,9 @@ class EditConfig:
     resample: tuple[int, int]
 
 
-MAIN = EditConfig(("grass", "hubble_deep_field"), (89, 99), (0, 30), (92, 168), (6, 9), (440, 513))
-HELD_OUT = EditConfig(("gravel", "brick"), (69, 89), (35, 73), (172, 235), (10, 15), (320, 440))
+MAIN = EditConfig("train", (89, 99), (0, 30), (92, 168), (6, 9), (440, 513))
+DEV = replace(MAIN, pool="dev")
+HELD_OUT = EditConfig("held-out", (69, 89), (35, 73), (172, 235), (10, 15), (320, 440))
 
 
 @dataclass(frozen=True)
@@ -52,8 +57,18 @@ class InvisibleScene:
 
 
 @lru_cache
+def pool(split: str) -> tuple[str, ...]:
+    with MANIFEST.open(newline="") as handle:
+        return tuple(row["id"] for row in csv.DictReader(handle) if row["split"] == split)
+
+
+@lru_cache(maxsize=None)
 def photo(name: str) -> Image.Image:
-    return Image.fromarray(getattr(data, name)()).convert("RGB")
+    path = PHOTO_ROOT / f"{name}.jpg"
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing {path}. Run `python benchmarks/fetch_photos.py` from the repository root.")
+    with Image.open(path) as image:
+        return image.convert("RGB")
 
 
 def photo_crop(source: Image.Image, size: int, rng: np.random.Generator) -> Image.Image:
@@ -85,7 +100,7 @@ def make_invisible_scene(
 ) -> InvisibleScene:
     rng = np.random.default_rng(np.random.SeedSequence((seed, index)))
     regime = REGIMES[index % len(REGIMES)]
-    name, donor_name = rng.permutation(config.photos)[:2]
+    name, donor_name = rng.choice(pool(config.pool), 2, replace=False)
     clean = photo_crop(photo(name), SIZE, rng)
     message = rng.integers(0, 2, embedder.bits, dtype=np.uint8)
     support = Image.new("L", clean.size, color=255 if regime == "holes" else 0)

@@ -13,7 +13,7 @@ from PIL import Image
 from torch import nn
 
 from murmell.invisible_model import ResNetUnet
-from murmell.localize import CELLS, Box, Decoder, search_box, select_mask
+from murmell.localize import CELLS, Box, BoxMatch, Decoder, crop_cells, probe_boxes, search_box, select_mask
 from murmell.trustmark import TrustMarkAdapter
 
 DEFAULT_WEIGHTS = Path.home() / ".cache" / "murmell" / "trustmark.pt"
@@ -21,6 +21,8 @@ DEFAULT_WEIGHTS = Path.home() / ".cache" / "murmell" / "trustmark.pt"
 
 class RecoveringDecoder(Decoder, Protocol):
     def recover(self, image: Image.Image) -> tuple[NDArray[np.uint8], float] | None: ...
+
+    def recover_all(self, images: list[Image.Image]) -> list[tuple[NDArray[np.uint8], float] | None]: ...
 
 
 @dataclass(frozen=True)
@@ -31,6 +33,7 @@ class Gates:
     small_threshold: float
     box_gate: float
     snap_gate: float
+    local_confidence: float = 1.01
 
 
 @dataclass(frozen=True)
@@ -56,6 +59,28 @@ class Family:
         return self.model(tensor).sigmoid()[0].numpy()
 
 
+GRID = ((32, 12), (48, 16), (64, 16))  # window edge and stride in cells
+
+
+def grid_boxes() -> list[Box]:
+    return [(x, y, x + edge, y + edge) for edge, stride in GRID
+            for y in range(0, CELLS - edge + 1, stride) for x in range(0, CELLS - edge + 1, stride)]
+
+
+def recover_local(
+    decoder: RecoveringDecoder, image: Image.Image, probability: NDArray[np.float32], budget: int = 16,
+    batch_size: int = 32,
+) -> tuple[NDArray[np.uint8], float, Box] | None:
+    """Decode crops around the predicted mask and on a fixed grid; keep the valid message with the highest agreement."""
+    boxes = list(dict.fromkeys(probe_boxes(probability)[:budget] + grid_boxes()))
+    found = []
+    for start in range(0, len(boxes), batch_size):
+        batch = boxes[start:start + batch_size]
+        found += [(message[0], message[1], box) for box, message in
+                  zip(batch, decoder.recover_all([crop_cells(image, box) for box in batch])) if message is not None]
+    return max(found, key=lambda match: match[1]) if found else None
+
+
 class ProvenanceDetector:
     def __init__(self, families: Mapping[str, Family]) -> None:
         self.families = dict(families)
@@ -74,6 +99,23 @@ class ProvenanceDetector:
         family = Family(model, decoder, Gates(**card["gates"]), int(card["resolution"]), decoder.decoded_region)
         return cls({"trustmark": family})
 
+    def predict_local(self, rgb: Image.Image, method: str) -> Localisation:
+        """Without a confident full-frame decode, accept a message read from a crop and return that crop as the mask."""
+        best: tuple[float, str, Box] | None = None
+        for name, family in self.families.items():
+            if (method != "auto" and method != name) or family.gates.local_confidence > 1:
+                continue
+            match = recover_local(family.decoder, rgb, family.probabilities(rgb))
+            if match is not None and match[1] >= family.gates.local_confidence and (
+                    best is None or match[1] - family.gates.local_confidence > best[0]):
+                best = match[1] - family.gates.local_confidence, name, match[2]
+        if best is None:
+            return Localisation(Image.new("L", (CELLS, CELLS)), None, "no confident decode", None)
+        margin, name, box = best
+        mask = BoxMatch(box, 1.0, 1.0).mask()
+        return Localisation(Image.fromarray(mask.astype(np.uint8) * 255), name, "local region",
+                            margin + self.families[name].gates.local_confidence)
+
     def predict(self, image: Image.Image, method: str = "auto") -> Localisation:
         if method != "auto" and method not in self.families:
             raise ValueError(f"Unsupported method {method!r}. Available methods: {', '.join(self.families)} or auto.")
@@ -86,7 +128,7 @@ class ProvenanceDetector:
             if recovered is not None and recovered[1] >= family.gates.confidence:
                 candidates.append((name, family, recovered[0], recovered[1]))
         if not candidates:
-            return Localisation(Image.new("L", (CELLS, CELLS)), None, "no confident decode", None)
+            return self.predict_local(rgb, method)
         name, family, message, agreement = max(candidates, key=lambda x: x[3] - x[1].gates.confidence)
         gates = family.gates
         region = family.decoded_region(rgb) if family.decoded_region is not None else None

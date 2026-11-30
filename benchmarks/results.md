@@ -1,92 +1,126 @@
 # Invisible watermark localisation on CPU
 
-The public run uses licensed photos and the true embedded message, not competition data. See the [sources and licences](invisible-sources.md) and [benchmark commands](README.md).
+Blind setting: no method receives the embedded message. Photos are CC0 from Wikimedia Commons ([manifest](photos.csv)); the held-out and dev photos are disjoint from the training photos. See the [sources and licences](invisible-sources.md) and [commands](README.md).
 
-Hardware: Intel(R) Xeon(R) Processor, 8 PyTorch threads. TrustMark uses 1,500 training, 48 calibration, and 60 images per test split, balanced by regime. Training runs use 1,600 batch-4 updates and 128 px inputs; masks use 128 by 128 cells. Train seeds 0, 1 and 2 share the fixed scored images. Fitted thresholds use calibration labels only. Learned rows are mean ± sample standard deviation; deterministic reference rows are single values.
+Scenes per family: TrustMark 1200, WAM 600, PixelSeal 600 for training and 150 each for dev, hard and held-out, balanced over three edit regimes. Hard shares the training photos and edit ranges. Held-out uses unseen photos and stronger JPEG, crop and resampling. Thresholds are fit on dev only. The watermark family of each image is given to every method (it selects the decoder); the message is not. Every learned row is one model trained on all three families with seeds 0, 1 and 2. Brackets are percentile bootstrap 95% intervals over images and seeds (2,000 draws).
 
-## TrustMark: known message
+## One model, three families (headline)
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| ImageNet U-Net | 0.4870 ± 0.0086 | 0.3825 ± 0.0283 | 0.3402 ± 0.0097 | 0.1580 ± 0.0911 |
-| TrustMark sliding-window | 0.3433 | 0.1004 | 0.3712 | 0.1625 |
-| All-empty | 0.3232 | 0.0000 | 0.3026 | 0.0000 |
-| All-full | 0.1768 | 0.3535 | 0.1974 | 0.3947 |
-| TrustMark decoder U-Net | 0.4934 ± 0.0082 | 0.4213 ± 0.0675 | 0.3997 ± 0.0659 | 0.2931 ± 0.0161 |
-| Global decode regime | 0.6193 ± 0.0042 | 0.5979 ± 0.0081 | 0.3883 ± 0.0001 | 0.2107 ± 0.0001 |
-| Regime and box search | 0.6087 ± 0.0012 | 0.5785 ± 0.0026 | 0.4092 ± 0.0184 | 0.2489 ± 0.0332 |
-| Regime, boxes and MobileSAM | 0.6257 ± 0.0017 | 0.6116 ± 0.0030 | 0.4093 ± 0.0184 | 0.2490 ± 0.0333 |
+| Method | Dev mIoU | Hard mIoU [95% CI] | Held-out mIoU [95% CI] |
+|---|---:|---:|---:|
+| All-empty | 0.3261 | 0.3250 [0.3043, 0.3428] | 0.3066 [0.2916, 0.3196] |
+| All-full | 0.1739 | 0.1750 [0.1572, 0.1957] | 0.1934 [0.1804, 0.2084] |
+| Decoder's own localisation, dev threshold | 0.4465 | 0.4481 [0.4286, 0.4677] | 0.4749 [0.4534, 0.4968] |
+| ImageNet U-Net | 0.4102 | 0.4123 [0.3836, 0.4398] | 0.3617 [0.3349, 0.3898] |
+| Evidence head | 0.5562 | 0.5625 [0.5486, 0.5773] | 0.5172 [0.4971, 0.5380] |
+| Fused: ImageNet U-Net and evidence | 0.6365 | 0.6508 [0.6313, 0.6692] | 0.5960 [0.5622, 0.6321] |
+| Fused: TrustMark decoder U-Net and evidence | 0.5976 | 0.6071 [0.5885, 0.6258] | 0.5837 [0.5575, 0.6105] |
 
-### Learnability gate (seed 0)
+Frozen choice: Fused: ImageNet U-Net and evidence has the higher pooled dev mIoU of the two fused rows and is the murmell model in every comparison below.
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| ImageNet U-Net | 0.4935 | 0.4140 | 0.3460 | 0.1123 |
-| All-empty | 0.3232 | 0.0000 | 0.3026 | 0.0000 |
+Held-out difference between the murmell model and the strongest other row (Evidence head): +0.0788 [+0.0517, +0.1113].
 
-The ImageNet model trained in 900.0 seconds. It beat all-empty on hard, so the benchmark stayed at 128 px.
+## TrustMark
 
-### Base recipe: decoder initialisation and global regime
+| Method | Dev mIoU | Hard mIoU [95% CI] | Held-out mIoU [95% CI] |
+|---|---:|---:|---:|
+| All-empty | 0.3260 | 0.3256 [0.2925, 0.3590] | 0.3060 [0.2809, 0.3314] |
+| All-full | 0.1740 | 0.1744 [0.1410, 0.2075] | 0.1940 [0.1686, 0.2191] |
+| TrustMark window agreement, dev threshold | 0.3233 | 0.3237 [0.2907, 0.3565] | 0.3107 [0.2858, 0.3356] |
+| ImageNet U-Net | 0.4064 | 0.4097 [0.3648, 0.4551] | 0.3589 [0.3261, 0.3939] |
+| Evidence head | 0.4792 | 0.4888 [0.4802, 0.4988] | 0.4186 [0.3944, 0.4421] |
+| Fused: ImageNet U-Net and evidence | 0.5778 | 0.5905 [0.5620, 0.6200] | 0.4590 [0.4214, 0.4998] |
+| Fused: TrustMark decoder U-Net and evidence | 0.5374 | 0.5509 [0.5273, 0.5781] | 0.4646 [0.4378, 0.4907] |
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| TrustMark decoder U-Net | 0.4934 ± 0.0082 | 0.4213 ± 0.0675 | 0.3997 ± 0.0659 | 0.2931 ± 0.0161 |
-| Global decode regime | 0.6193 ± 0.0042 | 0.5979 ± 0.0081 | 0.3883 ± 0.0001 | 0.2107 ± 0.0001 |
+Murmell model minus TrustMark window agreement (dev threshold): hard +0.2668 [+0.2350, +0.2963], held-out +0.1483 [+0.1109, +0.1876].
 
-### Iteration 1: bounded message-guided box search
+Held-out mIoU of the murmell model by regime: holes 0.3341, rectangle 0.4252, object 0.6176.
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| Global decode regime | 0.6193 ± 0.0042 | 0.5979 ± 0.0081 | 0.3883 ± 0.0001 | 0.2107 ± 0.0001 |
-| Regime and box search | 0.6087 ± 0.0012 | 0.5785 ± 0.0026 | 0.4092 ± 0.0184 | 0.2489 ± 0.0332 |
+## WAM
 
-Local crops compete by bit accuracy, with soft agreement as a tie-break and a maximum of 24 proposals.
+| Method | Dev mIoU | Hard mIoU [95% CI] | Held-out mIoU [95% CI] |
+|---|---:|---:|---:|
+| All-empty | 0.3265 | 0.3241 [0.2905, 0.3576] | 0.3072 [0.2826, 0.3330] |
+| All-full | 0.1735 | 0.1759 [0.1424, 0.2095] | 0.1928 [0.1670, 0.2174] |
+| WAM native mask, threshold 0.5 | 0.6075 | 0.6165 [0.5850, 0.6486] | 0.6229 [0.5858, 0.6602] |
+| WAM native mask, dev threshold | 0.6075 | 0.6165 [0.5850, 0.6486] | 0.6229 [0.5858, 0.6602] |
+| ImageNet U-Net | 0.4095 | 0.4200 [0.3741, 0.4669] | 0.3758 [0.3367, 0.4173] |
+| Evidence head | 0.7090 | 0.7214 [0.6940, 0.7492] | 0.7619 [0.7391, 0.7853] |
+| Fused: ImageNet U-Net and evidence | 0.7537 | 0.7780 [0.7513, 0.8043] | 0.8085 [0.7705, 0.8420] |
+| Fused: TrustMark decoder U-Net and evidence | 0.7111 | 0.7268 [0.6966, 0.7557] | 0.7876 [0.7502, 0.8203] |
 
-### Iteration 2: MobileSAM snapping
+Murmell model minus WAM native mask (dev threshold): hard +0.1615 [+0.1346, +0.1897], held-out +0.1855 [+0.1370, +0.2320].
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| Regime and box search | 0.6087 ± 0.0012 | 0.5785 ± 0.0026 | 0.4092 ± 0.0184 | 0.2489 ± 0.0332 |
-| Regime, boxes and MobileSAM | 0.6257 ± 0.0017 | 0.6116 ± 0.0030 | 0.4093 ± 0.0184 | 0.2490 ± 0.0333 |
+Held-out mIoU of the murmell model by regime: holes 0.7952, rectangle 0.7973, object 0.8329.
 
-Snap proposals are compared with the U-Net mask for local images without an accepted decoder box. The calibration grid includes disabling the snap on seeds where it does not help. No separate per-image selector was fit: the small calibration split is used for thresholds and does not provide out-of-fold training predictions for a selector.
+## PixelSeal
 
-On hard, the full chain differs from the strongest reference (ImageNet U-Net) by +0.1387 mIoU.
+| Method | Dev mIoU | Hard mIoU [95% CI] | Held-out mIoU [95% CI] |
+|---|---:|---:|---:|
+| All-empty | 0.3259 | 0.3252 [0.2915, 0.3588] | 0.3064 [0.2823, 0.3303] |
+| All-full | 0.1741 | 0.1748 [0.1412, 0.2085] | 0.1936 [0.1697, 0.2177] |
+| PixelSeal bit agreement, dev threshold | 0.4087 | 0.4041 [0.3899, 0.4182] | 0.4912 [0.4622, 0.5217] |
+| ImageNet U-Net | 0.4147 | 0.4073 [0.3620, 0.4541] | 0.3504 [0.3173, 0.3857] |
+| Evidence head | 0.4804 | 0.4773 [0.4688, 0.4844] | 0.3712 [0.3495, 0.3914] |
+| Fused: ImageNet U-Net and evidence | 0.5779 | 0.5838 [0.5545, 0.6139] | 0.5205 [0.4796, 0.5648] |
+| Fused: TrustMark decoder U-Net and evidence | 0.5444 | 0.5436 [0.5206, 0.5694] | 0.4989 [0.4637, 0.5400] |
 
-On held-out, the full chain differs from the strongest reference (TrustMark sliding-window) by +0.0381 mIoU.
+Murmell model minus PixelSeal bit agreement (dev threshold): hard +0.1797 [+0.1525, +0.2052], held-out +0.0293 [-0.0080, +0.0659].
 
-MobileSAM mask changes by seed (hard / held-out): 14 / 0, 15 / 0, 14 / 0.
+Held-out mIoU of the murmell model by regime: holes 0.3451, rectangle 0.5161, object 0.7002.
 
-Seed-0 hard full-chain mIoU by regime: holes 0.4795, rectangle 0.4831, object 0.9150.
+## Ablation: what each stage adds
 
-Seed-0 held-out full-chain mIoU by regime: holes 0.3402, rectangle 0.4580, object 0.4700.
+Paired differences on the pooled three-family images, same bootstrap.
 
-## WAM: separate slice
+| Step | Hard mIoU change [95% CI] | Held-out mIoU change [95% CI] |
+|---|---:|---:|
+| All-empty to ImageNet U-Net | +0.0874 [+0.0679, +0.1053] | +0.0551 [+0.0350, +0.0808] |
+| ImageNet U-Net to Fused: ImageNet U-Net and evidence | +0.2384 [+0.2122, +0.2659] | +0.2343 [+0.1901, +0.2853] |
+| Evidence head to Fused: ImageNet U-Net and evidence | +0.0882 [+0.0713, +0.1036] | +0.0788 [+0.0517, +0.1113] |
+| Fused: ImageNet U-Net and evidence to Fused: TrustMark decoder U-Net and evidence | -0.0437 [-0.0629, -0.0241] | -0.0123 [-0.0438, +0.0160] |
 
-Scenes (train: 180, calibration: 24, hard: 24, held-out: 24). Total elapsed time: 8.1 minutes on 8 threads.
+## Single-family attempts (dev, seed 0)
 
-Learned rows: seed 0, 128 px, 600 batch-4 updates.
+Shorter runs used to choose the design before any hard or held-out image was scored.
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| all-empty | 0.3293 | 0.0000 | 0.2991 | 0.0000 |
-| all-full | 0.1707 | 0.3414 | 0.2009 | 0.4018 |
-| WAM native | 0.6296 | 0.3308 | 0.7157 | 0.5449 |
-| ImageNet U-Net | 0.5203 | 0.5577 | 0.8471 | 0.8370 |
-| TrustMark U-Net fine-tuned on WAM | 0.5768 | 0.5768 | 0.2271 | 0.3885 |
+| Family | Attempt | Dev mIoU |
+|---|---|---:|
+| WAM | Evidence head on WAM extractor outputs, WAM only | 0.7143 |
+| WAM | Fused ImageNet U-Net, WAM only | 0.7607 |
+| WAM | Fused ImageNet U-Net, three families | 0.7715 |
+| TrustMark | ImageNet U-Net, TrustMark only | 0.3919 |
+| TrustMark | TrustMark decoder U-Net, TrustMark only | 0.3628 |
+| TrustMark | Evidence head, TrustMark only | 0.4786 |
+| TrustMark | Fused decoder U-Net, TrustMark only | 0.5120 |
+| TrustMark | Fused ImageNet U-Net, three families | 0.5829 |
+| PixelSeal | Evidence head, PixelSeal only | 0.4814 |
+| PixelSeal | Fused ImageNet U-Net, PixelSeal only | 0.5796 |
+| PixelSeal | Fused ImageNet U-Net, three families | 0.5843 |
 
-## PixelSeal: separate slice
+## TrustMark with the known message (round 3 chain)
 
-Scenes (train: 60, calibration: 9, hard: 12, held-out: 12). Total elapsed time: 1.3 minutes on 8 threads.
+Not blind: the decoder U-Net (TrustMark scenes only) is followed by gates and a box search that score crops against the true message. Gates are fit on dev. Kept for comparison with round 3 and because the product localiser is this U-Net.
 
-Learned rows: seed 0, 128 px, 240 batch-4 updates.
+| Method | Dev mIoU | Hard mIoU [95% CI] | Held-out mIoU [95% CI] |
+|---|---:|---:|---:|
+| TrustMark decoder U-Net | 0.3653 | 0.3712 [0.3311, 0.4124] | 0.3612 [0.3263, 0.3971] |
+| Decoder U-Net and global decode regime | 0.5034 | 0.5033 [0.4865, 0.5200] | 0.4420 [0.4168, 0.4698] |
+| Regime and box search | 0.5033 | 0.5038 [0.4870, 0.5204] | 0.4491 [0.4227, 0.4766] |
 
-| Model | Hard mIoU | Hard foreground IoU | Held-out mIoU | Held-out foreground IoU |
-|---|---:|---:|---:|---:|
-| all-empty | 0.3215 | 0.0000 | 0.3000 | 0.0000 |
-| all-full | 0.1785 | 0.3569 | 0.2000 | 0.3999 |
-| PixelSeal sparse sliding | 0.4717 | 0.3169 | 0.4409 | 0.2903 |
-| ImageNet U-Net (frozen encoder) | 0.6327 | 0.6353 | 0.3815 | 0.1514 |
-| PixelSeal U-Net (frozen extractor) | 0.5823 | 0.5002 | 0.4812 | 0.3865 |
+## Product decode gate
 
-WAM uses native masks and a TrustMark-initialised model fine-tuned on WAM; the ViT extractor does not expose multiresolution U-Net skips. PixelSeal uses a sparse sliding grid and a U-Net with skips from its frozen ConvNeXt extractor. Both PixelSeal learned rows freeze their encoders. The slices do not support a combined cross-family win claim.
+The product does not know the message. It accepts a full-frame BCH decode at agreement 0.55 or, failing that, a decode of a crop (boxes around the U-Net mask plus a fixed grid of 142 windows) at 0.78. Each gate sits halfway between the highest false decode and the lowest correct decode above it on 60 marked and 60 unmarked dev scenes. A false accept is a wrong message or any message from an unmarked scene. Recall is over marked scenes, precision over accepted decodes.
+
+| Split | Decoding | Accepted | False accepts | Recall | Precision |
+|---|---|---:|---:|---:|---:|
+| dev | Full frame | 20/60 | 0 | 0.333 | 1.000 |
+| dev | Full frame, then local windows | 25/60 | 0 | 0.417 | 1.000 |
+| hard | Full frame | 17/60 | 0 | 0.283 | 1.000 |
+| hard | Full frame, then local windows | 19/60 | 0 | 0.317 | 1.000 |
+| held-out | Full frame | 4/60 | 0 | 0.067 | 1.000 |
+| held-out | Full frame, then local windows | 13/60 | 1 | 0.217 | 0.929 |
+
+## Latency
+
+Product U-Net, batch 1, 128 px, Intel(R) Xeon(R) Processor, 8 threads: PyTorch 21.62 ms, ONNX Runtime 9.99 ms per image.

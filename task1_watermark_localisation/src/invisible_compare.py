@@ -1,4 +1,4 @@
-"""Score cached references and fit the TrustMark post-processing chain."""
+"""Fit and score the known-message TrustMark post-processing chain from round 3."""
 
 import argparse
 import itertools
@@ -14,46 +14,12 @@ from PIL import Image
 from murmell.localize import BoxMatch, bounding_box, message_agreement, search_box, select_mask
 from murmell.trustmark import TrustMarkAdapter
 
-from .invisible_bench import SPLITS, Corpus, evaluate, fit_threshold
+from .invisible_bench import evaluate
+from .invisible_corpus import Corpus, load
 from .invisible_data import SIZE, cell_mask
-from .invisible_references import sliding_scores
 from .metric import miou_batch
 
-SCORED = ("calibration", "hard", "held-out")
-
-
-def load_reference_data(root: Path) -> dict[str, Corpus]:
-    corpora = {}
-    for split in SCORED:
-        seed, count = SPLITS[split]
-        with np.load(root / f"trustmark-{split}-{seed}-{count}.npz") as data:
-            corpora[split] = Corpus(data["images"], data["masks"], data["messages"])
-    return corpora
-
-
-def report_reference(root: Path, corpora: dict[str, Corpus], adapter: TrustMarkAdapter) -> dict:
-    maps = {}
-    for split, corpus in corpora.items():
-        path = root / f"trustmark-sliding-{split}.npy"
-        if not path.is_file():
-            start = perf_counter()
-            outputs = []
-            cache = root / f"sliding-{split}"
-            cache.mkdir(exist_ok=True)
-            for index, (image, message) in enumerate(zip(corpus.images, corpus.messages)):
-                scene_path = cache / f"{index:04d}.npy"
-                if not scene_path.is_file():
-                    pending = scene_path.with_suffix(".pending.npy")
-                    np.save(pending, sliding_scores(adapter, Image.fromarray(image), message))
-                    pending.replace(scene_path)
-                outputs.append(np.load(scene_path))
-                if (index + 1) % 12 == 0:
-                    print(f"sliding {split}: {index + 1}/{len(corpus.images)}", flush=True)
-            np.save(path, np.stack(outputs))
-            print(f"sliding {split}: {perf_counter() - start:.1f} s", flush=True)
-        maps[split] = np.load(path)
-    threshold = fit_threshold(maps["calibration"], corpora["calibration"].masks)
-    return {"threshold": threshold, "scores": evaluate(corpora, maps.__getitem__, threshold)}
+SCORED = ("dev", "hard", "held-out")
 
 
 def sam_predictor(weights: Path):
@@ -99,7 +65,7 @@ def fit_and_score(root: Path, maps_path: Path, corpora: dict[str, Corpus], adapt
                                   (0.75, 0.8, 0.85, 0.9), (0.35, 0.5, 0.65, 0.8, 1.01)),
     }
     with np.load(maps_path) as stored:
-        maps = {split: stored[split] for split in SCORED}
+        maps = {split: stored[f"trustmark/{split}"].astype(np.float32) for split in SCORED}
     artifacts = {}
 
     def make_proposals(split: str) -> None:
@@ -116,17 +82,17 @@ def fit_and_score(root: Path, maps_path: Path, corpora: dict[str, Corpus], adapt
         ])
 
     results = {}
-    make_proposals("calibration")
-    target = corpora["calibration"].masks
+    make_proposals("dev")
+    target = corpora["dev"].masks
     fitted = {}
     for variant, settings in variants.items():
         if variant == "snap" and predictor is None:
             continue
-        fitted[variant] = max(settings, key=lambda c: miou_batch(masks("calibration", c), target).mean())
+        fitted[variant] = max(settings, key=lambda c: miou_batch(masks("dev", c), target).mean())
     for split in ("hard", "held-out"):
         make_proposals(split)
     for variant, best in fitted.items():
-        results[variant] = {"gates": best, "calibration_miou": float(miou_batch(masks("calibration", best), target).mean()),
+        results[variant] = {"gates": best, "dev_miou": float(miou_batch(masks("dev", best), target).mean()),
                             "scores": evaluate(corpora, lambda split: masks(split, best), 0.5)}
         if variant == "snap":
             without_snap = (*best[:-1], 1.01)
@@ -137,25 +103,22 @@ def fit_and_score(root: Path, maps_path: Path, corpora: dict[str, Corpus], adapt
         print(f"{maps_path.stem} {variant}: {results[variant]['scores']['hard']['miou']:.4f} hard, "
               f"{results[variant]['scores']['held-out']['miou']:.4f} held-out", flush=True)
     suffix = "-stages" if predictor is not None else "-no-sam-stages"
+    np.savez_compressed(root / f"{maps_path.stem}{suffix}.npz", **{
+        f"{variant}/{split}": masks(split, best) for variant, best in fitted.items() for split in SCORED})
     root.joinpath(f"{maps_path.stem}{suffix}.json").write_text(json.dumps(results, indent=2) + "\n")
     return results
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--work", type=Path, default=Path("work/round4"))
     parser.add_argument("--threads", type=int, default=8)
-    parser.add_argument("--sliding", action="store_true")
     parser.add_argument("--maps", type=Path, nargs="*")
     parser.add_argument("--sam", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
-    corpora = load_reference_data(args.work)
+    corpora = load(args.work, "trustmark", SCORED)
     adapter = TrustMarkAdapter()
-    if args.sliding:
-        report = report_reference(args.work, corpora, adapter)
-        (args.work / "trustmark-sliding.json").write_text(json.dumps(report, indent=2) + "\n")
-        print(json.dumps(report), flush=True)
     if args.maps:
         predictor = sam_predictor(args.sam) if args.sam else None
         for path in args.maps:

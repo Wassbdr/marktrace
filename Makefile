@@ -2,14 +2,14 @@ PYTHON ?= python
 BENCH_ARGS ?=
 VARIANT ?= round1
 SIM_ARGS ?=
-INVISIBLE_WORK ?= work/round3/trustmark-bench
+INVISIBLE_WORK ?= work/round4
 TRUSTMARK_STEM := $(INVISIBLE_WORK)/trustmark-decoder-128-0-1600
 
 .DEFAULT_GOAL := help
-.PHONY: help install test test-task1 lint bench visible-bench visible-audit visible-shipped visible-weights weights task2 task3 showcase
+.PHONY: help install photos corpus test test-task1 lint bench visible-bench visible-audit visible-shipped visible-weights weights task2 task3 showcase
 
 help:
-	@printf '%s\n' 'install test lint bench weights visible-bench visible-audit visible-shipped visible-weights task2 task3 showcase'
+	@printf '%s\n' 'install test lint photos corpus bench weights visible-bench visible-audit visible-shipped visible-weights task2 task3 showcase'
 
 install:
 	$(PYTHON) -m pip install -r benchmarks/requirements.txt -e '.[app,onnx,dev,showcase]'
@@ -25,6 +25,12 @@ test-task1:
 lint:
 	$(PYTHON) -m ruff check .
 	$(PYTHON) -m mypy
+
+photos:
+	$(PYTHON) benchmarks/fetch_photos.py
+
+corpus: photos
+	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_corpus --work "$(INVISIBLE_WORK)" --family trustmark
 
 bench:
 	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_bench --work "$(INVISIBLE_WORK)" $(BENCH_ARGS)
@@ -43,7 +49,8 @@ visible-weights:
 	$(MAKE) visible-bench PYTHON='$(PYTHON)' BENCH_ARGS='--models $(VARIANT) --seeds 0 --work experiments/visible/work/weights --output experiments/visible/work/weights/$(VARIANT).md'
 
 weights:
-	cd task1_watermark_localisation && { test -f "$(TRUSTMARK_STEM).pt" && test -f "$(TRUSTMARK_STEM).npz" || $(PYTHON) -m src.invisible_bench --work "$(INVISIBLE_WORK)" --initialize decoder; }
+	cd task1_watermark_localisation && { ls "$(INVISIBLE_WORK)"/trustmark-held-out-*.npz > /dev/null 2>&1 || $(MAKE) -C .. corpus PYTHON='$(PYTHON)'; }
+	cd task1_watermark_localisation && { test -f "$(TRUSTMARK_STEM).pt" && test -f "$(TRUSTMARK_STEM).npz" || $(PYTHON) -m src.invisible_bench --work "$(INVISIBLE_WORK)" --family trustmark --model decoder --resolution 128; }
 	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_compare --work "$(INVISIBLE_WORK)" --maps "$(TRUSTMARK_STEM).npz"
 	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_product "$(TRUSTMARK_STEM).pt" "$(TRUSTMARK_STEM)-no-sam-stages.json" --resolution 128
 

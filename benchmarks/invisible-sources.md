@@ -5,15 +5,12 @@ It is separate from the [visible-watermark experiment](../experiments/visible/).
 
 ## Images and labels
 
-The main generator uses [grass](https://www.deviantart.com/linolafett/art/Grass-01-434853879)
-(CC0) and the [Hubble eXtreme Deep Field](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-deep-fields/)
-(NASA, public domain). The held-out generator uses gravel and brick
-(CC0Textures, now ambientCG, assets Gravel04 and Bricks25).
-The per-image licence and preparation notes are in the
-[scikit-image data documentation](https://scikit-image.org/docs/0.25.x/api/skimage.data.html).
-The same four bundled images as the visible experiment are used. The held-out generator
-also changes the crop, JPEG quality, patch size, irregular outline and resampling ranges.
-This is a generator shift check, not a representative sample of photographs.
+The source photos are 266 JPEGs from Wikimedia Commons, each tagged CC0 1.0 by its uploader. The
+[manifest](photos.csv) records the split, Commons page, author, licence, download URL and SHA-256 of every
+photo; `python benchmarks/fetch_photos.py` downloads them and reports any hash mismatch. The photos are not
+tracked. They come from 38 search topics with 4 training, 1 dev and 2 held-out photos per topic, so the 152
+training, 38 dev and 76 held-out photos are disjoint. The held-out generator also changes the crop, JPEG
+quality, patch size, irregular outline and resampling ranges.
 
 The generator applies crop and resize to both image and pixel support. The latter uses
 nearest-neighbor resampling and is not JPEG compressed. Each output cell is positive if
@@ -35,17 +32,8 @@ polygon cutout of a different licensed photo, not a semantic object annotation.
 No external weights are shipped by the package. When redistributing model code or weights,
 include the applicable third-party notices.
 
-## Pilot commands
+## Running the Meta models
 
-In the repository CPU environment, install `trustmark==0.9.2`, then run
-`python -m src.invisible_smoke` from `task1_watermark_localisation/`.
-The first run downloads Q encoder and decoder weights from Adobe.
-This is a timing check, not a trained-model comparison. It uses the provided
-100-bit message for its sliding-window reference, just like the competition.
-
-For the optional Meta probes, put the cited official source checkout on
-`PYTHONPATH` alongside the absolute path to `task1_watermark_localisation/`.
-From the official source checkout, run
-`python -m src.invisible_meta_smoke wam /path/to/wam_mit.pth`
-or `python -m src.invisible_meta_smoke pixelseal /path/to/pixelseal.pth`.
-The WAM command also scores the native foreground head on edited WAM images.
+Set `WAM_ROOT`, `WAM_WEIGHTS`, `VIDEOSEAL_ROOT` and `PIXELSEAL_WEIGHTS` to the official checkouts and
+checkpoints above; see the [benchmark commands](README.md). TrustMark Q weights are downloaded from Adobe by
+the `trustmark` package on first use.

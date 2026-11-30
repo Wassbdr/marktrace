@@ -10,25 +10,27 @@ make weights
 murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
 ```
 
-The CPU rebuild downloads the official TrustMark Q weights and trains the U-Net once.
+The CPU rebuild downloads the CC0 photos and the official TrustMark Q weights, then trains the product U-Net once.
 
-**Public TrustMark benchmark:** known message, 60 scenes per split, 128 px U-Nets over three training seeds,
-Intel Xeon with 8 threads. The product instead decodes the image without being given a message.
-See the [protocol and results](benchmarks/results.md) for foreground IoU and per-family tables.
+**Public benchmark:** blind localisation (the message is not given) on 266 CC0 photos, with held-out photos
+disjoint from training. One model covers TrustMark, WAM and PixelSeal; 450 scenes per split, three training seeds,
+bootstrap 95% intervals over images and seeds. See the [protocol, per-family tables and ablation](benchmarks/results.md).
 
-| Model | Hard mIoU | Held-out mIoU |
+| Method | Hard mIoU | Held-out mIoU [95% CI] |
 |---|---:|---:|
-| Murmell with decoder, boxes and MobileSAM | 0.6257 | 0.4093 |
-| TrustMark decoder U-Net | 0.4934 | 0.3997 |
-| ImageNet U-Net | 0.4870 | 0.3402 |
-| TrustMark sliding-window | 0.3433 | 0.3712 |
-| All-empty | 0.3232 | 0.3026 |
-| All-full | 0.1768 | 0.1974 |
+| Murmell: U-Net fused with decoder evidence | 0.6508 | 0.5960 [0.5622, 0.6321] |
+| Evidence head without the image | 0.5625 | 0.5172 [0.4971, 0.5380] |
+| Each decoder's own localisation | 0.4481 | 0.4749 [0.4534, 0.4968] |
+| ImageNet U-Net without evidence | 0.4123 | 0.3617 [0.3349, 0.3898] |
+| All-empty | 0.3250 | 0.3066 [0.2916, 0.3196] |
+
+On WAM images alone, held-out: Murmell 0.8085 [0.7705, 0.8420], WAM native mask 0.6229 [0.5858, 0.6602].
+On PixelSeal the held-out margin over bit agreement is +0.0293 [-0.0080, +0.0659], which includes zero.
 
 ```text
-                        +-> U-Net -> cell probabilities --------+
-Edited RGB -> decode --+                                      +-> 128 x 128 mask
-                        +-> message agreement -> box / regime --+
+Edited RGB -+-> family decoder, no message -> evidence maps -+
+            |                                                +-> fusion head -> 128 x 128 mask
+            +-> ImageNet U-Net -> cell features -------------+
 ```
 
 **Competition:** team of 3, 1st overall of 44 teams, in the event organised by CISPA and Fraunhofer AISEC with Meta.
@@ -52,9 +54,10 @@ from the public benchmark; no competition data were used for the latter.
 
 ## Roadmap and known limitations
 
-- The public generator draws from four photos. Split and family scores are not evidence of arbitrary-image accuracy.
-- A failed global decode gives an empty mask. Cropping or splicing can hide the message even where marked cells remain.
-- Known-message reference scores do not measure product performance. Task 2 and Task 3 use simulations.
+- The packaged product covers TrustMark only and abstains unless a full-frame or local decode passes its gate.
+  The three-family fused model is a benchmark result, not yet in the CLI.
+- Full frames with small holes are the weakest regime: held-out mIoU 0.33 on TrustMark and 0.35 on PixelSeal.
+- All scenes are synthetic edits of 266 photos. Task 2 and Task 3 use simulations.
 - The earlier visible-watermark detector is a different product, preserved in [experiments/visible](experiments/visible/).
 
 [MIT licence](LICENSE).

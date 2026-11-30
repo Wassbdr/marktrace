@@ -44,7 +44,7 @@ murmell = ["py.typed"]
 target-version = "py310"
 line-length = 120
 include = [
-    "benchmarks/report_invisible.py",
+    "benchmarks/fetch_photos.py",
     "murmell/*.py",
     "showcase/*.py",
     "task1_watermark_localisation/app.py",

@@ -51,11 +51,8 @@ def padded_box(box: Box, padding: int) -> Box | None:
     return result if result[2] - result[0] >= 12 and result[3] - result[1] >= 12 else None
 
 
-def search_box(
-    decoder: Decoder, image: Image.Image, probability: NDArray[np.float32], message: NDArray[np.uint8],
-    budget: int = 24, batch_size: int = 8,
-) -> BoxMatch | None:
-    scale_x, scale_y = (side / CELLS for side in image.size)
+def probe_boxes(probability: NDArray[np.float32]) -> list[Box]:
+    """Candidate boxes around the predicted mask at three thresholds and around its peak."""
     probes: list[Box] = []
     for threshold in (0.5, 0.7, 0.3):
         extent = bounding_box(probability >= threshold)
@@ -66,18 +63,31 @@ def search_box(
         box = padded_box((int(x), int(y), int(x) + 1, int(y) + 1), radius)
         if box is not None:
             probes.append(box)
+    return list(dict.fromkeys(probes))
+
+
+def crop_cells(image: Image.Image, box: Box) -> Image.Image:
+    scale_x, scale_y = (side / CELLS for side in image.size)
+    a, b, c, d = box
+    return image.crop((round(a * scale_x), round(b * scale_y), round(c * scale_x), round(d * scale_y)))
+
+
+def search_box(
+    decoder: Decoder, image: Image.Image, probability: NDArray[np.float32], message: NDArray[np.uint8],
+    budget: int = 24, batch_size: int = 8,
+) -> BoxMatch | None:
+    probes = probe_boxes(probability)
     results: list[BoxMatch] = []
 
     def score(boxes: list[Box]) -> None:
         for start in range(0, len(boxes), batch_size):
             chunk = boxes[start:start + batch_size]
-            patches = [image.crop((round(a * scale_x), round(b * scale_y),
-                                   round(c * scale_x), round(d * scale_y))) for a, b, c, d in chunk]
+            patches = [crop_cells(image, box) for box in chunk]
             accuracy, agreement = message_agreement(decoder.logits(patches), message)
             results.extend(BoxMatch(box, acc, agree) for box, acc, agree in
                            zip(chunk, accuracy.tolist(), agreement.tolist()))
 
-    first = list(dict.fromkeys(probes))[:budget]
+    first = probes[:budget]
     score(first)
     if not results:
         return None

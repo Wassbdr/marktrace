@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from app import overlay
 from PIL import Image
-from src.invisible_data import CELLS, SIZE, make_invisible_scene, photo
+from src.invisible_data import CELLS, SIZE, make_invisible_scene, photo, pool
 from src.invisible_product import EccEmbedder
 from src.metric import miou_image
 
@@ -32,7 +32,7 @@ def build_example() -> dict:
     embedder = EccEmbedder(adapter, marked=True)
     index = 0
     scene = make_invisible_scene(embedder, SEED, index)
-    donor = photo("hubble_deep_field").resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    donor = photo(pool("held-out")[0]).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
     edited = Image.new("RGB", (3 * SIZE, SIZE))
     edited.paste(donor, (0, 0))
     edited.paste(scene.image, (SIZE, 0))
@@ -65,14 +65,14 @@ def build_example() -> dict:
 
 
 def write_metadata(example: dict) -> None:
-    measured = json.loads((ROOT / "benchmarks/trustmark.json").read_text())
+    measured = json.loads((ROOT / "benchmarks/invisible.json").read_text())
     prior = json.loads((SHOWCASE / "showcase.json").read_text())
     data = {
         "slug": "murmell",
         "title": "Murmell: invisible watermark localisation",
         "tagline": "Find the parts of an edited image that still carry an invisible provenance watermark.",
         "problem": "An image may still carry bits of a watermark after splicing, inpainting, or cropping.",
-        "approach": "Decode TrustMark, then localise cells in the decoded view with a decoder-initialised U-Net.",
+        "approach": "Turn the local bit logits of the TrustMark, WAM and PixelSeal decoders into evidence maps and fuse them with a U-Net.",
         "stack": ["Python", "PyTorch", "ONNX Runtime", "Gradio", "Matplotlib", "ffmpeg"],
         "demo": {"gif": "showcase/demo.gif", "mp4": "showcase/demo.mp4", "poster": "showcase/poster.png",
                  "kind": "synthetic", "caption": f"Spliced example, seed {example['seed']}, index {example['index']}."},
@@ -80,7 +80,8 @@ def write_metadata(example: dict) -> None:
                       "murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png"],
         "results": measured["showcase_results"] + prior["results"][-2:],
         "limits": [
-            "The benchmark knows the embedded message; the product abstains if global decoding is not confident.",
+            "The product ships the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
+            "Full frames with small holes are the weakest regime on TrustMark and PixelSeal.",
             "An empty mask does not establish that a watermark is absent.",
             "Tasks 2 and 3 simulate their competition settings.",
         ],

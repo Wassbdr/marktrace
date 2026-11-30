@@ -1,55 +1,43 @@
 # Public invisible-watermark benchmark
 
-Install the [pinned CPU environment](requirements.txt) with Python 3.10 or 3.11:
+Install the [pinned CPU environment](requirements.txt) with Python 3.10 or 3.11, then fetch the 266 CC0 photos
+listed in [photos.csv](photos.csv) (about 60 MB, checked against the recorded SHA-256):
 
 ```sh
 python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'
-make bench
+make photos
 ```
 
-The second command is the seed-0 ImageNet learnability gate. It caches the fixed corpus under
-`task1_watermark_localisation/work/round3/trustmark-bench/`. The following commands train the remaining
-TrustMark models and score post-processing from the Task 1 directory. Use the MobileSAM source and
-checkpoint listed in [the source notes](invisible-sources.md).
+WAM and PixelSeal need their official source checkouts, the versions in [meta-requirements.txt](meta-requirements.txt)
+and the MIT checkpoints listed in the [source notes](invisible-sources.md). Nothing from Meta or Adobe is tracked here.
 
 ```sh
-cd task1_watermark_localisation
-work=work/round3/trustmark-bench
-python -m src.invisible_compare --work "$work" --sliding
+export WAM_ROOT=/path/to/watermark-anything WAM_WEIGHTS=/path/to/wam_mit.pth
+export VIDEOSEAL_ROOT=/path/to/videoseal PIXELSEAL_WEIGHTS=/path/to/pixelseal.pth
+```
+
+Build the corpora and their evidence maps, train the four model rows on three seeds, then write
+[results.md](results.md). Run from `task1_watermark_localisation/`, one job at a time.
+
+```sh
+python -m src.invisible_corpus --family trustmark wam pixelseal
 for seed in 0 1 2; do
-  if [ "$seed" != 0 ]; then
-    python -m src.invisible_bench --work "$work" --initialize imagenet --seed "$seed"
-  fi
-  python -m src.invisible_bench --work "$work" --initialize decoder --seed "$seed"
-  PYTHONPATH=/path/to/MobileSAM python -m src.invisible_compare --work "$work" \
-    --sam /path/to/MobileSAM/weights/mobile_sam.pt --maps "$work/trustmark-decoder-128-$seed-1600.npz"
+  for model in imagenet evidence imagenet-fused fused; do
+    python -m src.invisible_bench --family trustmark wam pixelseal --model "$model" --resolution 128 --seed "$seed"
+  done
+  python -m src.invisible_bench --family trustmark --model decoder --resolution 128 --seed "$seed"
+  python -m src.invisible_compare --maps "work/round4/trustmark-decoder-128-$seed-1600.npz"
 done
+python -m src.invisible_product work/round4/trustmark-decoder-128-0-1600.pt \
+  work/round4/trustmark-decoder-128-0-1600-no-sam-stages.json --resolution 128
+python -m src.invisible_onnx_bench work/round4/trustmark-hard-202612-150.npz work/round4/localizer.onnx
+python -m src.invisible_report
 ```
 
-Sliding-window decode scores are cached per scene. Each of the four window scales broadcasts window bit
-accuracy to covered cells, retaining the maximum where windows overlap. MobileSAM is optional for training
-and for the product. The known-message benchmark scores it as a separate post-processing stage.
+`make weights` from the repository root runs only the TrustMark steps needed by the product. On 8 CPU threads the
+TrustMark corpus takes about 80 minutes, one three-family training run about 15 minutes and the gate calibration
+about 45 minutes.
 
-For WAM and PixelSeal, install each official source checkout's inference dependencies and put its root and
-the absolute Task 1 directory on `PYTHONPATH`. Run from the respective source checkout so its checkpoint
-configuration paths resolve. Download only the MIT checkpoints listed in the [source notes](invisible-sources.md).
-Install the additional versions in [meta-requirements.txt](meta-requirements.txt) for the optional Meta runs.
-
-```sh
-python -m src.invisible_meta_bench wam /path/to/wam_mit.pth --work /path/to/work/round3/wam-bench \
-  --trustmark-checkpoint /path/to/work/round3/trustmark-bench/trustmark-decoder-128-0-1600.pt
-python -m src.invisible_meta_bench pixelseal /path/to/pixelseal.pth --work /path/to/work/round3/pixelseal-bench
-```
-
-For the product on the same CPU, run `make weights` from the repository root. Measure warmed batch-1
-ONNX and PyTorch inference from the Task 1 directory, then render the result tables from the repository root:
-
-```sh
-python -m src.invisible_onnx_bench work/round3/trustmark-bench/trustmark-hard-202612-60.npz work/round3/localizer.onnx
-cd ..
-python benchmarks/report_invisible.py task1_watermark_localisation/work/round3 \
-  --timing task1_watermark_localisation/work/round3/localizer.json
-```
-
-Run CPU comparisons serially. See [the results](results.md) and the [model card](../docs/model_card.md)
-for the distinction between known-message metrics and unknown-message product abstention.
+Protocol: design choices and thresholds use the dev split only. Hard and held-out were scored once, after the
+model list in `src/invisible_report.py` was fixed. `python benchmarks/fetch_photos.py --build` queries Commons
+again and rewrites the manifest; it changes the corpus and is not part of a reproduction.

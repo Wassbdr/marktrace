@@ -46,14 +46,21 @@ class TrustMarkAdapter:
         logits: Tensor = self.model.decoder.decoder(data.float() / 127.5 - 1)
         return logits
 
+    def recover_all(self, images: Sequence[Image.Image]) -> list[tuple[NDArray[np.uint8], float] | None]:
+        """Per image, the error-corrected message and its agreement with the raw logits, if the code is valid."""
+        logits = self.logits(images)
+        out: list[tuple[NDArray[np.uint8], float] | None] = []
+        for row, (bits, valid, version) in zip(logits, self.model.ecc.decode_bitstream((logits > 0).numpy(),
+                                                                                       MODE="binary")):
+            if not valid:
+                out.append(None)
+                continue
+            message = self.payload(np.fromiter(map(int, bits), dtype=np.uint8), version)
+            out.append((message, float(message_agreement(row[None], message)[1][0])))
+        return out
+
     def recover(self, image: Image.Image) -> tuple[NDArray[np.uint8], float] | None:
-        logits = self.logits([image])
-        bits, valid, version = self.model.ecc.decode_bitstream((logits > 0).numpy(), MODE="binary")[0]
-        if not valid:
-            return None
-        message = self.payload(np.fromiter(map(int, bits), dtype=np.uint8), version)
-        _, agreement = message_agreement(logits, message)
-        return message, float(agreement[0])
+        return self.recover_all([image])[0]
 
     def decoded_region(self, image: Image.Image) -> tuple[int, int, int, int] | None:
         width, height = self.model.get_the_image_for_processing(image).size
