@@ -1,45 +1,57 @@
 # Murmell
 
-Team Murmell, European AI Championship (CISPA hackathon), Paris, 21-22 November 2026.
+Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) after splicing, inpainting or cropping. Built from our 1st-overall solution at the European AI Championship (organised by CISPA and Fraunhofer AISEC with Meta).
 
-**Slides:** [Murmell - Tasks 1 to 3 (6 min).pdf](slides/Murmell%20-%20Tasks%201%20to%203%20%286%20min%29.pdf)
+<img src="showcase/demo.gif" alt="Gradio shows the edited image, decoded regime and predicted watermark mask" width="560">
 
-Final ranking ([final_leaderboard.png](final_leaderboard.png)): Murmell is 1st of 44 teams overall, with 0.9819. The overall score is the mean of the three tasks after
-rescaling each task so that the best team gets 1 and the last 0.
+## Quickstart (shipped TrustMark CPU / ONNX detector)
 
-| Task | Public score | Final (hidden 70 %) | Best solution | Method, code, validation |
-|---|---|---|---|---|
-| 1. Watermark localisation | 0.8127 | 0.8328, 2nd of 44 | [B28_final.pt](https://github.com/Wassbdr/murmell/releases/tag/task1-best-model) (release) | [task1_watermark_localisation](task1_watermark_localisation/) |
-| 2. Model equality | 1.00 | 1.0000, 1st, tied with 3 teams | [best_submission.csv](task2_model_equality/best_submission.csv) | [task2_model_equality](task2_model_equality/) |
-| 3. Unlearning | 0.4806 | 0.4749, 1st of 44 | [cnsu_a32_repair100.pt](https://github.com/Wassbdr/murmell/releases/tag/task3-best-model) (release) | [task3_unlearning](task3_unlearning/) |
+When watermarked images are edited or spliced into third-party media (relevant to provenance verification under EU AI Act Article 50), a global watermark decoder can no longer tell *which pixels* carry the mark. `murmell-detect` packages a CPU-ready TrustMark decoder + 128x128 U-Net pipeline (with optional ONNX Runtime acceleration):
 
-The final ranking gives one score per task and does not say which submission produced it: the best solution column is
-our reference file, not necessarily the file behind the final score.
+```sh
+python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'
+make weights
+murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
+```
 
-## One rule for all three tasks
+`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `murmell-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), whereas the three-family unified model below is reproduced via the benchmark harness (`make bench`).
 
-The public leaderboard sees 30 % of the data; the final ranking uses the other 70 %. We made every decision on data
-with known truth, never on the public score:
+## Public multi-family benchmark (266 CC0 photos)
 
-- Task 1: nested cross-validation on the 510 labelled training images.
-- Task 2: the practice endpoints with published answers, and model families we simulated ourselves.
-- Task 3: a forecast of every submission from earlier results only (mean error 0.004), and generated images held out
-  from training.
+Blind localisation (no ground-truth bit payload given at test time) across 266 CC0 photographs with disjoint training and held-out splits. One unified model covers **TrustMark, Watermark Anything (WAM) and PixelSeal** (450 scenes per split, 3 training seeds, 95% bootstrap confidence intervals over images and seeds; full protocol and ablations in [`benchmarks/results.md`](benchmarks/results.md)):
 
-## The idea of each task
+| Method | Hard `mIoU` | Held-out `mIoU` [95% CI] |
+|---|---:|---:|
+| **Murmell: U-Net fused with decoder evidence** | **0.6508** | **0.5960 [0.5622, 0.6321]** |
+| Evidence head without the image | 0.5625 | 0.5172 [0.4971, 0.5380] |
+| Each decoder's native localisation | 0.4481 | 0.4749 [0.4534, 0.4968] |
+| ImageNet U-Net without decoder evidence | 0.4123 | 0.3617 [0.3349, 0.3898] |
+| All-empty baseline | 0.3250 | 0.3066 [0.2916, 0.3196] |
 
-- **Task 1.** Each test image comes with its watermark method and message, so the official decoder can tell where that
-  message still is. We train U-Nets on images we watermark ourselves with the official embedder, starting from the
-  decoder's own layers, and snap pasted objects to Segment Anything outlines.
-- **Task 2.** We identified the three base models (Qwen2.5-3B, Qwen2.5-1.5B, Llama-3.2-1B), run them ourselves and score
-  every answer. Disguises (system prompt, persona, watermark, temperature, top_k) and traps (fp8, LoRA doses) become
-  statistical tests.
-- **Task 3.** A model that never saw the forget images is wrong about 4 times out of 5, toward a sibling class. We teach
-  the model those mistakes, estimated from its own answers on strongly altered views, then repair it on generated images
-  so it stays identical to the original everywhere else.
+On WAM edits alone, Murmell reaches **0.8085 [0.7705, 0.8420]** held-out `mIoU` against **0.6229 [0.5858, 0.6602]** for WAM's native mask. On PixelSeal, the held-out margin over local bit agreement (`+0.0293 [-0.0080, +0.0659]`) includes zero.
 
-## In this repository
+```text
+Edited RGB -+-> family decoder, no message -> evidence maps -+
+            |                                                +-> fusion head -> 128 x 128 mask
+            +-> ImageNet U-Net -> cell features -------------+
+```
 
-Each task folder has a README with the method step by step, links to the code of each step, the validation and the
-results. Compute: JURECA and our own GPUs. Datasets and leaderboard keys are not included; the submission scripts read
-the key from environment variables.
+## European AI Championship provenance
+
+Team Murmell (3 members) finished **1st overall of 44 teams** (`0.9819` combined score) at the European AI Championship Finals in Paris:
+
+- **Task 1 (post-hoc watermark localisation):** `0.8328` `mIoU` on the hidden 70% test split, designed and implemented end to end by Wassim Badraoui ([competition write-up](task1_watermark_localisation/README.md) and [technical report](task1_watermark_localisation/REPORT.md); zero competition data are used in the CC0 benchmark above).
+- **Task 2 (black-box model equality) & Task 3 (machine unlearning forecasting):** built by teammates during the competition and packaged here with synthetic CPU reproductions (`make task2`, `make task3`; see [`docs/task2.md`](docs/task2.md) and [`docs/task3.md`](docs/task3.md)).
+
+## Documentation & reproduction
+
+- [Tutorial](docs/tutorial.md): CLI, Python API, Gradio UI and ONNX export (`21.62 ms` PyTorch vs `9.99 ms` ONNX Runtime per 128px image on CPU).
+- [Model card](docs/model_card.md), [architecture](docs/architecture.md), and [public benchmark sources & licences](benchmarks/invisible-sources.md).
+- Quality checks: `make test` and `make lint`.
+
+## Known limits
+
+- The shipped CLI covers TrustMark only and returns an empty mask when no global or local window decode passes its gate (an empty mask does not prove absence of a watermark).
+- Full watermarked frames with small inpainted holes (< 3% area) remain the hardest regime (`0.33` held-out `mIoU` on TrustMark, `0.35` on PixelSeal).
+
+[MIT License](LICENSE).
