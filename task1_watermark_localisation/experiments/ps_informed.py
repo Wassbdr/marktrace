@@ -1,4 +1,4 @@
-"""PixelSeal INFORMED map (human list 20:25): re-embed the KNOWN message at a fitted geometry, keep only its
+"""PixelSeal INFORMED map : re-embed the KNOWN message at a fitted geometry, keep only its
 message-specific part, correlate it locally with the image.
   geometry (as in synth_full): frame = crop at (T, L) of an S x S canvas (S = 512 s, s in [1, 1.2]) embedded by PixelSeal
   (which works on the canvas resized to 256).  We rebuild a canvas = reflect-pad of the frame with the frame at (T', L'),

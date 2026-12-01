@@ -1,7 +1,7 @@
 """Login-side sender, version 3 (Sun 07:45).  Why: (1) the loop rewrites its candidates (M<HH>, S<HH>) in place at every pass,
 so a candidate must be FROZEN under its own name before it is sent; (2) the 10-min server cooldown is shared with the
 teammate, whose automation takes each slot ~2 s after it opens, so the upload must be fired at the opening second.
-Rule (human 22 Nov 06:55, in tools.autosubmit.check): clean candidate, nested CV > S11 (or within 0.002 and clearly different),
+Selection rule (tools.autosubmit.check): clean candidate, nested CV > S11 (or within 0.002 and clearly different),
 md5 never resent, checker VALID, SAM cleared.  Added here: a new candidate takes a slot only if its nested CV exceeds the
 best nested CV we already sent by MIN_GAIN (the slot is shared; near-identical files bring no information).
 Bug alarm (tools.autosubmit.alert): public < 0.775 or checker failure -> work/STOP_AUTOSEND + work/ALERT.txt.

@@ -18,7 +18,7 @@ from pathlib import Path
 from src.data import ROOT
 
 LOG = ROOT / "work" / "submit_log.json"
-CADENCE_S = 10 * 60   # human message 21 Nov ~19:05: "la cadence c'est toutes les 10 minutes"
+CADENCE_S = 10 * 60   # 10-minute submission cooldown
 TASK_ID = "34-watermark-localisation-image"
 
 
@@ -53,7 +53,7 @@ def is_clean(name):
     return bool(p.exists() and p.stat().st_size > 0 and json.loads(p.read_text()).get("clean", True))
 
 
-REF_NAME = "S11"      # human 22 Nov 06:55: send the best clean candidate of a pass if it beats S11 in nested CV, or if it is
+REF_NAME = "S11"      # baseline gate: send the best clean candidate of a pass if it beats S11 in nested CV, or if it is
 NEAR = 0.002          # within 0.002 of it and clearly different from every previous send (a weaker send costs nothing: best private counts)
 BUG_FLOOR = 0.775     # bug alarm (replaces the "two sends without public rise" watch): a public score below this stops auto-sending
 STOP = ROOT / "work/STOP_AUTOSEND"
@@ -115,10 +115,10 @@ def check(name):
     a = json.loads(arch.read_text()); f = ROOT / a["submission_file"]
     out["file"] = str(f.relative_to(ROOT)); out["md5_ok"] = md5(f) == a["submission_md5"]
     out["not_sent"] = all(e["md5"] != a["submission_md5"] for e in L)
-    sent = [e for e in L if nested_cv(e["name"]) is not None and is_clean(e["name"])]   # human 05:50: the reference is the best CLEAN send, as in the dispatcher
+    sent = [e for e in L if nested_cv(e["name"]) is not None and is_clean(e["name"])]   # reference is the best clean submission
     ref = max(sent, key=lambda e: nested_cv(e["name"]))["name"] if sent else None
     out["ref"] = ref
-    # RULE (human ~19:20): send when the CLEAN nested CV beats the best nested CV already sent and the checker passes;
+    # RULE: send when the CLEAN nested CV beats the best nested CV already sent and the checker passes;
     # 10-min cadence; never resend an md5. No review / gate / approval needed any more. Leak-inflated CVs are excluded
     # via work/nested/<name>.json key "clean": false (e.g. C4).
     best_sent = max([nested_cv(e["name"]) for e in sent], default=0.0)
@@ -128,7 +128,7 @@ def check(name):
     clean = bool(cv is not None and meta_.get("clean", True))
     out["better"] = bool(clean and (cv > ref_cv or (cv > ref_cv - NEAR and differs_clearly(name))))
     sam = uses_sam(name) if cv is not None else []
-    out["sam_runs"] = len(sam); out["sam_ok"] = (not sam) or (ROOT / "work/SAM_CLEARED").exists()   # external pretrained model: wait for the human's clearance
+    out["sam_runs"] = len(sam); out["sam_ok"] = (not sam) or (ROOT / "work/SAM_CLEARED").exists()   # external pretrained model: require explicit clearance marker
     last = max([e["time"] for e in L], default=0)
     out["wait_s"] = max(0, int(last + CADENCE_S - time.time())); out["cadence_ok"] = out["wait_s"] == 0
     r = subprocess.run(["python", "-m", "src.submit", "--check", str(f)], cwd=ROOT, capture_output=True, text=True)

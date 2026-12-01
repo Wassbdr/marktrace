@@ -10,6 +10,24 @@ shortened after seeing their scores. Before the results we expected about 0.81 o
 the hidden 70 % is 0.8328, 2nd of 44 teams on this task (best 0.8524); the ranking does not say which of our submissions
 produced it.
 
+
+## Public reproduction
+
+The [public benchmark](../benchmarks/results.md) uses official embedders and CC0 photos, not competition assets,
+and does not give the message to any method. Which part matters there, on photos unseen in training
+(pooled TrustMark, WAM and PixelSeal mIoU change, bootstrap 95% interval over images and three seeds):
+
+| Step | Held-out change |
+|---|---:|
+| All-empty to ImageNet U-Net | +0.0551 [+0.0350, +0.0808] |
+| Add decoder evidence maps to the U-Net | +0.2343 [+0.1901, +0.2853] |
+| Add the image U-Net to an evidence-only head | +0.0788 [+0.0517, +0.1113] |
+| Swap the ImageNet encoder for the TrustMark decoder | -0.0123 [-0.0438, +0.0160] |
+
+The decoder evidence is the part that matters. Decoder initialisation, which helped in the competition, does not
+help once evidence maps are fused, so the public model keeps the ImageNet encoder. StegaStamp is left out because
+its checkpoint has no verifiable licence. See the [tutorial](../docs/tutorial.md) for the packaged CLI and app.
+
 ## Method
 
 1. **Regime.** Decode the whole image and compare with the known message. If it decodes, the whole image is watermarked

@@ -1,4 +1,4 @@
-"""TrustMark >= 0.9 official box detector localize() as extra TrustMark box proposals (human item 5).
+"""TrustMark >= 0.9 official box detector localize() as extra TrustMark box proposals.
 Runs with the PRIVATE env work/venv_tm09 (trustmark 0.9.2 --no-deps; other deps read from the main .venv via a .pth;
 the main venv keeps trustmark 0.8.0).  For each predicted-small TrustMark image: all localize() boxes (+ the top one)
 are scored with the official kit decoder and the KNOWN message (box_search.Scorer), the best is edge-refined

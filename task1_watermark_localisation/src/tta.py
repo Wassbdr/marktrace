@@ -1,4 +1,4 @@
-"""Shift test-time augmentation (human 01:50): predict on copies of the frame shifted by 0 / 4 / 8 px in y and x
+"""Shift test-time augmentation: predict on copies of the frame shifted by 0 / 4 / 8 px in y and x
 (multiples of the 4-px cell, NO flips: the watermark is not symmetric), move each 128x128 map back by the same number of
 cells and average the probabilities over the shifts that cover a cell.
     python -m src.tta --exp D2_tm --device cuda:0        -> work/runs/D2_tm_tta/{train.npy,test.npy,args.json}
