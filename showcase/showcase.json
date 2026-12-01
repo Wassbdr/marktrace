@@ -1,0 +1,68 @@
+{
+  "slug": "murmell",
+  "title": "Murmell: invisible watermark localisation",
+  "tagline": "Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) after splicing, inpainting or cropping.",
+  "problem": "After splicing, inpainting or cropping, an image may retain fragments of an invisible watermark that a global decoder flags without locating.",
+  "approach": "Extract local bit-logit evidence maps from TrustMark, WAM and PixelSeal decoders and fuse them with an ImageNet U-Net, alongside a CPU/ONNX TrustMark CLI.",
+  "stack": [
+    "Python",
+    "PyTorch",
+    "ONNX Runtime",
+    "Gradio",
+    "Matplotlib",
+    "ffmpeg"
+  ],
+  "demo": {
+    "gif": "showcase/demo.gif",
+    "mp4": "showcase/demo.mp4",
+    "poster": "showcase/poster.png",
+    "kind": "synthetic",
+    "caption": "Spliced example, seed 202615, index 0."
+  },
+  "reproduce": [
+    "python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'",
+    "make weights",
+    "murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png",
+    "make bench"
+  ],
+  "results": [
+    {
+      "label": "Task 1: blind mIoU on unseen CC0 photos, TrustMark + WAM + PixelSeal pooled",
+      "value": "0.5960 [0.5622, 0.6321] vs 0.4749 (native decoders)",
+      "command": "make bench",
+      "setup": "One model, three seeds, 450 held-out scenes, 128 px, bootstrap 95% interval"
+    },
+    {
+      "label": "Task 1: unknown-message decode acceptance on held-out (full frame / with local windows)",
+      "value": "4/60 / 13/60",
+      "command": "make weights",
+      "setup": "Gates fit on dev; held-out false accepts: 1"
+    },
+    {
+      "label": "Task 1: U-Net CPU latency (PyTorch / ONNX Runtime)",
+      "value": "21.62 / 9.99 ms per image",
+      "command": "make weights",
+      "setup": "Batch 1, 128 px, Intel(R) Xeon(R) Processor, 8 threads"
+    },
+    {
+      "label": "Task 2: synthetic model-equality benchmark score",
+      "value": "0.894",
+      "command": "make task2",
+      "setup": "Five seeds, 33 toy endpoints per seed, CPU"
+    },
+    {
+      "label": "Task 3: unlearning forecast MAE vs parent baseline",
+      "value": "0.0106 vs 0.0161",
+      "command": "make task3",
+      "setup": "Five seeds, 14 forecasts per seed, CPU"
+    }
+  ],
+  "limits": [
+    "The shipped CLI packages the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
+    "Full frames with small inpainted holes are the weakest regime on TrustMark and PixelSeal.",
+    "An empty mask does not establish that a watermark is absent.",
+    "Tasks 2 and 3 run on synthetic reproductions of their competition settings."
+  ],
+  "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the European AI Championship. Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
+  "repo": "https://github.com/Wassbdr/murmell"
+}
