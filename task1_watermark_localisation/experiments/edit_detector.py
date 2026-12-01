@@ -1,4 +1,4 @@
-"""E1: EDITED-ZONE detector common to the three methods, trained fold by fold on REAL train images (human 23:45).
+"""E1: EDITED-ZONE detector common to the three methods, trained fold by fold on REAL train images.
 Why: 35/85 PixelSeal holes are missed, 28/43 PixelSeal rectangles are unreadable by the decoder and transplanted objects
 cannot be decoded on their box => we need a signal that does not depend on the watermark: inpainting / outpainting /
 pasting leave traces (noise, spectrum, 8-px VAE grid, seams).

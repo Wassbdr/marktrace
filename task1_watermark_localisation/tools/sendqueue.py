@@ -1,4 +1,4 @@
-"""Slot-by-slot sender (Sun 09:22, human's carte blanche of 09:13: best private score, use every slot).
+"""Slot-by-slot sender for final candidate queue.
 work/sendqueue.txt = candidate names, best first, one per line ('#' = comment); the file is re-read until 8 s before each
 slot opening, so a better candidate can be put on top at any time.  At each opening (last successful send + 10 min, shared
 with the teammate) the first name that is clean, unsent (md5), VALID for the checker and SAM-cleared is uploaded at the

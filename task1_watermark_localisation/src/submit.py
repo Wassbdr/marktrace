@@ -2,7 +2,7 @@
     python -m src.submit --masks work/test/<exp>_bin.npy --exp <exp> --cv 0.xxxx        (write + validate only)
     python -m src.submit --check submissions/<file>.pt                                    (validate an existing file)
     python -m src.submit --upload submissions/<file>.pt     (needs env WMLOC_API_KEY and WMLOC_BASE_URL; never printed)
-Upload is a separate explicit step: the human decides who submits."""
+Upload is a separate explicit step: submission upload is an explicit separate step."""
 import argparse
 import os
 import sys

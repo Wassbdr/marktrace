@@ -1,8 +1,8 @@
-"""Night pass (human 20:50, item 6): full_nested on every FINISHED run + every COMPLETE box set, write the candidate,
+"""Candidate builder: full_nested on every FINISHED run + every COMPLETE box set, write the candidate,
 print its nested CV vs the best sent.  Sending stays with autosubmit (same rule: clean nested CV > best sent, checker).
     python -m src.night --name N2300            # -> work/nested/N2300.json, submission + work/archive/N2300/
     python -m src.night --name N2300 --dry 1    # only list what would be used
-Excluded runs: train-only-background runs (*_tr, decision 20:37), per-fold pieces (*_xf[0-4]; *_xfall is used),
+Excluded runs: train-only-background runs (*_tr, train-only filter), per-fold pieces (*_xf[0-4]; *_xfall is used),
 smoke runs, runs without both train.npy and test.npy.  Box sets: <method>_<split>_<tag>_<k>of<n>.json with all n shards
 present for BOTH splits.
 """
@@ -30,7 +30,7 @@ def runs():
         if not np.isfinite(np.load(d / "train.npy", mmap_mode="r")[:, 0, 0].astype(np.float32)).all():
             continue
         if "PL_" in n or "pseudo_ft" in (d / "args.json").read_text():
-            continue        # trained on TEST images: human decision 05:50 = NO (no switch, pruned or not)
+            continue        # trained on TEST images: excluded from all submissions
         out.append(n)
     if __import__("os").environ.get("WMLOC_PRUNE", "1") == "1":
         out = prune(out)
@@ -49,7 +49,7 @@ def prune(runs_):
         if n + "_tta" in S or re.match(r"(E1|S3)", n):
             continue
         if "PL_" in n:
-            continue        # PL_* = self-training on the unlabeled TEST images: refused by the human (05:50)
+            continue        # PL_* = self-training on the unlabeled TEST images: excluded from all submissions
         if m in ("pixelseal", "trustmark") and not re.match(r"(FT_|FTx_|FTt_|FTxt_|R[A-Z0-9]*_)*(D\d|DT\d|DS\d)", n):
             continue
         keep.append(n)
@@ -107,13 +107,13 @@ def main():
         return
     subprocess.run(cmd, cwd=ROOT, check=True)
     log = json.loads((ROOT / "work/submit_log.json").read_text())
-    from tools.autosubmit import is_clean          # human 05:50: the reference is the best CLEAN send
+    from tools.autosubmit import is_clean          # reference is the best clean submission
     best = max(json.loads((ROOT / "work/nested" / f"{e['name']}.json").read_text())["cv_foldmean"] for e in log
                if is_clean(e["name"]))
     cv = json.loads((ROOT / "work/nested" / f"{a.name}.json").read_text())["cv_foldmean"]
     print(f"NIGHT {a.name}: nested {cv:.6f} vs best sent {best:.6f} -> {'SEND' if cv > best else 'keep'}")
     # gated last step: an extra candidate S<HH> exists only if the
-    # selector gains >= 0.003 nested AND >= 4/5 outer folds on THIS base (human rule); WMLOC_SEL=0 disables it
+    # selector gains >= 0.003 nested AND >= 4/5 outer folds on THIS base ; WMLOC_SEL=0 disables it
     if os.environ.get("WMLOC_SEL", "1") == "1":
         try:
             import lightgbm, sklearn      # noqa: F401

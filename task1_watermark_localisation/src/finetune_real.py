@@ -1,4 +1,4 @@
-"""Per-fold fine-tuning of a synthetic-trained U-Net on REAL train images (human list 20:25).
+"""Per-fold fine-tuning of a synthetic-trained U-Net on REAL train images .
 For outer fold k: start from work/runs/<base>/model.pt, fine-tune at low LR on real images of <method> and of the base's
 regime (full / small, TRUE regime label: these are training targets) from the 4 other folds, mixed 50/50 with the base's
 synthetic stream (same pools / input / amp=1), whose shape library EXCLUDES fold k.  Predict fold k only.

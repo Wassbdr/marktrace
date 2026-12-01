@@ -1,4 +1,4 @@
-"""Where does a full_nested candidate lose its points?  (human mission 23:18)
+"""Where does a full_nested candidate lose its points?
 Rebuilds the OUT-OF-FOLD predicted masks of candidate <name> from work/nested/<name>.json (per cell x fold choice of
 combo / post-proc / threshold + decoder-ranked box override), checks they reproduce work/nested/<name>.npy, then breaks
 the loss (1 - mIoU, share of the total) down by method, true regime, inferred edit type, patch size, failure class and

@@ -40,7 +40,7 @@ def _score_combo(args):
     return cb, out
 
 
-# ---------------------------------------------------------------- per-image mask decoding (human 23:45, item 3)
+# ---------------------------------------------------------------- per-image mask decoding
 CANDS = [(o, t) for o in OPTS for t in THRS]
 
 
@@ -242,7 +242,7 @@ def main():
                   + (f" | ADV {s2[sel].mean():.4f} final {final2[f'{m}|{reg}']}" if (stk or exp or tmt) else ""), flush=True)
     rep = summarize(s); rep.update(clean=True, kind="full_nested", cands=a.cands, boxes=a.boxes, thr_box=a.thr_box,
                                    restrict=a.restrict, choices=choice, final=final)
-    if STK is not None or a.expdec or a.topm:   # gate (human rule): STACK / EXP count only if gain >= 0.003 AND >= 4/5 outer folds positive
+    if STK is not None or a.expdec or a.topm:   # gate : STACK / EXP count only if gain >= 0.003 AND >= 4/5 outer folds positive
         r2 = summarize(s2); d = [x - y for x, y in zip(r2["folds"], rep["folds"])]; gain = r2["cv_foldmean"] - rep["cv_foldmean"]
         gate = bool(gain >= a.stack_gate and sum(x > 0 for x in d) >= 4)
         info = {"channels": STK["channels"] if STK is not None else None, "expdec": a.expdec, "base_cv": rep["cv_foldmean"], "stack_cv": r2["cv_foldmean"], "gain": gain,

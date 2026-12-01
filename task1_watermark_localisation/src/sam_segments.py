@@ -1,4 +1,4 @@
-"""SAM segments = label-free OBJECT-BOUNDARY prior (human list 23:45, item 5; started Sun 06:45 after the loss analysis of S11:
+"""SAM segments = label-free OBJECT-BOUNDARY prior (label-free contour proposals:
 PixelSeal / TrustMark have only 4-7 images per cell above 0.95 -> the masks are found but their contours are blurred).
 Automatic masks of the public SAM ViT-H for every image, stored at CELL level with the rule of the ground truth
 (cell = 1 if >= 50 % of its 4x4 px belong to the segment).  No label, no watermark information: usable on train and test alike.
