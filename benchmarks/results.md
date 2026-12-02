@@ -16,9 +16,9 @@ Scenes per family: TrustMark 1200, WAM 600, PixelSeal 600 for training and 150 e
 | Fused: ImageNet U-Net and evidence | 0.6365 | 0.6508 [0.6313, 0.6692] | 0.5960 [0.5622, 0.6321] |
 | Fused: TrustMark decoder U-Net and evidence | 0.5976 | 0.6071 [0.5885, 0.6258] | 0.5837 [0.5575, 0.6105] |
 
-Frozen choice: Fused: ImageNet U-Net and evidence has the higher pooled dev mIoU of the two fused rows and is the murmell model in every comparison below.
+Frozen choice: Fused: ImageNet U-Net and evidence has the higher pooled dev mIoU of the two fused rows and is the marktrace model in every comparison below.
 
-Held-out difference between the murmell model and the strongest other row (Evidence head): +0.0788 [+0.0517, +0.1113].
+Held-out difference between the marktrace model and the strongest other row (Evidence head): +0.0788 [+0.0517, +0.1113].
 
 ## TrustMark
 
@@ -32,9 +32,9 @@ Held-out difference between the murmell model and the strongest other row (Evide
 | Fused: ImageNet U-Net and evidence | 0.5778 | 0.5905 [0.5620, 0.6200] | 0.4590 [0.4214, 0.4998] |
 | Fused: TrustMark decoder U-Net and evidence | 0.5374 | 0.5509 [0.5273, 0.5781] | 0.4646 [0.4378, 0.4907] |
 
-Murmell model minus TrustMark window agreement (dev threshold): hard +0.2668 [+0.2350, +0.2963], held-out +0.1483 [+0.1109, +0.1876].
+Marktrace model minus TrustMark window agreement (dev threshold): hard +0.2668 [+0.2350, +0.2963], held-out +0.1483 [+0.1109, +0.1876].
 
-Held-out mIoU of the murmell model by regime: holes 0.3341, rectangle 0.4252, object 0.6176.
+Held-out mIoU of the marktrace model by regime: holes 0.3341, rectangle 0.4252, object 0.6176.
 
 ## WAM
 
@@ -49,9 +49,9 @@ Held-out mIoU of the murmell model by regime: holes 0.3341, rectangle 0.4252, ob
 | Fused: ImageNet U-Net and evidence | 0.7537 | 0.7780 [0.7513, 0.8043] | 0.8085 [0.7705, 0.8420] |
 | Fused: TrustMark decoder U-Net and evidence | 0.7111 | 0.7268 [0.6966, 0.7557] | 0.7876 [0.7502, 0.8203] |
 
-Murmell model minus WAM native mask (dev threshold): hard +0.1615 [+0.1346, +0.1897], held-out +0.1855 [+0.1370, +0.2320].
+Marktrace model minus WAM native mask (dev threshold): hard +0.1615 [+0.1346, +0.1897], held-out +0.1855 [+0.1370, +0.2320].
 
-Held-out mIoU of the murmell model by regime: holes 0.7952, rectangle 0.7973, object 0.8329.
+Held-out mIoU of the marktrace model by regime: holes 0.7952, rectangle 0.7973, object 0.8329.
 
 ## PixelSeal
 
@@ -65,9 +65,9 @@ Held-out mIoU of the murmell model by regime: holes 0.7952, rectangle 0.7973, ob
 | Fused: ImageNet U-Net and evidence | 0.5779 | 0.5838 [0.5545, 0.6139] | 0.5205 [0.4796, 0.5648] |
 | Fused: TrustMark decoder U-Net and evidence | 0.5444 | 0.5436 [0.5206, 0.5694] | 0.4989 [0.4637, 0.5400] |
 
-Murmell model minus PixelSeal bit agreement (dev threshold): hard +0.1797 [+0.1525, +0.2052], held-out +0.0293 [-0.0080, +0.0659].
+Marktrace model minus PixelSeal bit agreement (dev threshold): hard +0.1797 [+0.1525, +0.2052], held-out +0.0293 [-0.0080, +0.0659].
 
-Held-out mIoU of the murmell model by regime: holes 0.3451, rectangle 0.5161, object 0.7002.
+Held-out mIoU of the marktrace model by regime: holes 0.3451, rectangle 0.5161, object 0.7002.
 
 ## Ablation: what each stage adds
 

@@ -9,7 +9,7 @@ from PIL import Image
 from torch import Tensor
 from torchvision.transforms.functional import pil_to_tensor
 
-from murmell.localize import message_agreement
+from marktrace.localize import message_agreement
 
 
 class TrustMarkAdapter:

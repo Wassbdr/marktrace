@@ -6,4 +6,4 @@ repos:
         entry: make lint
         language: system
         pass_filenames: false
-        files: '^(murmell/|task1_watermark_localisation/|Makefile$|pyproject\.toml$)'
+        files: '^(marktrace/|task1_watermark_localisation/|Makefile$|pyproject\.toml$)'

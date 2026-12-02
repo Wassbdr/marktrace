@@ -5,7 +5,7 @@ Use Python 3.10 or 3.11. In a clone of this repository:
 ```sh
 python -m pip install -r benchmarks/requirements.txt -e '.[app,onnx]'
 make weights
-murmell-detect path/to/edited.jpg --method trustmark -o mask.png
+marktrace-detect path/to/edited.jpg --method trustmark -o mask.png
 ```
 
 The rebuild downloads Adobe's official Q model and trains the localizer on CPU. The PNG contains 128 by 128 cells.
@@ -18,7 +18,7 @@ empty mask. This is an abstention rather than evidence that the image was never 
 
 ```python
 from PIL import Image
-from murmell import ProvenanceDetector
+from marktrace import ProvenanceDetector
 
 detector = ProvenanceDetector.load()
 with Image.open("path/to/edited.jpg") as image:
@@ -28,5 +28,5 @@ print(result.regime)
 ```
 
 Open `python task1_watermark_localisation/app.py` at <http://127.0.0.1:7860> to see the overlay.
-Use `murmell-export detector.onnx` to export the U-Net, not the decoder, confidence gate or window search.
+Use `marktrace-export detector.onnx` to export the U-Net, not the decoder, confidence gate or window search.
 See the [model card](model_card.md) for the mask format and known failure modes.

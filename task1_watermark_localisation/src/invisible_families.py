@@ -12,8 +12,8 @@ from torch import Tensor
 from torch.nn import functional as F
 from torchvision.transforms.functional import pil_to_tensor
 
-from murmell.evidence import CHANNELS, evidence_maps, window_evidence
-from murmell.trustmark import TrustMarkAdapter
+from marktrace.evidence import CHANNELS, evidence_maps, window_evidence
+from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_data import SIZE
 

@@ -9,7 +9,7 @@ import torch
 from numpy.typing import NDArray
 from PIL import Image
 
-from murmell import ProvenanceDetector
+from marktrace import ProvenanceDetector
 
 EXAMPLE = Path(__file__).resolve().parent / "examples" / "edited.png"
 

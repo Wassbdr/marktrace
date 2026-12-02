@@ -1,4 +1,4 @@
-# Murmell
+# Marktrace
 
 Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) after splicing, inpainting or cropping. Built from our 1st-overall solution at the European AI Championship (organised by CISPA and Fraunhofer AISEC with Meta).
 
@@ -6,15 +6,15 @@ Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) a
 
 ## Quickstart (shipped TrustMark CPU / ONNX detector)
 
-When watermarked images are edited or spliced into third-party media (relevant to provenance verification under EU AI Act Article 50), a global watermark decoder can no longer tell *which pixels* carry the mark. `murmell-detect` packages a CPU-ready TrustMark decoder + 128x128 U-Net pipeline (with optional ONNX Runtime acceleration):
+When watermarked images are edited or spliced into third-party media (relevant to provenance verification under EU AI Act Article 50), a global watermark decoder can no longer tell *which pixels* carry the mark. `marktrace-detect` packages a CPU-ready TrustMark decoder + 128x128 U-Net pipeline (with optional ONNX Runtime acceleration):
 
 ```sh
 python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'
 make weights
-murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
+marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
 ```
 
-`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `murmell-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), whereas the three-family unified model below is reproduced via the benchmark harness (`make bench`).
+`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `marktrace-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), whereas the three-family unified model below is reproduced via the benchmark harness (`make bench`).
 
 ## Public multi-family benchmark (266 CC0 photos)
 
@@ -22,13 +22,13 @@ Blind localisation (no ground-truth bit payload given at test time) across 266 C
 
 | Method | Hard `mIoU` | Held-out `mIoU` [95% CI] |
 |---|---:|---:|
-| **Murmell: U-Net fused with decoder evidence** | **0.6508** | **0.5960 [0.5622, 0.6321]** |
+| **Marktrace: U-Net fused with decoder evidence** | **0.6508** | **0.5960 [0.5622, 0.6321]** |
 | Evidence head without the image | 0.5625 | 0.5172 [0.4971, 0.5380] |
 | Each decoder's native localisation | 0.4481 | 0.4749 [0.4534, 0.4968] |
 | ImageNet U-Net without decoder evidence | 0.4123 | 0.3617 [0.3349, 0.3898] |
 | All-empty baseline | 0.3250 | 0.3066 [0.2916, 0.3196] |
 
-On WAM edits alone, Murmell reaches **0.8085 [0.7705, 0.8420]** held-out `mIoU` against **0.6229 [0.5858, 0.6602]** for WAM's native mask. On PixelSeal, the held-out margin over local bit agreement (`+0.0293 [-0.0080, +0.0659]`) includes zero.
+On WAM edits alone, Marktrace reaches **0.8085 [0.7705, 0.8420]** held-out `mIoU` against **0.6229 [0.5858, 0.6602]** for WAM's native mask. On PixelSeal, the held-out margin over local bit agreement (`+0.0293 [-0.0080, +0.0659]`) includes zero.
 
 ```text
 Edited RGB -+-> family decoder, no message -> evidence maps -+

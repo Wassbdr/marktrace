@@ -16,7 +16,7 @@ SIZE = 512
 CELLS = 128
 REGIMES = ("holes", "rectangle", "object")
 MANIFEST = Path(__file__).resolve().parents[2] / "benchmarks" / "photos.csv"
-PHOTO_ROOT = Path(os.environ.get("MURMELL_PHOTOS", Path(__file__).resolve().parents[1] / "work" / "photos"))
+PHOTO_ROOT = Path(os.environ.get("MARKTRACE_PHOTOS", Path(__file__).resolve().parents[1] / "work" / "photos"))
 
 
 class Embedder(Protocol):

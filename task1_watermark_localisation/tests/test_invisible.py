@@ -13,12 +13,12 @@ from src.invisible_families import FAMILIES
 from src.invisible_product import fit_gate, gate_report
 from src.metric import score
 
-from murmell.cli import main
-from murmell.evidence import CHANNELS, evidence_maps, window_evidence
-from murmell.invisible_model import ResNetUnet
-from murmell.localize import search_box
-from murmell.onnx import ProbabilityMask, export_mask_model
-from murmell.provenance import Family, Gates, Localisation, ProvenanceDetector, recover_local
+from marktrace.cli import main
+from marktrace.evidence import CHANNELS, evidence_maps, window_evidence
+from marktrace.invisible_model import ResNetUnet
+from marktrace.localize import search_box
+from marktrace.onnx import ProbabilityMask, export_mask_model
+from marktrace.provenance import Family, Gates, Localisation, ProvenanceDetector, recover_local
 
 
 class ConstantEmbedder:
@@ -250,7 +250,7 @@ def test_cli_writes_mask_and_reports_decode(monkeypatch, tmp_path, capsys, confi
     output = tmp_path / "mask.png"
     Image.new("RGB", (32, 40)).save(source)
     monkeypatch.setattr(ProvenanceDetector, "load", lambda path: Stub())
-    monkeypatch.setattr(sys, "argv", ["murmell-detect", str(source), "-o", str(output), "--threads", "1"])
+    monkeypatch.setattr(sys, "argv", ["marktrace-detect", str(source), "-o", str(output), "--threads", "1"])
     main()
     assert capsys.readouterr().out.strip() == expected
     with Image.open(output) as mask:

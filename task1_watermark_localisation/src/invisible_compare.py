@@ -11,8 +11,8 @@ import numpy as np
 import torch
 from PIL import Image
 
-from murmell.localize import BoxMatch, bounding_box, message_agreement, search_box, select_mask
-from murmell.trustmark import TrustMarkAdapter
+from marktrace.localize import BoxMatch, bounding_box, message_agreement, search_box, select_mask
+from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_bench import evaluate
 from .invisible_corpus import Corpus, load

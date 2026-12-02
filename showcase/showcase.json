@@ -1,6 +1,6 @@
 {
-  "slug": "murmell",
-  "title": "Murmell: invisible watermark localisation",
+  "slug": "marktrace",
+  "title": "Marktrace: invisible watermark localisation",
   "tagline": "Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) after splicing, inpainting or cropping.",
   "problem": "After splicing, inpainting or cropping, an image may retain fragments of an invisible watermark that a global decoder flags without locating.",
   "approach": "Extract local bit-logit evidence maps from TrustMark, WAM and PixelSeal decoders and fuse them with an ImageNet U-Net, alongside a CPU/ONNX TrustMark CLI.",
@@ -22,7 +22,7 @@
   "reproduce": [
     "python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'",
     "make weights",
-    "murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png",
+    "marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png",
     "make bench"
   ],
   "results": [
@@ -64,5 +64,5 @@
     "Tasks 2 and 3 run on synthetic reproductions of their competition settings."
   ],
   "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the European AI Championship. Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
-  "repo": "https://github.com/Wassbdr/murmell"
+  "repo": "https://github.com/Wassbdr/marktrace"
 }

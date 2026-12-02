@@ -7,8 +7,8 @@ from pathlib import Path
 import torch
 from torch import Tensor, nn
 
-from murmell.invisible_model import ResNetUnet
-from murmell.provenance import DEFAULT_WEIGHTS
+from marktrace.invisible_model import ResNetUnet
+from marktrace.provenance import DEFAULT_WEIGHTS
 
 
 class ProbabilityMask(nn.Module):

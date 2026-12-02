@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
-from murmell.provenance import DEFAULT_WEIGHTS
+from marktrace.provenance import DEFAULT_WEIGHTS
 
 from .invisible_bench import fit_threshold
 from .invisible_corpus import SCORED, TRAIN, Corpus, load
@@ -168,19 +168,19 @@ def main() -> None:
         "## One model, three families (headline)",
         table(mixed),
     ]
-    lines.append(f"Frozen choice: {final} has the higher pooled dev mIoU of the two fused rows and is the murmell "
+    lines.append(f"Frozen choice: {final} has the higher pooled dev mIoU of the two fused rows and is the marktrace "
                  "model in every comparison below.")
     best = max((name for name in mixed if name not in FUSED),
                key=lambda name: mixed[name]["held-out"].mean())
-    lines.append(f"Held-out difference between the murmell model and the strongest other row ({best}): "
+    lines.append(f"Held-out difference between the marktrace model and the strongest other row ({best}): "
                  f"{difference(mixed[final], mixed[best], 'held-out')}.")
     for family, rows in families.items():
         lines += [f"## {NAMES[family]}", table(rows)]
         native = rows[NATIVE[family] + ", dev threshold"]
-        lines.append(f"Murmell model minus {NATIVE[family]} (dev threshold): hard "
+        lines.append(f"Marktrace model minus {NATIVE[family]} (dev threshold): hard "
                      f"{difference(rows[final], native, 'hard')}, held-out "
                      f"{difference(rows[final], native, 'held-out')}.")
-        lines.append("Held-out mIoU of the murmell model by regime: " + ", ".join(
+        lines.append("Held-out mIoU of the marktrace model by regime: " + ", ".join(
             f"{regime} {rows[final]['held-out'][:, i::3].mean():.4f}" for i, regime in enumerate(REGIMES)) + ".")
     lines += ["## Ablation: what each stage adds",
               "Paired differences on the pooled three-family images, same bootstrap.",

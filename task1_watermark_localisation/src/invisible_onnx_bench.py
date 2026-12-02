@@ -14,9 +14,9 @@ from numpy.typing import NDArray
 from torch import Tensor
 from torch.nn import functional as F
 
-from murmell.invisible_model import ResNetUnet
-from murmell.onnx import ProbabilityMask, export_mask_model
-from murmell.provenance import DEFAULT_WEIGHTS
+from marktrace.invisible_model import ResNetUnet
+from marktrace.onnx import ProbabilityMask, export_mask_model
+from marktrace.provenance import DEFAULT_WEIGHTS
 
 
 def milliseconds(run: Callable[[Tensor], NDArray], sample: Tensor, repeats: int = 50) -> float:

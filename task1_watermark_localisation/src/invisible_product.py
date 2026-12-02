@@ -11,9 +11,9 @@ import torch
 from numpy.typing import NDArray
 from PIL import Image
 
-from murmell.invisible_model import ResNetUnet
-from murmell.provenance import DEFAULT_WEIGHTS, Family, Gates, recover_local
-from murmell.trustmark import TrustMarkAdapter
+from marktrace.invisible_model import ResNetUnet
+from marktrace.provenance import DEFAULT_WEIGHTS, Family, Gates, recover_local
+from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_data import DEV, HELD_OUT, MAIN, EditConfig, make_invisible_scene
 

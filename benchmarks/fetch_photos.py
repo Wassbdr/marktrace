@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 
 API = "https://commons.wikimedia.org/w/api.php"
-HEADERS = {"User-Agent": "murmell-bench/0.4 (https://github.com/Wassbdr/murmell)"}
+HEADERS = {"User-Agent": "marktrace-bench/0.4 (https://github.com/Wassbdr/marktrace)"}
 MANIFEST = Path(__file__).with_name("photos.csv")
 FIELDS = ("split", "id", "topic", "title", "author", "licence", "page", "url", "sha256")
 TOPICS = (

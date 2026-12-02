@@ -13,8 +13,8 @@ from src.invisible_data import CELLS, SIZE, make_invisible_scene, photo, pool
 from src.invisible_product import EccEmbedder
 from src.metric import miou_image
 
-from murmell import ProvenanceDetector
-from murmell.trustmark import TrustMarkAdapter
+from marktrace import ProvenanceDetector
+from marktrace.trustmark import TrustMarkAdapter
 
 matplotlib.use("Agg")
 
@@ -68,8 +68,8 @@ def write_metadata(example: dict) -> None:
     measured = json.loads((ROOT / "benchmarks/invisible.json").read_text())
     prior = json.loads((SHOWCASE / "showcase.json").read_text())
     data = {
-        "slug": "murmell",
-        "title": "Murmell: invisible watermark localisation",
+        "slug": "marktrace",
+        "title": "Marktrace: invisible watermark localisation",
         "tagline": "Find the parts of an edited image that still carry an invisible provenance watermark.",
         "problem": "An image may still carry bits of a watermark after splicing, inpainting, or cropping.",
         "approach": "Turn the local bit logits of the TrustMark, WAM and PixelSeal decoders into evidence maps and fuse them with a U-Net.",
@@ -77,7 +77,7 @@ def write_metadata(example: dict) -> None:
         "demo": {"gif": "showcase/demo.gif", "mp4": "showcase/demo.mp4", "poster": "showcase/poster.png",
                  "kind": "synthetic", "caption": f"Spliced example, seed {example['seed']}, index {example['index']}."},
         "reproduce": ["python -m pip install -r benchmarks/requirements.txt -e .", "make weights",
-                      "murmell-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png"],
+                      "marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png"],
         "results": measured["showcase_results"] + prior["results"][-2:],
         "limits": [
             "The product ships the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
@@ -86,7 +86,7 @@ def write_metadata(example: dict) -> None:
             "Tasks 2 and 3 simulate their competition settings.",
         ],
         "role": prior["role"],
-        "repo": "https://github.com/Wassbdr/murmell",
+        "repo": "https://github.com/Wassbdr/marktrace",
     }
     (SHOWCASE / "showcase.json").write_text(json.dumps(data, indent=2) + "\n")
     print("Wrote edited example, showcase/poster.png and showcase/showcase.json")

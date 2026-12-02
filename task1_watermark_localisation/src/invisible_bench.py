@@ -12,8 +12,8 @@ from numpy.typing import NDArray
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from murmell.invisible_model import ResNetUnet
-from murmell.trustmark import TrustMarkAdapter
+from marktrace.invisible_model import ResNetUnet
+from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_corpus import SCORED, Corpus, load
 from .invisible_data import CELLS, REGIMES, SIZE
