@@ -5,7 +5,7 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 from torchvision.models import ResNet50_Weights, resnet50
 
-from murmell.localize import CELLS
+from marktrace.localize import CELLS
 
 
 class ResNetUnet(nn.Module):

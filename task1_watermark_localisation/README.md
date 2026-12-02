@@ -3,7 +3,7 @@
 Each test image carries a PixelSeal, TrustMark or StegaStamp watermark over part of the frame. We predict a 128×128 mask
 of the watermarked cells. The method and the embedded message are given for every image.
 
-Submission: [B28_final.pt](https://github.com/Wassbdr/murmell/releases/tag/task1-best-model), attached to the release `task1-best-model` (16.7 MB; MD5
+Submission: [B28_final.pt](https://github.com/Wassbdr/marktrace/releases/tag/task1-best-model), attached to the release `task1-best-model` (16.7 MB; MD5
 `bfbf5f3a24b65f406236c83552c82434`, as in [submission/B28_spec.json](submission/B28_spec.json)). Nested 5-fold CV 0.8285 on the 510 training images,
 public leaderboard 0.8127. The CV is optimistic: it is nested per stage, not end to end, and the final list of chains was
 shortened after seeing their scores. Before the results we expected about 0.81 on the hidden split. The final score on

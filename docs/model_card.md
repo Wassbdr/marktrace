@@ -1,4 +1,4 @@
-# Murmell invisible-watermark model card
+# Marktrace invisible-watermark model card
 
 ## Intended use
 
@@ -48,11 +48,11 @@ that the predicted mask can miss.
 ## Rebuild and CPU export
 
 Run `make weights` to rebuild the seed-0 detector and its calibration card. The checkpoint
-is stored outside the package under `~/.cache/murmell/`. The reference checkpoint is 97,405,542 bytes,
+is stored outside the package under `~/.cache/marktrace/`. The reference checkpoint is 97,405,542 bytes,
 with SHA-256 `05091731bd4df683faf6840716b74067c32fbe6fea1d9451295899c2231937f1`.
 The command records the digest in the calibration card. Do not use weights from an untrusted source.
 
-`murmell-export detector.onnx` exports just the U-Net and its RGB normalization and sigmoid.
+`marktrace-export detector.onnx` exports just the U-Net and its RGB normalization and sigmoid.
 The graph takes float32 NCHW RGB in `[0, 1]` with a dynamic batch axis and emits cell probabilities.
 Decoder, gates, window search and overlay run outside the graph.
 

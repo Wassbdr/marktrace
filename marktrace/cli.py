@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from PIL import Image
 
-from murmell.provenance import DEFAULT_WEIGHTS, ProvenanceDetector
+from marktrace.provenance import DEFAULT_WEIGHTS, ProvenanceDetector
 
 
 def open_image(path: Path) -> Image.Image:

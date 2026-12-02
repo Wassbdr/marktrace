@@ -12,11 +12,11 @@ from numpy.typing import NDArray
 from PIL import Image
 from torch import nn
 
-from murmell.invisible_model import ResNetUnet
-from murmell.localize import CELLS, Box, BoxMatch, Decoder, crop_cells, probe_boxes, search_box, select_mask
-from murmell.trustmark import TrustMarkAdapter
+from marktrace.invisible_model import ResNetUnet
+from marktrace.localize import CELLS, Box, BoxMatch, Decoder, crop_cells, probe_boxes, search_box, select_mask
+from marktrace.trustmark import TrustMarkAdapter
 
-DEFAULT_WEIGHTS = Path.home() / ".cache" / "murmell" / "trustmark.pt"
+DEFAULT_WEIGHTS = Path.home() / ".cache" / "marktrace" / "trustmark.pt"
 
 
 class RecoveringDecoder(Decoder, Protocol):

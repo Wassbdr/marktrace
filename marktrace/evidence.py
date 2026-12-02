@@ -8,7 +8,7 @@ from numpy.typing import NDArray
 from torch import Tensor
 from torch.nn import functional as F
 
-from murmell.localize import CELLS
+from marktrace.localize import CELLS
 
 CHANNELS = 9
 
