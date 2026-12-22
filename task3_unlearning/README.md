@@ -1,5 +1,7 @@
 # Task 3: unlearning
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 A ViT-B/16 classifier (100 classes) must forget 3,500 of its training images: behave on them, and on hidden altered
 copies of them, like models retrained from scratch without them ("gold"), while staying identical to the original
 everywhere else. No labels, no retain data, no gold model. Score = forget × retain, with forget = (loss mean/std match)

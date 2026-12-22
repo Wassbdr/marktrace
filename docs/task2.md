@@ -1,5 +1,7 @@
 # Task 2: model equality
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 Run `make task2` after installation, or `python -m simlab.run` from `task2_model_equality/`.
 The simulation groups 33 endpoints by shared base and exact model identity. It uses toy responses, not the
 competition API. It writes per-seed CSVs to `out/simlab/` and the summary and chart to `results/`.

@@ -1,5 +1,7 @@
 # Task 3: unlearning refit
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 Run `make task3` after installation, or `python -m simlab.refit` from `task3_unlearning/`.
 It backtests a local score forecast against synthetic scoring receipts. It does not train or unlearn a real
 classifier. Each seed writes its receipts under `out/simlab/`; the summary and chart go to `results/`.

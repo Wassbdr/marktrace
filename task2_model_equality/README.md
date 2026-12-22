@@ -1,5 +1,7 @@
 # Task 2: model equality
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 33 black-box LLM endpoints (`ep-01` to `ep-33`): text in, text out, at most 100 answers per endpoint, no logprobs,
 sampling settings ignored. Decide which endpoints share a base model (family) and which serve exactly the same model.
 Disguises keep the model identity (system prompt, persona, watermark, decoding). Traps change it (fp8 quantisation,
