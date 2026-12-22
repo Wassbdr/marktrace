@@ -40,7 +40,8 @@ The run rewrites the tracked chart, which can change with the Matplotlib version
 
 Setup: seeds 0-4, 8 initial designs + 14 rounds per seed, numpy only, 8-core CPU. The forecast has a lower mean error
 than the parent baseline but wins less than half the time: near the optimum the changes are smaller than the noise of
-the 30 % public split. The competition-time error (0.004) cannot be rerun without the receipts and is not claimed here.
+the 30 % public split. The error of 0.004 given under Validation below was measured during the competition and cannot be
+reproduced from this repository, which does not have the receipts.
 
 ![forecast vs actual](results/simlab_forecast_vs_actual.png)
 
@@ -81,7 +82,8 @@ image by image, then repairing everything else. On 500 forget images, our final 
 
 - **Global parameters only.** The public/private split is done image by image with a hash. Our refit loop moves a few
   global parameters applied to all 3,500 images at once, so it cannot learn which images are public.
-- **Forecast before seeing.** Before each submission we forecast its score from earlier results only. On 11 submissions:
+- **Forecast before seeing.** Measured during the competition; the receipts are not in this repository, so these
+  figures cannot be reproduced from it. Before each submission we forecast its score from earlier results only. On 11 submissions:
   mean error 0.004, against 0.011 for "same score as the parent", closer than the parent 11 times out of 11, right
   direction 11 times out of 11 ([backtest/backtest_recorded_forecasts.py](backtest/backtest_recorded_forecasts.py)).
 - **One bench for every candidate.** Same inputs and file hashes for all: retention on 202 generated images never used
