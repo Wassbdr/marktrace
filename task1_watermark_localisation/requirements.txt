@@ -1,4 +1,4 @@
-# Task 1 (synthetic pipeline, predict.py, app.py). CPU wheels: pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+# Task 1 (synthetic pipeline, app.py). CPU wheels: pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
 torch>=2.2
 torchvision>=0.17
 segmentation-models-pytorch>=0.3.3
