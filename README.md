@@ -77,7 +77,7 @@ How the competition solution worked: [Task 1 write-up](task1_watermark_localisat
 
 - [Tutorial](docs/tutorial.md): CLI, Python API, Gradio UI and ONNX export (`21.62 ms` PyTorch vs `9.99 ms` ONNX Runtime per 128px image on CPU).
 - [Model card](docs/model_card.md), [architecture](docs/architecture.md), and [public benchmark sources & licences](benchmarks/invisible-sources.md).
-- Quality checks: `make test` and `make lint`.
+- Quality checks, after the detector install above: `pip install -e '.[dev]'`, then `make test` and `make lint`.
 
 ## Known limits
 
