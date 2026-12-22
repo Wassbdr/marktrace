@@ -104,6 +104,7 @@ a diagnosis per endpoint and a confidence per pair out. Its run on all our answe
 
 ```
 export HACKATHON_API_KEY=...            # never committed
+export HACKATHON_BASE=...               # address of the organisers' server, not stored here
 python tests/collect.py answers.jsonl 16            # collection (resumable)
 python pipeline/me_pipeline.py --config pipeline/config_scored.json --answers answers.jsonl --out out/
 python tests/submit.py NAME 'ep-a+ep-b;ep-c+ep-d'   # groups, everything else is its own model

@@ -23,8 +23,7 @@ python me_pipeline.py --config CONFIG.json --answers A.jsonl [B.jsonl ...] --out
 - `--redecide`: reuse `OUTDIR/state.pkl` (measurements of a previous run) and only redo the decision, for example after `--set`.
 - `--set`    : threshold overrides, for example `--set gfp_self=5 gfp_pair=5 gfp_rows=long`.
 
-Needs a GPU, `torch`, `transformers`, `peft`, `numpy`. On our GPU machines:
-`export HF_HOME=$HOME/hf; /opt/pytorch/bin/python me_pipeline.py ...`. GPU memory stays under 12 GB (checkpoints above 1.7 B
+Needs a GPU, `torch`, `transformers`, `peft`, `numpy`. GPU memory stays under 12 GB (checkpoints above 1.7 B
 parameters are scored in float16 and differentiated in bfloat16).
 
 ## Config
