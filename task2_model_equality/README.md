@@ -27,11 +27,12 @@ python -m pytest -q tests
 | Synthetic bench (5 seeds, 33 endpoints each) | Value |
 |---|---|
 | Family MCC | **1.000** on every seed |
-| Same-model MCC | 0.882 mean (1.000, 0.931, 0.931, 0.863, 0.714) |
+| Same-model MCC | 0.882 mean (seeds 0 to 4: 0.7142, 1.0000, 0.9238, 0.9238, 0.8473) |
 | Task score (10 % family + 90 % model) | **0.894** mean |
 
-Setup: seeds 0-4, numpy only, 8-core CPU, about 8 s per seed. Errors are mostly the weakest adapter dose (0.2) read as the
-base and disguises left unresolved; they are listed per endpoint in `results/simlab.json`.
+Setup: seeds 0-4, numpy only, 8-core CPU, about 8 s per seed. Of the 8 wrong endpoints over the five seeds, 4 are disguises or
+plain endpoints left unresolved, 3 are read as an adapter and 1 is the weakest adapter dose (0.2) read as the base. They
+are listed per endpoint in `results/simlab.json`.
 
 ![family comparison](results/simlab_family_comparison.png)
 
