@@ -1,6 +1,10 @@
 # Marktrace
 
-Localise surviving invisible provenance watermarks (TrustMark, WAM, PixelSeal) after splicing, inpainting or cropping. Built from our 1st-overall solution at the European AI Championship (organised by CISPA and Fraunhofer AISEC with Meta).
+Find which pixels of an edited image still carry an invisible provenance watermark, after splicing, inpainting or cropping.
+
+**1st place overall at the European AI Championship** (AI security, Paris, 21 and 22 November 2026, organised by CISPA and Fraunhofer AISEC with Meta). Team Murmell, 3 people, scored 0.9819 against 0.9153 for 2nd place, among the 44 teams with a score on all three tasks, on the hidden 70 % of the data ([final leaderboard](final_leaderboard.png), [slides](<slides/Murmell - Tasks 1 to 3 (6 min).pdf>)). Wassim Badraoui owned Task 1, watermark localisation, end to end (`0.8328` mIoU). The two teammates led Task 2 (model equality testing) and Task 3 (machine unlearning).
+
+A normal watermark decoder answers "is there a mark?" for a whole image. Once someone pastes a watermarked object into another picture, it cannot say where the mark is. This repository predicts a 128 x 128 mask of the marked cells.
 
 <img src="showcase/demo.gif" alt="Gradio shows the edited image, decoded regime and predicted watermark mask" width="560">
 
@@ -14,11 +18,11 @@ make weights
 marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
 ```
 
-`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `marktrace-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), whereas the three-family unified model below is reproduced via the benchmark harness (`make bench`).
+`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `marktrace-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), The three-family model of the benchmark below is not packaged; [`benchmarks/README.md`](benchmarks/README.md) lists the commands that rebuild it.
 
 ## Public multi-family benchmark (266 CC0 photos)
 
-Blind localisation (no ground-truth bit payload given at test time) across 266 CC0 photographs with disjoint training and held-out splits. One unified model covers **TrustMark, Watermark Anything (WAM) and PixelSeal** (450 scenes per split, 3 training seeds, 95% bootstrap confidence intervals over images and seeds; full protocol and ablations in [`benchmarks/results.md`](benchmarks/results.md)):
+Blind localisation (the embedded message is not given to any method) across 266 CC0 photographs with disjoint training and held-out splits. One unified model covers **TrustMark, Watermark Anything (WAM) and PixelSeal** (450 scenes per split, 3 training seeds, 95% bootstrap confidence intervals over images and seeds; full protocol and ablations in [`benchmarks/results.md`](benchmarks/results.md), commands to rebuild it in [`benchmarks/README.md`](benchmarks/README.md)):
 
 | Method | Hard `mIoU` | Held-out `mIoU` [95% CI] |
 |---|---:|---:|
@@ -36,12 +40,18 @@ Edited RGB -+-> family decoder, no message -> evidence maps -+
             +-> ImageNet U-Net -> cell features -------------+
 ```
 
-## European AI Championship provenance
+## Competition and public benchmark are two different measurements
 
-Team Murmell (3 members) finished **1st overall of 44 teams** (`0.9819` combined score) at the European AI Championship Finals in Paris:
+| | Competition, Task 1 | Public benchmark (table above) |
+|---|---|---|
+| Watermarks | Pixel Seal, TrustMark, StegaStamp | TrustMark, WAM, PixelSeal |
+| Images | organisers' data, not in this repository | 266 CC0 photos, synthetic edits |
+| Embedded message given to the method | yes | no |
+| Score (mIoU) | `0.8328` on the hidden 70 % | `0.5960` on held-out photos |
 
-- **Task 1 (post-hoc watermark localisation):** `0.8328` `mIoU` on the hidden 70% test split, designed and implemented end to end by Wassim Badraoui ([competition write-up](task1_watermark_localisation/README.md) and [technical report](task1_watermark_localisation/REPORT.md); zero competition data are used in the CC0 benchmark above).
-- **Task 2 (black-box model equality) & Task 3 (machine unlearning forecasting):** built by teammates during the competition and packaged here with synthetic CPU reproductions (`make task2`, `make task3`; see [`docs/task2.md`](docs/task2.md) and [`docs/task3.md`](docs/task3.md)).
+**The two scores cannot be compared.** StegaStamp is not in the public benchmark because [no licence could be verified for its checkpoint](benchmarks/invisible-sources.md). WAM was not a competition watermark; its own decoder outputs a mask, which gives a native baseline to compare with.
+
+How the competition solution worked: [Task 1 write-up](task1_watermark_localisation/README.md) and [technical report](task1_watermark_localisation/REPORT.md). Tasks 2 and 3 are the teammates' work; the repository has CPU reproductions of their settings on synthetic data (`make task2`, `make task3`, see [`docs/task2.md`](docs/task2.md) and [`docs/task3.md`](docs/task3.md)).
 
 ## Documentation & reproduction
 
