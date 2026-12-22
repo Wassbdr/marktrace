@@ -34,7 +34,7 @@ make weights
 marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
 ```
 
-The install took 13 minutes on our test machine (empty cache, slow connection). `make weights` downloads the 266 CC0 photos and Adobe's TrustMark Q checkpoint, builds the training scenes, trains the U-Net and calibrates its decision gates. [`benchmarks/README.md`](benchmarks/README.md) gives, on 8 CPU threads, about 80 minutes for the scenes and 45 minutes for the gates, plus the training.
+On our test machine the install took 13 minutes (empty cache, slow connection) and the photo download 7 minutes. Plan about 4 GB of disk: 1.5 GB for the environment, and the training scenes take about 1.8 GB. `make weights` downloads the 266 CC0 photos and Adobe's TrustMark Q checkpoint, builds the training scenes, trains the U-Net and calibrates its decision gates. [`benchmarks/README.md`](benchmarks/README.md) gives, on 8 CPU threads, about 80 minutes for the scenes and 45 minutes for the gates, plus the training.
 
 `marktrace-detect` and the Gradio app (`task1_watermark_localisation/app.py`) handle **TrustMark** only. They return an empty mask unless a message decodes with enough confidence from the whole image or from a crop. The three-family model of the benchmark below is not packaged; [`benchmarks/README.md`](benchmarks/README.md) lists the commands that rebuild it.
 
