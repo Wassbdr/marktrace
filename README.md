@@ -23,6 +23,8 @@ make task3   # 12 s on our test machine
 make task2   # 2 min 46 s on the same machine
 ```
 
+The machine is a laptop with an AMD Ryzen 5 5600H, running Linux under WSL. Both commands rewrite a tracked chart, which can change with the Matplotlib version; undo that with `git checkout -- task2_model_equality/results/simlab_family_comparison.png task3_unlearning/results/simlab_forecast_vs_actual.png`.
+
 ### Watermark detector (Task 1, TrustMark only)
 
 Python 3.10 or 3.11:

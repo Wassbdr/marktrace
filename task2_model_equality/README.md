@@ -9,7 +9,7 @@ LoRA adapters at different strengths). Score: MCC over the 528 pairs, 10 % famil
 **Final score (hidden 70 %): 1.0000**, 1st, tied with three other teams.
 
 
-## Run it from a clean clone (synthetic bench, CPU, about 1 minute)
+## Run it from a clean clone (synthetic bench, CPU)
 
 The real endpoints and checkpoints are gone, so [simlab/](simlab/) rebuilds the problem with toy language models:
 3 seeded bigram "base models", 11 endpoints each (6 disguises: plain, replaced system prompt, persona, temperature,
@@ -30,7 +30,7 @@ python -m pytest -q tests
 | Same-model MCC | 0.882 mean (seeds 0 to 4: 0.7142, 1.0000, 0.9238, 0.9238, 0.8473) |
 | Task score (10 % family + 90 % model) | **0.894** mean |
 
-Setup: seeds 0-4, numpy only, 8-core CPU, about 8 s per seed. Of the 8 wrong endpoints over the five seeds, 4 are disguises or
+Setup: seeds 0-4, numpy only, CPU. `make task2` took 2 min 46 s on a laptop with an AMD Ryzen 5 5600H (WSL). Of the 8 wrong endpoints over the five seeds, 4 are disguises or
 plain endpoints left unresolved, 3 are read as an adapter and 1 is the weakest adapter dose (0.2) read as the base. They
 are listed per endpoint in `results/simlab.json`.
 
