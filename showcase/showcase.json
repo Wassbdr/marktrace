@@ -62,6 +62,6 @@
     "An empty mask does not establish that a watermark is absent.",
     "Tasks 2 and 3 run on synthetic reproductions of their competition settings."
   ],
-  "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the European AI Championship. Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
+  "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the Paris regional stage of the European AI Championship (https://luma.com/iwlbokns). Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
   "repo": "https://github.com/Wassbdr/marktrace"
 }
