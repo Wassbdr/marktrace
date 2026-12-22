@@ -50,6 +50,8 @@ Blind localisation (the embedded message is not given to any method) across 266 
 | ImageNet U-Net without decoder evidence | 0.4123 | 0.3617 [0.3349, 0.3898] |
 | All-empty baseline | 0.3250 | 0.3066 [0.2916, 0.3196] |
 
+The Hard scenes reuse the training photos and edit ranges. The held-out scenes use unseen photos and stronger JPEG, crop and resampling, so read that column to judge generalisation.
+
 On WAM edits alone, Marktrace reaches **0.8085 [0.7705, 0.8420]** held-out `mIoU` against **0.6229 [0.5858, 0.6602]** for WAM's native mask. On PixelSeal, the held-out margin over local bit agreement (`+0.0293 [-0.0080, +0.0659]`) includes zero.
 
 ```text
