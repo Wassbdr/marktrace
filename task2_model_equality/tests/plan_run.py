@@ -1,7 +1,7 @@
 """Generic direct collector. usage: plan_run.py PLAN.jsonl OUT.jsonl   PLAN lines: {"endpoint","id","prompt","max_tokens"}; resumable on (endpoint,id)."""
 import os
 import json, sys, time, threading, pathlib, urllib.request, urllib.error, collections
-KEY = os.environ['HACKATHON_API_KEY']; BASE = os.environ.get('HACKATHON_BASE', 'http://34.147.229.55') + '/33-model-equality/v1'
+KEY = os.environ['HACKATHON_API_KEY']; BASE = os.environ['HACKATHON_BASE'] + '/33-model-equality/v1'
 plan = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]; out_p = sys.argv[2]
 done = set()
 if pathlib.Path(out_p).exists():
