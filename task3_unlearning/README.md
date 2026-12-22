@@ -27,6 +27,8 @@ python -m simlab.refit --seeds 0 1 2 3 4      # -> results/simlab.json, results/
 python -m pytest -q tests
 ```
 
+The run rewrites the tracked chart, which can change with the Matplotlib version; undo with `git checkout -- results/simlab_forecast_vs_actual.png`.
+
 | Synthetic backtest (5 seeds × 14 forecasts) | Value |
 |---|---|
 | Forecast mean absolute error | **0.0106** |

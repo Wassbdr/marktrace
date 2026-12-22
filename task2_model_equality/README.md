@@ -24,6 +24,8 @@ python -m simlab.run --seeds 0 1 2 3 4        # -> results/simlab.json, results/
 python -m pytest -q tests
 ```
 
+The run rewrites the tracked chart, which can change with the Matplotlib version; undo with `git checkout -- results/simlab_family_comparison.png`.
+
 | Synthetic bench (5 seeds, 33 endpoints each) | Value |
 |---|---|
 | Family MCC | **1.000** on every seed |
