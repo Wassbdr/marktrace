@@ -8,7 +8,8 @@ make weights
 marktrace-detect path/to/edited.jpg --method trustmark -o mask.png
 ```
 
-The rebuild downloads Adobe's official Q model and trains the localizer on CPU. The PNG contains 128 by 128 cells.
+The rebuild downloads Adobe's official Q model and trains the localizer on CPU. Plan more than two hours (see the
+[benchmark timings](../benchmarks/README.md)). The PNG contains 128 by 128 cells.
 White denotes predicted watermarked cells. For an overlay on the original image, resize the mask with nearest
 neighbour interpolation and use it as an alpha mask.
 

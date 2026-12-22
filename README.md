@@ -8,17 +8,35 @@ A normal watermark decoder answers "is there a mark?" for a whole image. Once so
 
 <img src="showcase/demo.gif" alt="Gradio shows the edited image, decoded regime and predicted watermark mask" width="560">
 
-## Quickstart (shipped TrustMark CPU / ONNX detector)
+## Run it
 
-When watermarked images are edited or spliced into third-party media (relevant to provenance verification under EU AI Act Article 50), a global watermark decoder can no longer tell *which pixels* carry the mark. `marktrace-detect` packages a CPU-ready TrustMark decoder + 128x128 U-Net pipeline (with optional ONNX Runtime acceleration):
+No trained detector weights are published, so the first run trains them. **Plan more than two hours on a CPU.**
+
+### Quick check (no watermark model, about 3 minutes of compute)
+
+The synthetic reproductions of Tasks 2 and 3 (the teammates' parts) need only NumPy and Matplotlib:
 
 ```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r task2_model_equality/requirements.txt -r task3_unlearning/requirements.txt
+make task3   # 12 s on our test machine
+make task2   # 2 min 46 s on the same machine
+```
+
+### Watermark detector (Task 1, TrustMark only)
+
+Python 3.10 or 3.11:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
 python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'
 make weights
 marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png
 ```
 
-`make weights` downloads the CC0 photo split and official TrustMark Q checkpoint, then trains the local U-Net once on CPU. Note the clear scope split: the packaged `marktrace-detect` CLI and Gradio app (`task1_watermark_localisation/app.py`) ship the **TrustMark** path (abstaining unless a full-frame or local window decode clears its calibrated gate), The three-family model of the benchmark below is not packaged; [`benchmarks/README.md`](benchmarks/README.md) lists the commands that rebuild it.
+The install took 13 minutes on our test machine (empty cache, slow connection). `make weights` downloads the 266 CC0 photos and Adobe's TrustMark Q checkpoint, builds the training scenes, trains the U-Net and calibrates its decision gates. [`benchmarks/README.md`](benchmarks/README.md) gives, on 8 CPU threads, about 80 minutes for the scenes and 45 minutes for the gates, plus the training.
+
+`marktrace-detect` and the Gradio app (`task1_watermark_localisation/app.py`) handle **TrustMark** only. They return an empty mask unless a message decodes with enough confidence from the whole image or from a crop. The three-family model of the benchmark below is not packaged; [`benchmarks/README.md`](benchmarks/README.md) lists the commands that rebuild it.
 
 ## Public multi-family benchmark (266 CC0 photos)
 
@@ -62,6 +80,7 @@ How the competition solution worked: [Task 1 write-up](task1_watermark_localisat
 ## Known limits
 
 - The shipped CLI covers TrustMark only and returns an empty mask when no global or local window decode passes its gate (an empty mask does not prove absence of a watermark).
-- Full watermarked frames with small inpainted holes (< 3% area) remain the hardest regime (`0.33` held-out `mIoU` on TrustMark, `0.35` on PixelSeal).
+- In the public benchmark, fully watermarked frames with inpainted holes are the hardest regime on TrustMark (`0.33` held-out `mIoU`) and PixelSeal (`0.35`).
+- Wikimedia Commons re-renders some photos over time. On 22 December 2026, 27 of the 266 downloads differed from the recorded SHA-256, so a rebuild may not give exactly the figures above.
 
 [MIT License](LICENSE).
