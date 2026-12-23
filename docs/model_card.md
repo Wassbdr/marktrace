@@ -52,8 +52,11 @@ that the predicted mask can miss.
 
 ## Rebuild and CPU export
 
-The checkpoint and its calibration card are in `marktrace/weights/`. Convolutions are stored in 16 bits,
-which halves the file. The card records the SHA-256 digest of the file. `make weights` rebuilds both; another
+The checkpoint is a file of the release
+[`detector-weights-1`](https://github.com/Wassbdr/marktrace/releases/tag/detector-weights-1), downloaded on the first
+run. Convolutions are stored in 16 bits, which halves the file. Its calibration card,
+`marktrace/weights/trustmark.json`, is in the package and records the SHA-256 digest that the download must have.
+`make weights` rebuilds both in `marktrace/weights/`, where they replace the released ones; another
 machine gives a different digest and slightly different scores. Do not use weights from an untrusted source.
 
 `marktrace-export detector.onnx` exports just the U-Net and its RGB normalization and sigmoid.

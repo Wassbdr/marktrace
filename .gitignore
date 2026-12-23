@@ -39,3 +39,6 @@ GEMINI.md
 STATUS.md
 PROGRESS.md
 status.md
+
+# Attached to the GitHub release detector-weights-1, never committed
+/marktrace/weights/*.pt

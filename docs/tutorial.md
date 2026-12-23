@@ -7,7 +7,12 @@ python -m pip install '.[app,onnx]' --extra-index-url https://download.pytorch.o
 marktrace-detect path/to/edited.jpg -o found/
 ```
 
-The weights of the localizer are in the package. The first run also downloads Adobe's official Q model (65 MB).
+The first run downloads two files and keeps them: the trained weights of marktrace (49 MB, from the
+[release](https://github.com/Wassbdr/marktrace/releases/tag/detector-weights-1), in `~/.cache/marktrace`) and Adobe's
+official Q model (65 MB). After that, no network is needed. marktrace checks the SHA-256 of its weights at every start.
+
+On a computer without a network, download `trustmark.pt` from that release elsewhere and copy it to the path that the
+error message gives. `MARKTRACE_CACHE` changes the folder and `MARKTRACE_WEIGHTS_URL` the address.
 
 The command prints one line per image and writes two files per image in `found/`:
 

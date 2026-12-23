@@ -1,6 +1,8 @@
 """Adobe TrustMark Q with raw bit logits and BCH message recovery."""
 
+import sys
 from collections.abc import Sequence
+from contextlib import redirect_stdout
 
 import numpy as np
 import torch
@@ -19,7 +21,12 @@ class TrustMarkAdapter:
     def __init__(self) -> None:
         from trustmark import TrustMark
 
-        self.model = TrustMark(model_type="Q", use_ECC=False, device="cpu", loadRemover=False, verbose=False)
+        try:
+            with redirect_stdout(sys.stderr):  # it announces its download on stdout, which would break --json
+                self.model = TrustMark(model_type="Q", use_ECC=False, device="cpu", loadRemover=False, verbose=False)
+        except OSError as exc:
+            raise OSError(f"Cannot load the TrustMark Q model (65 MB, downloaded from Adobe on the first run): {exc}. "
+                          "Check the network and run the command again.") from exc
         if self.model.encoder is None or self.model.decoder is None:
             raise RuntimeError("Could not load the TrustMark Q weights from Adobe.")
         self.model.decoder.decoder.to(memory_format=torch.channels_last)  # a third less time on a CPU

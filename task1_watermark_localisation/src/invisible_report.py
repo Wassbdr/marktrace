@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
-from marktrace.provenance import DEFAULT_WEIGHTS
+from marktrace.download import DEFAULT_WEIGHTS
 
 from .invisible_bench import fit_threshold
 from .invisible_corpus import SCORED, TRAIN, Corpus, load

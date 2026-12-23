@@ -12,11 +12,10 @@ from numpy.typing import NDArray
 from PIL import Image
 from torch import nn
 
+from marktrace.download import DEFAULT_WEIGHTS, find_weights
 from marktrace.invisible_model import ResNetUnet
 from marktrace.localize import CELLS, Box, BoxMatch, Decoder, crop_cells, probe_boxes, search_box, select_mask
 from marktrace.trustmark import TrustMarkAdapter
-
-DEFAULT_WEIGHTS = Path(__file__).with_name("weights") / "trustmark.pt"  # shipped; `make weights` rewrites it
 
 
 class RecoveringDecoder(Decoder, Protocol):
@@ -114,10 +113,7 @@ class ProvenanceDetector:
 
     @classmethod
     def load(cls, weights: str | Path = DEFAULT_WEIGHTS) -> "ProvenanceDetector":
-        path = Path(weights)
-        card_path = path.with_suffix(".json")
-        if not path.is_file() or not card_path.is_file():
-            raise FileNotFoundError(f"Missing weights or calibration at {path}. Run `make weights` or pass --weights.")
+        path, card_path = find_weights(weights)
         card = json.loads(card_path.read_text())
         state = torch.load(path, map_location="cpu", weights_only=True)
         model = ResNetUnet(imagenet=False).eval()

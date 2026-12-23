@@ -37,7 +37,7 @@ marktrace-export = "marktrace.onnx:main"
 packages = ["marktrace"]
 
 [tool.setuptools.package-data]
-marktrace = ["py.typed", "weights/*"]
+marktrace = ["py.typed", "weights/*.json", "weights/*.md"]
 
 [tool.ruff]
 target-version = "py310"
