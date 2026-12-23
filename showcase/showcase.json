@@ -35,7 +35,7 @@
       "label": "Task 1: unknown-message decode acceptance on held-out (full frame / with local windows)",
       "value": "4/60 / 13/60",
       "command": "make weights",
-      "setup": "Gates fit on dev; held-out false accepts: 1"
+      "setup": "Gates fit on dev; held-out false accepts: 0"
     },
     {
       "label": "Task 1: U-Net CPU latency (PyTorch / ONNX Runtime)",

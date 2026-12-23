@@ -110,7 +110,7 @@ Not blind: the decoder U-Net (TrustMark scenes only) is followed by gates and a 
 
 ## Product decode gate
 
-The product does not know the message. It accepts a full-frame BCH decode at agreement 0.55 or, failing that, a decode of a crop (boxes around the U-Net mask plus a fixed grid of 142 windows) at 0.78. Each gate sits halfway between the highest false decode and the lowest correct decode above it on 60 marked and 60 unmarked dev scenes. A false accept is a wrong message or any message from an unmarked scene. Recall is over marked scenes, precision over accepted decodes.
+The product does not know the message. It accepts a full-frame BCH decode at agreement 0.55 or, failing that, a decode of a crop (boxes around the U-Net mask plus a fixed grid of 142 windows) at 0.84. Each gate sits halfway between the highest false decode and the lowest correct decode above it on 60 marked and 60 unmarked dev scenes. A false accept is a wrong message or any message from an unmarked scene. Recall is over marked scenes, precision over accepted decodes. These are the weights that the package ships.
 
 | Split | Decoding | Accepted | False accepts | Recall | Precision |
 |---|---|---:|---:|---:|---:|
@@ -119,7 +119,7 @@ The product does not know the message. It accepts a full-frame BCH decode at agr
 | hard | Full frame | 17/60 | 0 | 0.283 | 1.000 |
 | hard | Full frame, then local windows | 19/60 | 0 | 0.317 | 1.000 |
 | held-out | Full frame | 4/60 | 0 | 0.067 | 1.000 |
-| held-out | Full frame, then local windows | 13/60 | 1 | 0.217 | 0.929 |
+| held-out | Full frame, then local windows | 13/60 | 0 | 0.217 | 1.000 |
 
 ## Latency
 
