@@ -38,7 +38,7 @@ The run rewrites the tracked chart, which can change with the Matplotlib version
 | Forecast closer than the parent baseline | 28 of 70 |
 | Direction of change correct | 53 % |
 
-Setup: seeds 0-4, 8 initial designs + 14 rounds per seed, numpy only, 8-core CPU. The forecast has a lower mean error
+Setup: seeds 0-4, 8 initial designs + 14 rounds per seed, numpy only, on a CPU. The forecast has a lower mean error
 than the parent baseline but wins less than half the time: near the optimum the changes are smaller than the noise of
 the 30 % public split. The error of 0.004 given under Validation below was measured during the competition and cannot be
 reproduced from this repository, which does not have the receipts.
