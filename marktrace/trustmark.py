@@ -22,6 +22,7 @@ class TrustMarkAdapter:
         self.model = TrustMark(model_type="Q", use_ECC=False, device="cpu", loadRemover=False, verbose=False)
         if self.model.encoder is None or self.model.decoder is None:
             raise RuntimeError("Could not load the TrustMark Q weights from Adobe.")
+        self.model.decoder.decoder.to(memory_format=torch.channels_last)  # a third less time on a CPU
         self.backbone = self.model.decoder.decoder.decoder
 
     def embed(self, image: Image.Image, message: NDArray[np.uint8]) -> Image.Image:
@@ -43,7 +44,8 @@ class TrustMarkAdapter:
             ))
             for image in images
         ])
-        logits: Tensor = self.model.decoder.decoder(data.float() / 127.5 - 1)
+        pixels = (data.float() / 127.5 - 1).contiguous(memory_format=torch.channels_last)
+        logits: Tensor = self.model.decoder.decoder(pixels)
         return logits
 
     def recover_all(self, images: Sequence[Image.Image]) -> list[tuple[NDArray[np.uint8], float] | None]:
