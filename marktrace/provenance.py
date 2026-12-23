@@ -16,7 +16,7 @@ from marktrace.invisible_model import ResNetUnet
 from marktrace.localize import CELLS, Box, BoxMatch, Decoder, crop_cells, probe_boxes, search_box, select_mask
 from marktrace.trustmark import TrustMarkAdapter
 
-DEFAULT_WEIGHTS = Path.home() / ".cache" / "marktrace" / "trustmark.pt"
+DEFAULT_WEIGHTS = Path(__file__).with_name("weights") / "trustmark.pt"  # shipped; `make weights` rewrites it
 
 
 class RecoveringDecoder(Decoder, Protocol):
