@@ -116,13 +116,13 @@ def score(tools: dict[str, Method], image: Image.Image, target: Mask) -> dict:
 
 
 def edited(tools: dict[str, Method], adapter: TrustMarkAdapter, count: int, budget: float,
-           forget: Callable[[], None]) -> list[dict]:
+           forget: Callable[[], None], rows: list[dict]) -> list[dict]:
     """Scenes in order, with and without a mark, until a full round of the three edits no longer fits in the budget."""
-    rows: list[dict] = []
+    begin = len(rows) // 2
     start = perf_counter()
-    for first in range(0, count, len(REGIMES)):
-        spent = perf_counter() - start
-        if first and spent * (first + len(REGIMES)) / first > budget:
+    for first in range(begin, count, len(REGIMES)):
+        spent, done = perf_counter() - start, first - begin
+        if done and spent * (done + len(REGIMES)) / done > budget:
             break
         for index in range(first, first + len(REGIMES)):
             for marked in (True, False):
@@ -170,8 +170,7 @@ def report(scenes: list[dict], photos: list[dict], threads: int) -> str:
         "# marktrace and the trustmark package", "",
         "Regenerate with `make rivals`. Per-image results: [rivals.json](rivals.json).", "",
         "No method is told the message, nor whether there is one. Masks are scored on 128 by 128 cells against the pixels",
-        "where the mark was applied. Photos were never used for training. Images come in a fixed order, as many as fit in",
-        "nine minutes for each table. Brackets are bootstrap 95% intervals over images.", "",
+        "where the mark was applied. Photos were never used for training. Images come in a fixed order. Brackets are bootstrap 95% intervals over images.", "",
         f"trustmark {version('trustmark')}, torch {torch.__version__}, {cpu}, {threads} threads.", "",
         "## Edited images", "",
         f"{len(scenes) // 2} edited images with a TrustMark Q message and the same {len(scenes) // 2} without (held-out",
@@ -223,6 +222,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=60, help="most images per table, with a mark and without")
     parser.add_argument("--budget", type=float, default=540, help="seconds per table")
+    parser.add_argument("--resume", action="store_true", help="add edited images to the last run, in the same order")
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
     parser.add_argument("--out", type=Path, default=OUT)
@@ -233,8 +233,9 @@ def main() -> None:
     if not isinstance(adapter, TrustMarkAdapter):
         raise TypeError("This comparison needs TrustMark.")
     tools = methods(detector, adapter)
-    photos = whole(tools, adapter, args.count, args.budget)
-    scenes = edited(tools, adapter, args.count, args.budget, share_windows(adapter))
+    last = json.loads((args.out / "rivals.json").read_text()) if args.resume else {"whole": [], "edited": []}
+    photos = last["whole"] or whole(tools, adapter, args.count, args.budget)
+    scenes = edited(tools, adapter, args.count, args.budget, share_windows(adapter), last["edited"])
     (args.out / "rivals.json").write_text(json.dumps({"edited": scenes, "whole": photos}, indent=1) + "\n")
     (args.out / "rivals.md").write_text(report(scenes, photos, args.threads))
     print((args.out / "rivals.md").read_text())

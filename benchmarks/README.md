@@ -9,7 +9,7 @@ make photos
 ```
 
 WAM and PixelSeal need their official source checkouts, the versions in [meta-requirements.txt](meta-requirements.txt)
-and the MIT checkpoints listed in the [source notes](invisible-sources.md). Nothing from Meta or Adobe is tracked here.
+and the MIT checkpoints listed in the [source notes](invisible-sources.md). No file from Meta or Adobe is tracked here.
 
 ```sh
 export WAM_ROOT=/path/to/watermark-anything WAM_WEIGHTS=/path/to/wam_mit.pth
@@ -36,7 +36,11 @@ python -m src.invisible_report
 
 `make weights` from the repository root runs only the TrustMark steps needed by the product. On 8 CPU threads the
 TrustMark corpus takes about 80 minutes, one three-family training run about 15 minutes and the gate calibration
-about 45 minutes.
+about 45 minutes. On a laptop busy with other work, the run of 23 December 2026 took 64 minutes for the corpus, 16 for
+the training, 13 for the comparison and 203 for the calibration.
+
+`make rivals` compares marktrace with the `trustmark` package ([rivals.md](rivals.md)). It stops after nine minutes for
+whole photos and nine for edited images; `make rivals BENCH_ARGS=--resume` adds edited images in the same order.
 
 Protocol: design choices and thresholds use the dev split only. Hard and held-out were scored once, after the
 model list in `src/invisible_report.py` was fixed. `python benchmarks/fetch_photos.py --build` queries Commons
