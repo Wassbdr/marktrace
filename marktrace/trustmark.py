@@ -62,6 +62,12 @@ class TrustMarkAdapter:
     def recover(self, image: Image.Image) -> tuple[NDArray[np.uint8], float] | None:
         return self.recover_all([image])[0]
 
+    def read(self, message: NDArray[np.uint8]) -> tuple[str, str | None]:
+        """The data bits of a recovered message, and their text when it is printable."""
+        bits, text = (self.model.ecc.decode_bitstream(message[None], MODE=mode)[0][0] for mode in ("binary", "text"))
+        text = str(text).rstrip("\0")
+        return str(bits), text if text and text.isprintable() and text.isascii() else None
+
     def decoded_region(self, image: Image.Image) -> tuple[int, int, int, int] | None:
         width, height = self.model.get_the_image_for_processing(image).size
         if (width, height) == image.size:
