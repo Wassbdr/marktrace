@@ -12,7 +12,7 @@ from src.invisible_bench import Data, EvidenceHead, fit_threshold, summarise
 from src.invisible_corpus import Corpus
 from src.invisible_data import DEV, HELD_OUT, MAIN, REGIMES, cell_mask, make_invisible_scene, pool
 from src.invisible_families import FAMILIES
-from src.invisible_product import fit_gate, gate_report
+from src.invisible_product import fit_gate, gate_report, half
 from src.metric import score
 
 from marktrace.cli import main
@@ -232,6 +232,20 @@ def test_gate_report_counts_wrong_and_clean_decodes_against_precision():
     assert report["full_frame"] == {"accepted": 1, "marked": 4, "false_accepts": 0, "recall": 0.25, "precision": 1.0}
     assert report["with_local_windows"] == {"accepted": 2, "marked": 4, "false_accepts": 1, "recall": 0.5,
                                             "precision": 2 / 3}
+
+
+def test_rounded_weights_load_back_as_the_same_mask():
+    torch.manual_seed(0)
+    model = ResNetUnet(imagenet=False).eval()
+    rounded = ResNetUnet(imagenet=False).eval()
+    model.encoder.bn1.running_var.fill_(1e-9)  # 16 bits would make it 0
+    state = half(model.state_dict())
+    assert state["mask.weight"].dtype == torch.float16 and state["encoder.bn1.running_var"].min() > 0
+    rounded.load_state_dict(state)
+    assert rounded.mask.weight.dtype == torch.float32
+    pixels = torch.rand(1, 3, 128, 128) * 2 - 1
+    with torch.inference_mode():
+        assert torch.allclose(model(pixels), rounded(pixels), atol=0.02)
 
 
 def test_product_gate_excludes_clean_calibration_decodes():
