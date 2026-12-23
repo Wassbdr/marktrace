@@ -28,8 +28,9 @@ polygon cutout of a different licensed photo, not a semantic object annotation.
 | MobileSAM | [Apache 2.0](https://github.com/ChaoningZhang/MobileSAM/blob/f706ad9c4eb7f219c00d9050e46328518ffb65d2/LICENSE); the [checkpoint is tracked in the licensed source tree](https://github.com/ChaoningZhang/MobileSAM/tree/f706ad9c4eb7f219c00d9050e46328518ffb65d2/weights). | May generate masks for the licensed inputs. |
 | SAM ViT-B | [Apache 2.0 code and model](https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/README.md#license), [checkpoint](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth). | May generate masks for the licensed inputs. |
 
-No external weights are shipped by the package. When redistributing model code or weights,
-include the applicable third-party notices.
+The package ships one file of weights, trained here from Adobe's TrustMark Q decoder (MIT), with
+[its notice](../marktrace/weights/NOTICE.md). The other models are downloaded from their authors. When
+redistributing model code or weights, include the applicable third-party notices.
 
 ## Running the Meta models
 

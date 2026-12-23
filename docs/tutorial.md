@@ -3,20 +3,19 @@
 Use Python 3.10 or 3.11. In a clone of this repository:
 
 ```sh
-python -m pip install -r benchmarks/requirements.txt -e '.[app,onnx]'
-make weights
+python -m pip install '.[app,onnx]' --extra-index-url https://download.pytorch.org/whl/cpu
 marktrace-detect path/to/edited.jpg -o found/
 ```
 
-`make weights` downloads Adobe's official Q model and trains the localizer on CPU. Plan more than two hours (see the
-[benchmark timings](../benchmarks/README.md)).
+The weights of the localizer are in the package. The first run also downloads Adobe's official Q model (65 MB).
 
 The command prints one line per image and writes two files per image in `found/`:
 
 - `edited-overlay.png`, your image with the marked cells in teal;
 - `edited-mask.png`, 128 by 128 cells, white where the mark is predicted.
 
-Give several images at once to load the model only once. `-o mask.png` writes just the mask of a single image.
+Give several images at once to load the model only once. A photo without a mark takes the longest, because every part
+of it is tried before the answer ([times](../benchmarks/rivals.md)). `-o mask.png` writes just the mask of a single image.
 
 ## Read the result
 
