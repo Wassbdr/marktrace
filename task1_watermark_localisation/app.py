@@ -19,12 +19,6 @@ def detector() -> ProvenanceDetector:
     return ProvenanceDetector.load()
 
 
-def overlay(image: Image.Image, mask: Image.Image) -> Image.Image:
-    color = Image.new("RGB", image.size, (0, 250, 186))
-    alpha = mask.resize(image.size, Image.Resampling.NEAREST).point(lambda p: p * 0.48)
-    return Image.composite(color, image, alpha)
-
-
 def run(
     img: NDArray[np.uint8] | None, method: str = "auto",
 ) -> tuple[Image.Image | None, Image.Image | None, str]:
@@ -37,9 +31,9 @@ def run(
         return None, None, str(exc)
     if result.method is None:
         return image, result.mask, "No confident decode. An empty mask does not prove the image is unmarked."
-    area = float(np.asarray(result.mask).mean() / 255)
-    info = f"**{result.method}** · {result.regime} · predicted watermarked cells: {area:.1%}"
-    return overlay(image, result.mask), result.mask, info
+    info = (f"**{result.method}** · {result.regime} · predicted watermarked cells: {result.area:.1%}  \n"
+            f"Message: `{result.message}`" + (f" (`{result.text}` as text)" if result.text else ""))
+    return result.overlay(image), result.mask, info
 
 
 with gr.Blocks(title="Invisible provenance watermark", analytics_enabled=False) as demo:
