@@ -14,9 +14,9 @@ from numpy.typing import NDArray
 from torch import Tensor
 from torch.nn import functional as F
 
+from marktrace.download import DEFAULT_WEIGHTS, find_weights
 from marktrace.invisible_model import ResNetUnet
 from marktrace.onnx import ProbabilityMask, export_mask_model
-from marktrace.provenance import DEFAULT_WEIGHTS
 
 
 def milliseconds(run: Callable[[Tensor], NDArray], sample: Tensor, repeats: int = 50) -> float:
@@ -39,10 +39,11 @@ def main() -> None:
     parser.add_argument("--threads", type=int, default=8)
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
-    calibration = json.loads(args.weights.with_suffix(".json").read_text())
+    weights, card = find_weights(args.weights)
+    calibration = json.loads(card.read_text())
     resolution = int(calibration["resolution"])
     model = ResNetUnet(imagenet=False)
-    model.load_state_dict(torch.load(args.weights, weights_only=True, map_location="cpu"))
+    model.load_state_dict(torch.load(weights, weights_only=True, map_location="cpu"))
     export_mask_model(model, args.output, resolution)
     pytorch = ProbabilityMask(model).eval()
     options = ort.SessionOptions()

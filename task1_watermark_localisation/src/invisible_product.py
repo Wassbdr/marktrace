@@ -10,8 +10,9 @@ import torch
 from numpy.typing import NDArray
 from PIL import Image
 
+from marktrace.download import DEFAULT_WEIGHTS
 from marktrace.invisible_model import ResNetUnet
-from marktrace.provenance import DEFAULT_WEIGHTS, Family, Gates, recover_local
+from marktrace.provenance import Family, Gates, recover_local
 from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_data import DEV, HELD_OUT, MAIN, EditConfig, make_invisible_scene

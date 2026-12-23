@@ -7,8 +7,8 @@ from pathlib import Path
 import torch
 from torch import Tensor, nn
 
+from marktrace.download import DEFAULT_WEIGHTS, find_weights
 from marktrace.invisible_model import ResNetUnet
-from marktrace.provenance import DEFAULT_WEIGHTS
 
 
 class ProbabilityMask(nn.Module):
@@ -37,13 +37,12 @@ def main() -> None:
     args = parser.parse_args()
     torch.set_num_threads(min(8, torch.get_num_threads()))
     try:
-        if not args.weights.is_file():
-            raise FileNotFoundError(f"Missing weights at {args.weights}. Run `make weights` or pass --weights.")
+        weights, card = find_weights(args.weights)
         model = ResNetUnet(imagenet=False)
-        model.load_state_dict(torch.load(args.weights, map_location="cpu", weights_only=True))
+        model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
         resolution = args.resolution
         if resolution is None:
-            resolution = int(json.loads(args.weights.with_suffix(".json").read_text())["resolution"])
+            resolution = int(json.loads(card.read_text())["resolution"])
         export_mask_model(model, args.output, resolution)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.error(str(exc))

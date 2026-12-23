@@ -19,8 +19,9 @@ from numpy.typing import NDArray
 from PIL import Image
 
 from marktrace import ProvenanceDetector
+from marktrace.download import DEFAULT_WEIGHTS
 from marktrace.localize import CELLS, crop_cells
-from marktrace.provenance import DEFAULT_WEIGHTS, GRID, grid_boxes
+from marktrace.provenance import GRID, grid_boxes
 from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_data import HELD_OUT, REGIMES, make_invisible_scene, photo, pool

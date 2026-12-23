@@ -1,8 +1,9 @@
 # Where these weights come from
 
-`trustmark.pt` is the marktrace localizer: a U-Net whose encoder started from the decoder of Adobe's TrustMark Q and was
-then trained by `make weights` on edits of CC0 photos. `trustmark.json` holds its confidence gates, how it did on
-unseen photos and the SHA-256 of the weights. Both are under the [MIT License](../../LICENSE) of this repository.
+`trustmark.pt`, attached to the release `detector-weights-1`, is the marktrace localizer: a U-Net whose encoder
+started from the decoder of Adobe's TrustMark Q and was then trained by `make weights` on edits of CC0 photos.
+`trustmark.json` holds its confidence gates, how it did on unseen photos and the SHA-256 of the weights. Both are
+under the [MIT License](../../LICENSE) of this repository.
 
 The TrustMark model it starts from is distributed under these terms:
 
