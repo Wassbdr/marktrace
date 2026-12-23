@@ -1,7 +1,8 @@
-"""marktrace against Adobe's trustmark package on edited images, with the message unknown to every method.
+"""marktrace against Adobe's trustmark package, with the message unknown to every method.
 
-The protocol was written before any result. Scenes are the held-out ones that `make weights` reports on: photos
-never used for training, with stronger JPEG, crops and resampling. Half carry a TrustMark message, half do not.
+The protocol was written before any result. Two series, each in a fixed order until its time is up:
+edited scenes, the held-out ones that `make weights` reports on, half of them without a mark; then whole photos
+that nobody edited, with and without a mark, for false alarms and speed.
 """
 
 import argparse
@@ -22,7 +23,7 @@ from marktrace.localize import CELLS, crop_cells
 from marktrace.provenance import DEFAULT_WEIGHTS, GRID, grid_boxes
 from marktrace.trustmark import TrustMarkAdapter
 
-from .invisible_data import HELD_OUT, REGIMES, make_invisible_scene
+from .invisible_data import HELD_OUT, REGIMES, make_invisible_scene, photo, pool
 from .invisible_product import EccEmbedder
 from .metric import miou_image
 
@@ -39,6 +40,22 @@ def union(boxes: list[tuple[float, float, float, float]]) -> Mask:
     for x0, y0, x1, y1 in boxes:
         mask[round(y0 * CELLS):round(y1 * CELLS), round(x0 * CELLS):round(x1 * CELLS)] = True
     return mask
+
+
+def share_windows(adapter: TrustMarkAdapter) -> Callable[[], None]:
+    """Decode each crop once per image: marktrace and the window search read the same ones. Returns the reset."""
+    plain = adapter.recover_all
+    seen: dict = {}
+
+    def recover_all(images: list[Image.Image]) -> list:
+        keys = [(image.size, hash(image.tobytes())) for image in images]
+        new = {key: image for key, image in zip(keys, images) if key not in seen}
+        if new:
+            seen.update(zip(new, plain(list(new.values()))))
+        return [seen[key] for key in keys]
+
+    adapter.recover_all = recover_all  # type: ignore[method-assign]
+    return seen.clear
 
 
 def methods(detector: ProvenanceDetector, adapter: TrustMarkAdapter) -> dict[str, Method]:
@@ -63,18 +80,19 @@ def methods(detector: ProvenanceDetector, adapter: TrustMarkAdapter) -> dict[str
     def boxes(image: Image.Image) -> list[tuple[float, float, float, float]]:
         return [tuple(box) for box in official.localize(image, return_all=True) or []]
 
-    def confirmed(image: Image.Image) -> Mask:
+    def readable(image: Image.Image, box: tuple[float, float, float, float]) -> bool:
         width, height = image.size
-        return union([box for box in boxes(image) if official.subimage_decode(image.crop((
-            int(box[0] * width), int(box[1] * height), max(int(box[0] * width) + 1, int(box[2] * width)),
-            max(int(box[1] * height) + 1, int(box[3] * height)))), "binary")[1]])
+        left, top = int(box[0] * width), int(box[1] * height)
+        crop = image.crop((left, top, max(left + 1, int(box[2] * width)), max(top + 1, int(box[3] * height))))
+        return bool(official.subimage_decode(crop, "binary")[1])
 
     return {
         "marktrace": lambda image: np.asarray(detector.predict(image).mask) > 0,
         "trustmark, whole image": lambda image: np.full((CELLS, CELLS), valid(image)),
         f"trustmark, {len(grid_boxes())} windows": windows,
         "trustmark, box detector": lambda image: union(boxes(image)),
-        "trustmark, box detector and valid message": confirmed,
+        "trustmark, box detector and valid message":
+            lambda image: union([box for box in boxes(image) if readable(image, box)]),
         "Empty mask": lambda image: np.zeros((CELLS, CELLS), dtype=bool),
     }
 
@@ -87,21 +105,50 @@ def interval(values: list[float], draws: int = 2000) -> tuple[float, float, floa
     return float(data.mean()), float(low), float(high)
 
 
-def measure(tools: dict[str, Method], adapter: TrustMarkAdapter, count: int) -> list[dict]:
-    rows = []
-    for marked in (True, False):
-        embedder = EccEmbedder(adapter, marked)
-        for index in range(count):
-            scene = make_invisible_scene(embedder, SEED, index, HELD_OUT)
-            target = scene.mask if marked else np.zeros_like(scene.mask)
-            row: dict = {"marked": marked, "index": index, "regime": scene.regime, "methods": {}}
-            for name, method in tools.items():
-                start = perf_counter()
-                mask = method(scene.image)
-                row["methods"][name] = {"miou": miou_image(mask, target), "found": bool(mask.any()),
-                                        "seconds": perf_counter() - start}
-            rows.append(row)
-            print(json.dumps(row), flush=True)
+def score(tools: dict[str, Method], image: Image.Image, target: Mask) -> dict:
+    row = {}
+    for name, method in tools.items():
+        start = perf_counter()
+        mask = method(image)
+        row[name] = {"miou": miou_image(mask, target), "found": bool(mask.any()),
+                     "seconds": round(perf_counter() - start, 3)}
+    return row
+
+
+def edited(tools: dict[str, Method], adapter: TrustMarkAdapter, count: int, budget: float,
+           forget: Callable[[], None]) -> list[dict]:
+    """Scenes in order, with and without a mark, until a full round of the three edits no longer fits in the budget."""
+    rows: list[dict] = []
+    start = perf_counter()
+    for first in range(0, count, len(REGIMES)):
+        spent = perf_counter() - start
+        if first and spent * (first + len(REGIMES)) / first > budget:
+            break
+        for index in range(first, first + len(REGIMES)):
+            for marked in (True, False):
+                scene = make_invisible_scene(EccEmbedder(adapter, marked), SEED, index, HELD_OUT)
+                target = scene.mask if marked else np.zeros_like(scene.mask)
+                forget()
+                rows.append({"marked": marked, "index": index, "regime": scene.regime,
+                             "methods": score(tools, scene.image, target)})
+                print(json.dumps(rows[-1]), flush=True)
+    return rows
+
+
+def whole(tools: dict[str, Method], adapter: TrustMarkAdapter, count: int, budget: float) -> list[dict]:
+    """Untouched photos at their own size, in the order of the manifest, without a mark and then with one."""
+    rows: list[dict] = []
+    start = perf_counter()
+    for index, name in enumerate(pool("held-out")[:count]):
+        spent = perf_counter() - start
+        if index and spent * (index + 1) / index > budget:
+            break
+        message = np.random.default_rng(np.random.SeedSequence((SEED, index))).integers(0, 2, 61, dtype=np.uint8)
+        for marked in (False, True):
+            image = EccEmbedder(adapter, marked).embed(photo(name), message)
+            rows.append({"marked": marked, "photo": name, "size": image.size,
+                         "methods": score(tools, image, np.full((CELLS, CELLS), marked))})
+            print(json.dumps(rows[-1]), flush=True)
     return rows
 
 
@@ -110,37 +157,55 @@ def cell(values: list[float]) -> str:
     return f"{mean:.4f} [{low:.4f}, {high:.4f}]"
 
 
-def report(rows: list[dict], count: int, threads: int) -> str:
+def split(rows: list[dict], name: str) -> tuple[list[dict], list[dict]]:
+    marked, clean = ([row["methods"][name] for row in rows if row["marked"] is wanted] for wanted in (True, False))
+    return marked, clean
+
+
+def report(scenes: list[dict], photos: list[dict], threads: int) -> str:
     cpu = next((line.split(":")[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                 if line.startswith("model name")), platform.processor())
+    names = list(scenes[0]["methods"])
     lines = [
-        "# marktrace and the trustmark package on edited images", "",
+        "# marktrace and the trustmark package", "",
         "Regenerate with `make rivals`. Per-image results: [rivals.json](rivals.json).", "",
-        f"{count} edited images with a TrustMark Q message and {count} without, from photos never used for training",
-        f"(held-out setting, seed {SEED}). No method is told the message, nor whether there is one. The mask is scored",
-        "on 128 by 128 cells against the pixels where the mark was applied. Brackets are bootstrap 95% intervals over",
-        "images. An empty mask is right on an image without a mark, so the empty row is the score to beat.", "",
+        "No method is told the message, nor whether there is one. Masks are scored on 128 by 128 cells against the pixels",
+        "where the mark was applied. Photos were never used for training. Images come in a fixed order, as many as fit in",
+        "nine minutes for each table. Brackets are bootstrap 95% intervals over images.", "",
         f"trustmark {version('trustmark')}, torch {torch.__version__}, {cpu}, {threads} threads.", "",
-        "| Method | mIoU, marked images | mIoU, all images | Marked images where it finds something | "
-        "False alarms | Seconds per image |", "|---|---:|---:|---:|---:|---:|",
+        "## Edited images", "",
+        f"{len(scenes) // 2} edited images with a TrustMark Q message and the same {len(scenes) // 2} without (held-out",
+        f"setting, seed {SEED}). An empty mask is right on an image without a mark, so the empty row is the score to beat.",
+        "", "| Method | mIoU, marked images | mIoU, all images | Marked images where it finds something | False alarms |",
+        "|---|---:|---:|---:|---:|",
     ]
-    names = list(rows[0]["methods"])
     for name in names:
-        values = [(row, row["methods"][name]) for row in rows]
-        marked = [value for row, value in values if row["marked"]]
-        clean = [value for row, value in values if not row["marked"]]
-        lines.append(f"| {name} | {cell([v['miou'] for v in marked])} | {cell([v['miou'] for _, v in values])} | "
-                     f"{sum(v['found'] for v in marked)}/{len(marked)} | {sum(v['found'] for v in clean)}/{len(clean)} | "
-                     f"{np.median([v['seconds'] for _, v in values]):.2f} |")
+        marked, clean = split(scenes, name)
+        lines.append(f"| {name} | {cell([v['miou'] for v in marked])} | {cell([v['miou'] for v in marked + clean])} | "
+                     f"{sum(v['found'] for v in marked)}/{len(marked)} | {sum(v['found'] for v in clean)}/{len(clean)} |")
     lines += ["", "mIoU on marked images, by edit:", "", "| Method | " + " | ".join(REGIMES) + " |",
               "|---|" + "---:|" * len(REGIMES)]
     for name in names:
-        scores = [np.mean([row["methods"][name]["miou"] for row in rows if row["marked"] and row["regime"] == regime])
+        scores = [np.mean([row["methods"][name]["miou"] for row in scenes if row["marked"] and row["regime"] == regime])
                   for regime in REGIMES]
         lines.append(f"| {name} | " + " | ".join(f"{score:.4f}" for score in scores) + " |")
+    lines += [
+        "", "## Whole photos that nobody edited", "",
+        f"{len(photos) // 2} photos at their own size, first without a mark, then with one over the whole photo.", "",
+        "| Method | False alarms | Marked photos found | mIoU, marked photos | Seconds, no mark (slowest) | "
+        "Seconds, marked (slowest) |", "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name in names:
+        marked, clean = split(photos, name)
+        seconds = [f"{np.median([v['seconds'] for v in rows]):.1f} ({max(v['seconds'] for v in rows):.1f})"
+                   for rows in (clean, marked)]
+        lines.append(f"| {name} | {sum(v['found'] for v in clean)}/{len(clean)} | "
+                     f"{sum(v['found'] for v in marked)}/{len(marked)} | {np.mean([v['miou'] for v in marked]):.4f} | "
+                     f"{seconds[0]} | {seconds[1]} |")
     grid = ", ".join(f"{edge}" for edge, _ in GRID)
     lines += [
-        "", "- `holes`: the whole image is marked, then a few areas are replaced. `rectangle` and `object`: a marked",
+        "", "## Methods", "",
+        "- `holes`: the whole image is marked, then a few areas are replaced. `rectangle` and `object`: a marked",
         "  piece is pasted into an image without a mark.",
         "- *whole image*: `TrustMark.decode`, then everything or nothing.",
         f"- *windows*: the same network and error correction on squares of {grid} cells, keeping those with a valid",
@@ -156,7 +221,8 @@ def report(rows: list[dict], count: int, threads: int) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=60, help="images with a mark, and as many without")
+    parser.add_argument("--count", type=int, default=60, help="most images per table, with a mark and without")
+    parser.add_argument("--budget", type=float, default=540, help="seconds per table")
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
     parser.add_argument("--out", type=Path, default=OUT)
@@ -166,9 +232,11 @@ def main() -> None:
     adapter = detector.families["trustmark"].decoder
     if not isinstance(adapter, TrustMarkAdapter):
         raise TypeError("This comparison needs TrustMark.")
-    rows = measure(methods(detector, adapter), adapter, args.count)
-    (args.out / "rivals.json").write_text(json.dumps(rows, indent=1) + "\n")
-    (args.out / "rivals.md").write_text(report(rows, args.count, args.threads))
+    tools = methods(detector, adapter)
+    photos = whole(tools, adapter, args.count, args.budget)
+    scenes = edited(tools, adapter, args.count, args.budget, share_windows(adapter))
+    (args.out / "rivals.json").write_text(json.dumps({"edited": scenes, "whole": photos}, indent=1) + "\n")
+    (args.out / "rivals.md").write_text(report(scenes, photos, args.threads))
     print((args.out / "rivals.md").read_text())
 
 
