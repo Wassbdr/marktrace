@@ -7,7 +7,6 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from app import overlay
 from PIL import Image
 from src.invisible_data import CELLS, SIZE, make_invisible_scene, photo, pool
 from src.invisible_product import EccEmbedder
@@ -49,7 +48,7 @@ def build_example() -> dict:
 
     EXAMPLE.parent.mkdir(parents=True, exist_ok=True)
     edited.save(EXAMPLE)
-    panels = (edited, target, overlay(edited, result.mask))
+    panels = (edited, target, result.overlay(edited))
     titles = ("Edited image", "Where the mark was applied", "Predicted regions")
     figure, axes = plt.subplots(1, 3, figsize=(12.8, 7.2), dpi=100, layout="constrained")
     for axis, title, panel in zip(axes, titles, panels):
