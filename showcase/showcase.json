@@ -20,9 +20,8 @@
     "caption": "Spliced example, seed 202615, index 0."
   },
   "reproduce": [
-    "python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'",
-    "make weights",
-    "marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png"
+    "python -m pip install . --extra-index-url https://download.pytorch.org/whl/cpu",
+    "marktrace-detect task1_watermark_localisation/examples/edited.png -o found/"
   ],
   "results": [
     {
@@ -57,7 +56,7 @@
     }
   ],
   "limits": [
-    "The shipped CLI packages the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
+    "The CLI handles TrustMark only and abstains unless a full-frame or local decode passes its gate.",
     "Full frames with small inpainted holes are the weakest regime on TrustMark and PixelSeal.",
     "An empty mask does not establish that a watermark is absent.",
     "Tasks 2 and 3 run on synthetic reproductions of their competition settings."
