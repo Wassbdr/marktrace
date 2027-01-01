@@ -22,7 +22,8 @@ jobs:
       - run: make lint
       - run: make test-task1
       - run: marktrace-detect task1_watermark_localisation/examples/edited.png --json | tee found.json
-      - run: grep -q '"method": "trustmark"' found.json
+      - run: |
+          grep -q '"method": "trustmark"' found.json
       - run: marktrace-export --help
   task2:
     runs-on: ubuntu-latest
