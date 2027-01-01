@@ -20,28 +20,26 @@
     "caption": "Spliced example, seed 202615, index 0."
   },
   "reproduce": [
-    "python -m pip install -r benchmarks/requirements.txt -e '.[onnx]'",
-    "make weights",
-    "marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png",
-    "make bench"
+    "python -m pip install . --extra-index-url https://download.pytorch.org/whl/cpu",
+    "marktrace-detect task1_watermark_localisation/examples/edited.png -o found/"
   ],
   "results": [
     {
       "label": "Task 1: blind mIoU on unseen CC0 photos, TrustMark + WAM + PixelSeal pooled",
       "value": "0.5960 [0.5622, 0.6321] vs 0.4749 (native decoders)",
-      "command": "make bench",
+      "command": "See benchmarks/README.md",
       "setup": "One model, three seeds, 450 held-out scenes, 128 px, bootstrap 95% interval"
     },
     {
       "label": "Task 1: unknown-message decode acceptance on held-out (full frame / with local windows)",
       "value": "4/60 / 13/60",
       "command": "make weights",
-      "setup": "Gates fit on dev; held-out false accepts: 1"
+      "setup": "Gates fit on dev; held-out false accepts: 0"
     },
     {
       "label": "Task 1: U-Net CPU latency (PyTorch / ONNX Runtime)",
       "value": "21.62 / 9.99 ms per image",
-      "command": "make weights",
+      "command": "See benchmarks/README.md",
       "setup": "Batch 1, 128 px, Intel(R) Xeon(R) Processor, 8 threads"
     },
     {
@@ -58,11 +56,11 @@
     }
   ],
   "limits": [
-    "The shipped CLI packages the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
+    "The CLI handles TrustMark only and abstains unless a full-frame or local decode passes its gate.",
     "Full frames with small inpainted holes are the weakest regime on TrustMark and PixelSeal.",
     "An empty mask does not establish that a watermark is absent.",
     "Tasks 2 and 3 run on synthetic reproductions of their competition settings."
   ],
-  "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the European AI Championship. Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
+  "role": "Led Task 1 (watermark localisation) end to end in a team of 3 that finished 1st overall of 44 at the Paris regional stage of the European AI Championship (https://luma.com/iwlbokns). Tasks 2 and 3 were built by teammates; I later packaged the repository for CPU reproduction.",
   "repo": "https://github.com/Wassbdr/marktrace"
 }

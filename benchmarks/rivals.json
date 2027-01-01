@@ -1,0 +1,5246 @@
+{
+ "edited": [
+  {
+   "marked": true,
+   "index": 0,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.10906982421875,
+     "found": false,
+     "seconds": 8.736
+    },
+    "trustmark, whole image": {
+     "miou": 0.10906982421875,
+     "found": false,
+     "seconds": 0.059
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.1888273908374961,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.3987384890466914,
+     "found": true,
+     "seconds": 1.133
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.10906982421875,
+     "found": false,
+     "seconds": 1.714
+    },
+    "Empty mask": {
+     "miou": 0.10906982421875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 0,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.703
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.147
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4453125,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.88
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.261
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 1,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.354827880859375,
+     "found": false,
+     "seconds": 9.459
+    },
+    "trustmark, whole image": {
+     "miou": 0.354827880859375,
+     "found": false,
+     "seconds": 0.112
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4082385319104168,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.8136328704848332,
+     "found": true,
+     "seconds": 0.879
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.354827880859375,
+     "found": false,
+     "seconds": 1.227
+    },
+    "Empty mask": {
+     "miou": 0.354827880859375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 1,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.389
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.102
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.306640625,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.32269287109375,
+     "found": true,
+     "seconds": 0.931
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.077
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 2,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.462799072265625,
+     "found": false,
+     "seconds": 7.622
+    },
+    "trustmark, whole image": {
+     "miou": 0.462799072265625,
+     "found": false,
+     "seconds": 0.052
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.38979338287340426,
+     "found": true,
+     "seconds": 0.007
+    },
+    "trustmark, box detector": {
+     "miou": 0.037200927734375,
+     "found": true,
+     "seconds": 0.663
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.462799072265625,
+     "found": false,
+     "seconds": 0.686
+    },
+    "Empty mask": {
+     "miou": 0.462799072265625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 2,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 7.106
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.05
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.40625,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.64
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.686
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 3,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.082916259765625,
+     "found": false,
+     "seconds": 7.231
+    },
+    "trustmark, whole image": {
+     "miou": 0.082916259765625,
+     "found": false,
+     "seconds": 0.098
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.1259065113312785,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.413177490234375,
+     "found": true,
+     "seconds": 0.756
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.082916259765625,
+     "found": false,
+     "seconds": 0.965
+    },
+    "Empty mask": {
+     "miou": 0.082916259765625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 3,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.371
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.062
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.34375,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 2.118
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.836
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 4,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.37109375,
+     "found": false,
+     "seconds": 11.265
+    },
+    "trustmark, whole image": {
+     "miou": 0.37109375,
+     "found": false,
+     "seconds": 0.086
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4925016122413085,
+     "found": true,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.9249246637417596,
+     "found": true,
+     "seconds": 1.229
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.37109375,
+     "found": false,
+     "seconds": 1.118
+    },
+    "Empty mask": {
+     "miou": 0.37109375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 4,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.601
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.059
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.46875,
+     "found": true,
+     "seconds": 0.008
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.73
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.83
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 5,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4610595703125,
+     "found": false,
+     "seconds": 8.785
+    },
+    "trustmark, whole image": {
+     "miou": 0.4610595703125,
+     "found": false,
+     "seconds": 0.064
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2811076239486517,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0389404296875,
+     "found": true,
+     "seconds": 0.778
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4610595703125,
+     "found": false,
+     "seconds": 0.823
+    },
+    "Empty mask": {
+     "miou": 0.4610595703125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 5,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.7
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.061
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.27734375,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.390899658203125,
+     "found": true,
+     "seconds": 0.74
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.863
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 6,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.147308349609375,
+     "found": false,
+     "seconds": 14.497
+    },
+    "trustmark, whole image": {
+     "miou": 0.147308349609375,
+     "found": false,
+     "seconds": 0.163
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.24798598344459977,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.3412675461755277,
+     "found": true,
+     "seconds": 1.172
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.3412675461755277,
+     "found": true,
+     "seconds": 1.306
+    },
+    "Empty mask": {
+     "miou": 0.147308349609375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 6,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 7.758
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.053
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3671875,
+     "found": true,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.736
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.81
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 7,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.813323686086993,
+     "found": true,
+     "seconds": 7.286
+    },
+    "trustmark, whole image": {
+     "miou": 0.402587890625,
+     "found": false,
+     "seconds": 0.062
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.7049330824410345,
+     "found": true,
+     "seconds": 0.008
+    },
+    "trustmark, box detector": {
+     "miou": 0.6729082491222975,
+     "found": true,
+     "seconds": 0.678
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.402587890625,
+     "found": false,
+     "seconds": 0.711
+    },
+    "Empty mask": {
+     "miou": 0.402587890625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 7,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 6.563
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.067
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4296875,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.876
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.882
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 8,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.455963134765625,
+     "found": false,
+     "seconds": 14.814
+    },
+    "trustmark, whole image": {
+     "miou": 0.455963134765625,
+     "found": false,
+     "seconds": 0.367
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5647578022880384,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.044036865234375,
+     "found": true,
+     "seconds": 0.968
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.455963134765625,
+     "found": false,
+     "seconds": 1.421
+    },
+    "Empty mask": {
+     "miou": 0.455963134765625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 8,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.789
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.07
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.41015625,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.817
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.888
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 9,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.18914794921875,
+     "found": false,
+     "seconds": 8.612
+    },
+    "trustmark, whole image": {
+     "miou": 0.18914794921875,
+     "found": false,
+     "seconds": 0.461
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.23521087892699716,
+     "found": true,
+     "seconds": 0.02
+    },
+    "trustmark, box detector": {
+     "miou": 0.31085205078125,
+     "found": true,
+     "seconds": 1.626
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.18914794921875,
+     "found": false,
+     "seconds": 1.321
+    },
+    "Empty mask": {
+     "miou": 0.18914794921875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 9,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 15.388
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.37
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.28515625,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.145
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.214
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 10,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.350494384765625,
+     "found": false,
+     "seconds": 14.126
+    },
+    "trustmark, whole image": {
+     "miou": 0.350494384765625,
+     "found": false,
+     "seconds": 0.231
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.38060506325265275,
+     "found": true,
+     "seconds": 0.017
+    },
+    "trustmark, box detector": {
+     "miou": 0.9704875064579099,
+     "found": true,
+     "seconds": 1.259
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.9704875064579099,
+     "found": true,
+     "seconds": 2.034
+    },
+    "Empty mask": {
+     "miou": 0.350494384765625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 10,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.906
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.26
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.30517578125,
+     "found": true,
+     "seconds": 0.017
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.1
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.574
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 11,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4461669921875,
+     "found": false,
+     "seconds": 12.896
+    },
+    "trustmark, whole image": {
+     "miou": 0.4461669921875,
+     "found": false,
+     "seconds": 0.076
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.6415760263275323,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.6583130602384941,
+     "found": true,
+     "seconds": 0.791
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4461669921875,
+     "found": false,
+     "seconds": 1.06
+    },
+    "Empty mask": {
+     "miou": 0.4461669921875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 11,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.418
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.154
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.375,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.42584228515625,
+     "found": true,
+     "seconds": 1.13
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.286
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 12,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.107452392578125,
+     "found": false,
+     "seconds": 10.705
+    },
+    "trustmark, whole image": {
+     "miou": 0.107452392578125,
+     "found": false,
+     "seconds": 0.18
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.20988702692221953,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.365509033203125,
+     "found": true,
+     "seconds": 1.365
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.107452392578125,
+     "found": false,
+     "seconds": 1.521
+    },
+    "Empty mask": {
+     "miou": 0.107452392578125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 12,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.466
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.459
+    },
+    "trustmark, 142 windows": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.351
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.332
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 13,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.36114501953125,
+     "found": false,
+     "seconds": 8.487
+    },
+    "trustmark, whole image": {
+     "miou": 0.36114501953125,
+     "found": false,
+     "seconds": 1.67
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.45797994631477834,
+     "found": true,
+     "seconds": 0.023
+    },
+    "trustmark, box detector": {
+     "miou": 0.13885498046875,
+     "found": true,
+     "seconds": 3.318
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.36114501953125,
+     "found": false,
+     "seconds": 2.542
+    },
+    "Empty mask": {
+     "miou": 0.36114501953125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 13,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 13.283
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.09
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4375,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.884
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.066
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 14,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.437103271484375,
+     "found": false,
+     "seconds": 9.241
+    },
+    "trustmark, whole image": {
+     "miou": 0.437103271484375,
+     "found": false,
+     "seconds": 0.069
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.354251802454678,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.6568114218672353,
+     "found": true,
+     "seconds": 0.839
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.437103271484375,
+     "found": false,
+     "seconds": 1.134
+    },
+    "Empty mask": {
+     "miou": 0.437103271484375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 14,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.126
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.226
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4296875,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.947
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.982
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 15,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.165679931640625,
+     "found": false,
+     "seconds": 9.257
+    },
+    "trustmark, whole image": {
+     "miou": 0.165679931640625,
+     "found": false,
+     "seconds": 0.063
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.25494179444247844,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.334320068359375,
+     "found": true,
+     "seconds": 0.879
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.165679931640625,
+     "found": false,
+     "seconds": 0.958
+    },
+    "Empty mask": {
+     "miou": 0.165679931640625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 15,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.428
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.088
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3984375,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.971
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.725
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 16,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.37310791015625,
+     "found": false,
+     "seconds": 13.707
+    },
+    "trustmark, whole image": {
+     "miou": 0.37310791015625,
+     "found": false,
+     "seconds": 0.216
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5186491031621561,
+     "found": true,
+     "seconds": 0.017
+    },
+    "trustmark, box detector": {
+     "miou": 0.12689208984375,
+     "found": true,
+     "seconds": 1.439
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.37310791015625,
+     "found": false,
+     "seconds": 2.061
+    },
+    "Empty mask": {
+     "miou": 0.37310791015625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 16,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 12.318
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.102
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.375,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.078
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.25
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 17,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4495849609375,
+     "found": false,
+     "seconds": 14.783
+    },
+    "trustmark, whole image": {
+     "miou": 0.4495849609375,
+     "found": false,
+     "seconds": 0.195
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2799469027397072,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.6518556634814419,
+     "found": true,
+     "seconds": 1.378
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4495849609375,
+     "found": false,
+     "seconds": 1.502
+    },
+    "Empty mask": {
+     "miou": 0.4495849609375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 17,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.184
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.239
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2119140625,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.073
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.406
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 18,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.143951416015625,
+     "found": false,
+     "seconds": 10.614
+    },
+    "trustmark, whole image": {
+     "miou": 0.143951416015625,
+     "found": false,
+     "seconds": 0.281
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.19743263752732063,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.348236083984375,
+     "found": true,
+     "seconds": 1.161
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.143951416015625,
+     "found": false,
+     "seconds": 1.457
+    },
+    "Empty mask": {
+     "miou": 0.143951416015625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 18,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.442
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.209
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.19140625,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.035
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.289
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 19,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.36712646484375,
+     "found": false,
+     "seconds": 9.254
+    },
+    "trustmark, whole image": {
+     "miou": 0.36712646484375,
+     "found": false,
+     "seconds": 0.264
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.35076065326965905,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.791829155312898,
+     "found": true,
+     "seconds": 1.062
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.36712646484375,
+     "found": false,
+     "seconds": 1.45
+    },
+    "Empty mask": {
+     "miou": 0.36712646484375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 19,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.231
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.119
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.30859375,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.333160400390625,
+     "found": true,
+     "seconds": 1.049
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.962
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 20,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.460205078125,
+     "found": false,
+     "seconds": 9.525
+    },
+    "trustmark, whole image": {
+     "miou": 0.460205078125,
+     "found": false,
+     "seconds": 0.089
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4083870591413695,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.4688914069772977,
+     "found": true,
+     "seconds": 1.222
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.460205078125,
+     "found": false,
+     "seconds": 1.445
+    },
+    "Empty mask": {
+     "miou": 0.460205078125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 20,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.368
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.159
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.27734375,
+     "found": true,
+     "seconds": 0.017
+    },
+    "trustmark, box detector": {
+     "miou": 0.37109375,
+     "found": true,
+     "seconds": 1.163
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.059
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 21,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.089385986328125,
+     "found": false,
+     "seconds": 10.427
+    },
+    "trustmark, whole image": {
+     "miou": 0.089385986328125,
+     "found": false,
+     "seconds": 0.067
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.11544091794282303,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.406707763671875,
+     "found": true,
+     "seconds": 0.831
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.089385986328125,
+     "found": false,
+     "seconds": 1.843
+    },
+    "Empty mask": {
+     "miou": 0.089385986328125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 21,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.111
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.062
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.314453125,
+     "found": true,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.755
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.833
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 22,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.406036376953125,
+     "found": false,
+     "seconds": 7.012
+    },
+    "trustmark, whole image": {
+     "miou": 0.406036376953125,
+     "found": false,
+     "seconds": 0.054
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5272888178041291,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.5508487703176137,
+     "found": true,
+     "seconds": 0.722
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.406036376953125,
+     "found": false,
+     "seconds": 0.766
+    },
+    "Empty mask": {
+     "miou": 0.406036376953125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 22,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.311
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.489
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3359375,
+     "found": true,
+     "seconds": 0.024
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.042
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.064
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 23,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4400634765625,
+     "found": false,
+     "seconds": 10.593
+    },
+    "trustmark, whole image": {
+     "miou": 0.4400634765625,
+     "found": false,
+     "seconds": 0.05
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3750129771298373,
+     "found": true,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.6297132911768198,
+     "found": true,
+     "seconds": 0.68
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4400634765625,
+     "found": false,
+     "seconds": 0.809
+    },
+    "Empty mask": {
+     "miou": 0.4400634765625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 23,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 7.272
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.069
+    },
+    "trustmark, 142 windows": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.383453369140625,
+     "found": true,
+     "seconds": 0.738
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.773
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 24,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.442535400390625,
+     "found": true,
+     "seconds": 0.22
+    },
+    "trustmark, whole image": {
+     "miou": 0.442535400390625,
+     "found": true,
+     "seconds": 0.057
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.26570626354872934,
+     "found": true,
+     "seconds": 7.029
+    },
+    "trustmark, box detector": {
+     "miou": 0.4223270200470466,
+     "found": true,
+     "seconds": 1.019
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4223270200470466,
+     "found": true,
+     "seconds": 1.07
+    },
+    "Empty mask": {
+     "miou": 0.057464599609375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 24,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 7.59
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.056
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.376953125,
+     "found": true,
+     "seconds": 0.009
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.67
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.839
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 25,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.361083984375,
+     "found": false,
+     "seconds": 7.931
+    },
+    "trustmark, whole image": {
+     "miou": 0.361083984375,
+     "found": false,
+     "seconds": 0.092
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.37956388074711367,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.8630481385224056,
+     "found": true,
+     "seconds": 0.738
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.361083984375,
+     "found": false,
+     "seconds": 1.307
+    },
+    "Empty mask": {
+     "miou": 0.361083984375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 25,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.091
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.226
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3671875,
+     "found": true,
+     "seconds": 0.018
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.109
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.378
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 26,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.457275390625,
+     "found": false,
+     "seconds": 9.768
+    },
+    "trustmark, whole image": {
+     "miou": 0.457275390625,
+     "found": false,
+     "seconds": 0.228
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.507746981930282,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.6161000591862749,
+     "found": true,
+     "seconds": 1.035
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.457275390625,
+     "found": false,
+     "seconds": 1.026
+    },
+    "Empty mask": {
+     "miou": 0.457275390625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 26,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.86
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.345
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.375,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.203
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.23
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 27,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.08282470703125,
+     "found": false,
+     "seconds": 11.243
+    },
+    "trustmark, whole image": {
+     "miou": 0.08282470703125,
+     "found": false,
+     "seconds": 0.108
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.13692162888168102,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.41326904296875,
+     "found": true,
+     "seconds": 0.899
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.08282470703125,
+     "found": false,
+     "seconds": 1.14
+    },
+    "Empty mask": {
+     "miou": 0.08282470703125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 27,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.27
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.064
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.29052734375,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.036
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.118
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 28,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.7987179387985822,
+     "found": true,
+     "seconds": 14.225
+    },
+    "trustmark, whole image": {
+     "miou": 0.352630615234375,
+     "found": false,
+     "seconds": 0.131
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2741711543140829,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.8955786352258506,
+     "found": true,
+     "seconds": 1.063
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.8955786352258506,
+     "found": true,
+     "seconds": 1.042
+    },
+    "Empty mask": {
+     "miou": 0.352630615234375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 28,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.656
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.107
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.34375,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.061
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.992
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 29,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.449981689453125,
+     "found": false,
+     "seconds": 9.655
+    },
+    "trustmark, whole image": {
+     "miou": 0.449981689453125,
+     "found": false,
+     "seconds": 0.086
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3955238918326532,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.6555656382671629,
+     "found": true,
+     "seconds": 0.952
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.449981689453125,
+     "found": false,
+     "seconds": 1.323
+    },
+    "Empty mask": {
+     "miou": 0.449981689453125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 29,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.353
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.094
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.34375,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.271
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.345
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 30,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.116943359375,
+     "found": false,
+     "seconds": 10.063
+    },
+    "trustmark, whole image": {
+     "miou": 0.116943359375,
+     "found": false,
+     "seconds": 0.113
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.17391590249278865,
+     "found": true,
+     "seconds": 0.017
+    },
+    "trustmark, box detector": {
+     "miou": 0.383056640625,
+     "found": true,
+     "seconds": 0.904
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.116943359375,
+     "found": false,
+     "seconds": 1.159
+    },
+    "Empty mask": {
+     "miou": 0.116943359375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 30,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.628
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.27
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.26953125,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.361572265625,
+     "found": true,
+     "seconds": 1.088
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.08
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 31,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.776267939742029,
+     "found": true,
+     "seconds": 9.995
+    },
+    "trustmark, whole image": {
+     "miou": 0.3419189453125,
+     "found": false,
+     "seconds": 0.17
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4728272349795987,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.8786002399061466,
+     "found": true,
+     "seconds": 1.102
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.8786002399061466,
+     "found": true,
+     "seconds": 1.19
+    },
+    "Empty mask": {
+     "miou": 0.3419189453125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 31,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.603
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.148
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.46875,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.173
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.105
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 32,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.46435546875,
+     "found": false,
+     "seconds": 9.679
+    },
+    "trustmark, whole image": {
+     "miou": 0.46435546875,
+     "found": false,
+     "seconds": 0.15
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.33683864284131193,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.5324452182359336,
+     "found": true,
+     "seconds": 1.092
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.46435546875,
+     "found": false,
+     "seconds": 1.162
+    },
+    "Empty mask": {
+     "miou": 0.46435546875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 32,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.868
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.08
+    },
+    "trustmark, 142 windows": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.147
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.438
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 33,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.435821533203125,
+     "found": true,
+     "seconds": 0.267
+    },
+    "trustmark, whole image": {
+     "miou": 0.435821533203125,
+     "found": true,
+     "seconds": 0.103
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2999178711424201,
+     "found": true,
+     "seconds": 9.551
+    },
+    "trustmark, box detector": {
+     "miou": 0.435821533203125,
+     "found": true,
+     "seconds": 1.049
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.435821533203125,
+     "found": true,
+     "seconds": 1.455
+    },
+    "Empty mask": {
+     "miou": 0.064178466796875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 33,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.025
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.145
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.296875,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.147
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.139
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 34,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.8698679054524714,
+     "found": true,
+     "seconds": 12.769
+    },
+    "trustmark, whole image": {
+     "miou": 0.363128662109375,
+     "found": false,
+     "seconds": 0.178
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4648866633984639,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.9695947042871725,
+     "found": true,
+     "seconds": 1.036
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.9695947042871725,
+     "found": true,
+     "seconds": 1.22
+    },
+    "Empty mask": {
+     "miou": 0.363128662109375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 34,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.989
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.136
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.39501953125,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.961
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.181
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 35,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.447418212890625,
+     "found": false,
+     "seconds": 10.729
+    },
+    "trustmark, whole image": {
+     "miou": 0.447418212890625,
+     "found": false,
+     "seconds": 0.128
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2769772020439712,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.7094122853658433,
+     "found": true,
+     "seconds": 0.878
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.447418212890625,
+     "found": false,
+     "seconds": 1.02
+    },
+    "Empty mask": {
+     "miou": 0.447418212890625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 35,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.639
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.102
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.34375,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.074
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.056
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 36,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.118988037109375,
+     "found": false,
+     "seconds": 10.118
+    },
+    "trustmark, whole image": {
+     "miou": 0.118988037109375,
+     "found": false,
+     "seconds": 0.082
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2998104671074109,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.377105712890625,
+     "found": true,
+     "seconds": 1.081
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.118988037109375,
+     "found": false,
+     "seconds": 1.624
+    },
+    "Empty mask": {
+     "miou": 0.118988037109375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 36,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.502
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.159
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.25,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.889
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.545
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 37,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.36517333984375,
+     "found": false,
+     "seconds": 10.57
+    },
+    "trustmark, whole image": {
+     "miou": 0.36517333984375,
+     "found": false,
+     "seconds": 0.134
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.41390621241891956,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.8141148048286005,
+     "found": true,
+     "seconds": 1.814
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.36517333984375,
+     "found": false,
+     "seconds": 1.424
+    },
+    "Empty mask": {
+     "miou": 0.36517333984375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 37,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 13.61
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.594
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.31640625,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.402587890625,
+     "found": true,
+     "seconds": 1.346
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.018
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 38,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.7014136062292929,
+     "found": true,
+     "seconds": 10.315
+    },
+    "trustmark, whole image": {
+     "miou": 0.43292236328125,
+     "found": false,
+     "seconds": 0.41
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4163152288551009,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.6694661670616265,
+     "found": true,
+     "seconds": 1.101
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.43292236328125,
+     "found": false,
+     "seconds": 1.227
+    },
+    "Empty mask": {
+     "miou": 0.43292236328125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 38,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 18.218
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.679
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.287109375,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.33740234375,
+     "found": true,
+     "seconds": 1.879
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.028
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 39,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.076568603515625,
+     "found": false,
+     "seconds": 11.376
+    },
+    "trustmark, whole image": {
+     "miou": 0.076568603515625,
+     "found": false,
+     "seconds": 0.092
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.11620560449579395,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.40789794921875,
+     "found": true,
+     "seconds": 0.916
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.076568603515625,
+     "found": false,
+     "seconds": 0.872
+    },
+    "Empty mask": {
+     "miou": 0.076568603515625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 39,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.093
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.066
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.35546875,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.367828369140625,
+     "found": true,
+     "seconds": 0.776
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.041
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 40,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.7841832372369273,
+     "found": true,
+     "seconds": 11.371
+    },
+    "trustmark, whole image": {
+     "miou": 0.34466552734375,
+     "found": false,
+     "seconds": 0.137
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.49166441710878367,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.9170646345855332,
+     "found": true,
+     "seconds": 2.156
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.34466552734375,
+     "found": false,
+     "seconds": 2.109
+    },
+    "Empty mask": {
+     "miou": 0.34466552734375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 40,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 12.834
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.172
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3095703125,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.871
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.943
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 41,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.453948974609375,
+     "found": false,
+     "seconds": 9.697
+    },
+    "trustmark, whole image": {
+     "miou": 0.453948974609375,
+     "found": false,
+     "seconds": 0.13
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.24416464114341546,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.6178881496042018,
+     "found": true,
+     "seconds": 0.91
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.453948974609375,
+     "found": false,
+     "seconds": 2.852
+    },
+    "Empty mask": {
+     "miou": 0.453948974609375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 41,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.056
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.253
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.1865234375,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.029
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.188
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 42,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.459320068359375,
+     "found": true,
+     "seconds": 0.264
+    },
+    "trustmark, whole image": {
+     "miou": 0.459320068359375,
+     "found": true,
+     "seconds": 0.088
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.099945068359375,
+     "found": true,
+     "seconds": 9.125
+    },
+    "trustmark, box detector": {
+     "miou": 0.459320068359375,
+     "found": true,
+     "seconds": 1.283
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.459320068359375,
+     "found": true,
+     "seconds": 0.975
+    },
+    "Empty mask": {
+     "miou": 0.040679931640625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 42,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.645
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.133
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.296875,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.40936279296875,
+     "found": true,
+     "seconds": 1.079
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.886
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 43,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.8606534404247943,
+     "found": true,
+     "seconds": 12.843
+    },
+    "trustmark, whole image": {
+     "miou": 0.35687255859375,
+     "found": false,
+     "seconds": 0.629
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5594918650021756,
+     "found": true,
+     "seconds": 0.018
+    },
+    "trustmark, box detector": {
+     "miou": 0.8713364666942349,
+     "found": true,
+     "seconds": 2.721
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.35687255859375,
+     "found": false,
+     "seconds": 2.044
+    },
+    "Empty mask": {
+     "miou": 0.35687255859375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 43,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.877
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.46
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.228515625,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.306
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.521
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 44,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.44317626953125,
+     "found": false,
+     "seconds": 17.892
+    },
+    "trustmark, whole image": {
+     "miou": 0.44317626953125,
+     "found": false,
+     "seconds": 1.292
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5324371205784599,
+     "found": true,
+     "seconds": 0.023
+    },
+    "trustmark, box detector": {
+     "miou": 0.7052199390443643,
+     "found": true,
+     "seconds": 3.406
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.44317626953125,
+     "found": false,
+     "seconds": 1.747
+    },
+    "Empty mask": {
+     "miou": 0.44317626953125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 44,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.1
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.31
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.28955078125,
+     "found": true,
+     "seconds": 0.016
+    },
+    "trustmark, box detector": {
+     "miou": 0.4150390625,
+     "found": true,
+     "seconds": 1.305
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.681
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 45,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.111572265625,
+     "found": false,
+     "seconds": 14.063
+    },
+    "trustmark, whole image": {
+     "miou": 0.111572265625,
+     "found": false,
+     "seconds": 0.099
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.23726140323278327,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.35369873046875,
+     "found": true,
+     "seconds": 1.484
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.111572265625,
+     "found": false,
+     "seconds": 1.768
+    },
+    "Empty mask": {
+     "miou": 0.111572265625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 45,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.934
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.691
+    },
+    "trustmark, 142 windows": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.028
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 2.608
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.844
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 46,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.7120449031383425,
+     "found": true,
+     "seconds": 17.035
+    },
+    "trustmark, whole image": {
+     "miou": 0.354736328125,
+     "found": false,
+     "seconds": 0.364
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.5887593736739337,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.7951529202602996,
+     "found": true,
+     "seconds": 1.704
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.354736328125,
+     "found": false,
+     "seconds": 1.801
+    },
+    "Empty mask": {
+     "miou": 0.354736328125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 46,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 17.212
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.419
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.265625,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.619
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.007
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 47,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4578857421875,
+     "found": false,
+     "seconds": 17.335
+    },
+    "trustmark, whole image": {
+     "miou": 0.4578857421875,
+     "found": false,
+     "seconds": 0.203
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3746433704168024,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.6033784447931481,
+     "found": true,
+     "seconds": 1.698
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4578857421875,
+     "found": false,
+     "seconds": 1.307
+    },
+    "Empty mask": {
+     "miou": 0.4578857421875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 47,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 13.389
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.183
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3515625,
+     "found": true,
+     "seconds": 0.022
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.418
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.575
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 48,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.128448486328125,
+     "found": false,
+     "seconds": 11.471
+    },
+    "trustmark, whole image": {
+     "miou": 0.128448486328125,
+     "found": false,
+     "seconds": 0.254
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.21774820518810534,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.352203369140625,
+     "found": true,
+     "seconds": 0.929
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.128448486328125,
+     "found": false,
+     "seconds": 1.468
+    },
+    "Empty mask": {
+     "miou": 0.128448486328125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 48,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.804
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.152
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3984375,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.158
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.124
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 49,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.4044189453125,
+     "found": false,
+     "seconds": 11.639
+    },
+    "trustmark, whole image": {
+     "miou": 0.4044189453125,
+     "found": false,
+     "seconds": 0.21
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3223876953125,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0955810546875,
+     "found": true,
+     "seconds": 1.08
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4044189453125,
+     "found": false,
+     "seconds": 1.935
+    },
+    "Empty mask": {
+     "miou": 0.4044189453125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 49,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 15.704
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.165
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.232421875,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.908
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.474
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 50,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.450897216796875,
+     "found": false,
+     "seconds": 13.005
+    },
+    "trustmark, whole image": {
+     "miou": 0.450897216796875,
+     "found": false,
+     "seconds": 0.124
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.380584716796875,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 0.6625019031942063,
+     "found": true,
+     "seconds": 1.516
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.450897216796875,
+     "found": false,
+     "seconds": 1.192
+    },
+    "Empty mask": {
+     "miou": 0.450897216796875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 50,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 15.612
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.327
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.38671875,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 2.193
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.372
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 51,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.450225830078125,
+     "found": true,
+     "seconds": 0.416
+    },
+    "trustmark, whole image": {
+     "miou": 0.450225830078125,
+     "found": true,
+     "seconds": 0.272
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.23788200686035602,
+     "found": true,
+     "seconds": 17.241
+    },
+    "trustmark, box detector": {
+     "miou": 0.446319580078125,
+     "found": true,
+     "seconds": 1.391
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.446319580078125,
+     "found": true,
+     "seconds": 1.07
+    },
+    "Empty mask": {
+     "miou": 0.049774169921875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 51,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.832
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.067
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.33984375,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.807
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.898
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 52,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.36737060546875,
+     "found": false,
+     "seconds": 11.369
+    },
+    "trustmark, whole image": {
+     "miou": 0.36737060546875,
+     "found": false,
+     "seconds": 0.139
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.33940779505397883,
+     "found": true,
+     "seconds": 0.016
+    },
+    "trustmark, box detector": {
+     "miou": 0.5923351932132099,
+     "found": true,
+     "seconds": 1.577
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.36737060546875,
+     "found": false,
+     "seconds": 1.059
+    },
+    "Empty mask": {
+     "miou": 0.36737060546875,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 52,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.052
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.087
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.46875,
+     "found": true,
+     "seconds": 0.011
+    },
+    "trustmark, box detector": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.867
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.3
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 53,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.462677001953125,
+     "found": false,
+     "seconds": 8.629
+    },
+    "trustmark, whole image": {
+     "miou": 0.462677001953125,
+     "found": false,
+     "seconds": 0.067
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.400177001953125,
+     "found": true,
+     "seconds": 0.01
+    },
+    "trustmark, box detector": {
+     "miou": 0.38839509672682465,
+     "found": true,
+     "seconds": 0.752
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.462677001953125,
+     "found": false,
+     "seconds": 0.887
+    },
+    "Empty mask": {
+     "miou": 0.462677001953125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 53,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.613
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.148
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3603515625,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.2857666015625,
+     "found": true,
+     "seconds": 1.594
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.074
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 54,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.128814697265625,
+     "found": false,
+     "seconds": 12.268
+    },
+    "trustmark, whole image": {
+     "miou": 0.128814697265625,
+     "found": false,
+     "seconds": 0.144
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.21846122981070087,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.351654052734375,
+     "found": true,
+     "seconds": 1.104
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.128814697265625,
+     "found": false,
+     "seconds": 2.902
+    },
+    "Empty mask": {
+     "miou": 0.128814697265625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 54,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 16.924
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 6.637
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3359375,
+     "found": true,
+     "seconds": 0.048
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 2.478
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.16
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 55,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.34210205078125,
+     "found": false,
+     "seconds": 22.518
+    },
+    "trustmark, whole image": {
+     "miou": 0.34210205078125,
+     "found": false,
+     "seconds": 0.153
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.31133260366001686,
+     "found": true,
+     "seconds": 0.016
+    },
+    "trustmark, box detector": {
+     "miou": 0.9514808416319764,
+     "found": true,
+     "seconds": 1.524
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.9514808416319764,
+     "found": true,
+     "seconds": 4.297
+    },
+    "Empty mask": {
+     "miou": 0.34210205078125,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 55,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 41.237
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 6.663
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.22802734375,
+     "found": true,
+     "seconds": 0.052
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 4.562
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.782
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 56,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.462493896484375,
+     "found": false,
+     "seconds": 47.837
+    },
+    "trustmark, whole image": {
+     "miou": 0.462493896484375,
+     "found": false,
+     "seconds": 4.215
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3699628653424418,
+     "found": true,
+     "seconds": 0.054
+    },
+    "trustmark, box detector": {
+     "miou": 0.037506103515625,
+     "found": true,
+     "seconds": 5.384
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.462493896484375,
+     "found": false,
+     "seconds": 3.957
+    },
+    "Empty mask": {
+     "miou": 0.462493896484375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 56,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 25.38
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.381
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.34326171875,
+     "found": true,
+     "seconds": 0.013
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.701
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.308
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 57,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 0.0960693359375,
+     "found": false,
+     "seconds": 28.48
+    },
+    "trustmark, whole image": {
+     "miou": 0.0960693359375,
+     "found": false,
+     "seconds": 1.134
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.33418463795545056,
+     "found": true,
+     "seconds": 0.021
+    },
+    "trustmark, box detector": {
+     "miou": 0.388427734375,
+     "found": true,
+     "seconds": 8.641
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.0960693359375,
+     "found": false,
+     "seconds": 11.392
+    },
+    "Empty mask": {
+     "miou": 0.0960693359375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 57,
+   "regime": "holes",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 24.663
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.142
+    },
+    "trustmark, 142 windows": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.899
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.358
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 58,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 0.7980256483486504,
+     "found": true,
+     "seconds": 23.602
+    },
+    "trustmark, whole image": {
+     "miou": 0.4095458984375,
+     "found": false,
+     "seconds": 0.337
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.6065473054342918,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.9263173302107728,
+     "found": true,
+     "seconds": 1.867
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4095458984375,
+     "found": false,
+     "seconds": 1.388
+    },
+    "Empty mask": {
+     "miou": 0.4095458984375,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 58,
+   "regime": "rectangle",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 22.747
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.133
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2646484375,
+     "found": true,
+     "seconds": 0.012
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.218
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.516
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "index": 59,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 0.444000244140625,
+     "found": false,
+     "seconds": 23.37
+    },
+    "trustmark, whole image": {
+     "miou": 0.444000244140625,
+     "found": false,
+     "seconds": 0.619
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.38339166506974115,
+     "found": true,
+     "seconds": 0.014
+    },
+    "trustmark, box detector": {
+     "miou": 0.7803417413547572,
+     "found": true,
+     "seconds": 1.978
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.444000244140625,
+     "found": false,
+     "seconds": 2.595
+    },
+    "Empty mask": {
+     "miou": 0.444000244140625,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "index": 59,
+   "regime": "object",
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 14.306
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.23
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.375,
+     "found": true,
+     "seconds": 0.015
+    },
+    "trustmark, box detector": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 1.307
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.044
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  }
+ ],
+ "whole": [
+  {
+   "marked": false,
+   "photo": "26244423",
+   "size": [
+    960,
+    638
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 22.631
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.214
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.36865234375,
+     "found": true,
+     "seconds": 7.977
+    },
+    "trustmark, box detector": {
+     "miou": 0.292266845703125,
+     "found": true,
+     "seconds": 1.79
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.591
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "26244423",
+   "size": [
+    960,
+    638
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.375
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.073
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.25341796875,
+     "found": true,
+     "seconds": 8.912
+    },
+    "trustmark, box detector": {
+     "miou": 0.46527099609375,
+     "found": true,
+     "seconds": 2.049
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.46527099609375,
+     "found": true,
+     "seconds": 2.09
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "27767338",
+   "size": [
+    960,
+    1443
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 11.972
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.181
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3046875,
+     "found": true,
+     "seconds": 20.967
+    },
+    "trustmark, box detector": {
+     "miou": 0.274932861328125,
+     "found": true,
+     "seconds": 7.377
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 4.367
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "27767338",
+   "size": [
+    960,
+    1443
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.615
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.068
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.09375,
+     "found": true,
+     "seconds": 9.318
+    },
+    "trustmark, box detector": {
+     "miou": 0.277740478515625,
+     "found": true,
+     "seconds": 8.588
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.049591064453125,
+     "found": true,
+     "seconds": 4.498
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "30179670",
+   "size": [
+    960,
+    638
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.823
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.08
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.248046875,
+     "found": true,
+     "seconds": 14.881
+    },
+    "trustmark, box detector": {
+     "miou": 0.07281494140625,
+     "found": true,
+     "seconds": 2.154
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.218
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "30179670",
+   "size": [
+    960,
+    638
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.381
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.079
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.21044921875,
+     "found": true,
+     "seconds": 9.965
+    },
+    "trustmark, box detector": {
+     "miou": 0.48828125,
+     "found": true,
+     "seconds": 4.639
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.48828125,
+     "found": true,
+     "seconds": 3.236
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "39148138",
+   "size": [
+    960,
+    615
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 15.461
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.162
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3984375,
+     "found": true,
+     "seconds": 11.764
+    },
+    "trustmark, box detector": {
+     "miou": 0.381683349609375,
+     "found": true,
+     "seconds": 2.354
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.683
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "39148138",
+   "size": [
+    960,
+    615
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 1.955
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.123
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.03125,
+     "found": true,
+     "seconds": 12.544
+    },
+    "trustmark, box detector": {
+     "miou": 0.453125,
+     "found": true,
+     "seconds": 2.97
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.453125,
+     "found": true,
+     "seconds": 3.563
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "46279660",
+   "size": [
+    960,
+    573
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 10.908
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.094
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.32275390625,
+     "found": true,
+     "seconds": 12.021
+    },
+    "trustmark, box detector": {
+     "miou": 0.401458740234375,
+     "found": true,
+     "seconds": 5.228
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.723
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "46279660",
+   "size": [
+    960,
+    573
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.396
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.07
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3193359375,
+     "found": true,
+     "seconds": 11.79
+    },
+    "trustmark, box detector": {
+     "miou": 0.445709228515625,
+     "found": true,
+     "seconds": 1.974
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.445709228515625,
+     "found": true,
+     "seconds": 2.518
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "46646340",
+   "size": [
+    960,
+    640
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 21.769
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.989
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4140625,
+     "found": true,
+     "seconds": 12.684
+    },
+    "trustmark, box detector": {
+     "miou": 0.25555419921875,
+     "found": true,
+     "seconds": 3.102
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.184
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "46646340",
+   "size": [
+    960,
+    640
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.952
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.173
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.15625,
+     "found": true,
+     "seconds": 10.991
+    },
+    "trustmark, box detector": {
+     "miou": 0.4765625,
+     "found": true,
+     "seconds": 2.039
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4765625,
+     "found": true,
+     "seconds": 8.078
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "51439135",
+   "size": [
+    960,
+    643
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 12.585
+    },
+    "trustmark, whole image": {
+     "miou": 0.0,
+     "found": true,
+     "seconds": 0.407
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3642578125,
+     "found": true,
+     "seconds": 8.733
+    },
+    "trustmark, box detector": {
+     "miou": 0.279510498046875,
+     "found": true,
+     "seconds": 2.739
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.45257568359375,
+     "found": true,
+     "seconds": 2.934
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "51439135",
+   "size": [
+    960,
+    643
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.9
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.196
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.0703125,
+     "found": true,
+     "seconds": 8.518
+    },
+    "trustmark, box detector": {
+     "miou": 0.46875,
+     "found": true,
+     "seconds": 1.768
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.46875,
+     "found": true,
+     "seconds": 1.905
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "51439850",
+   "size": [
+    960,
+    1440
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.135
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.072
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.3125,
+     "found": true,
+     "seconds": 9.176
+    },
+    "trustmark, box detector": {
+     "miou": 0.3916015625,
+     "found": true,
+     "seconds": 3.647
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 3.891
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "51439850",
+   "size": [
+    960,
+    1440
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.304
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.108
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.125,
+     "found": true,
+     "seconds": 11.883
+    },
+    "trustmark, box detector": {
+     "miou": 0.4765625,
+     "found": true,
+     "seconds": 5.966
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.4765625,
+     "found": true,
+     "seconds": 5.6
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.001
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "55945660",
+   "size": [
+    960,
+    781
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 9.711
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.479
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.2529296875,
+     "found": true,
+     "seconds": 8.225
+    },
+    "trustmark, box detector": {
+     "miou": 0.280120849609375,
+     "found": true,
+     "seconds": 2.155
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 2.539
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "55945660",
+   "size": [
+    960,
+    781
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.221
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.081
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.1982421875,
+     "found": true,
+     "seconds": 7.27
+    },
+    "trustmark, box detector": {
+     "miou": 0.461669921875,
+     "found": true,
+     "seconds": 1.865
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.461669921875,
+     "found": true,
+     "seconds": 2.078
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": false,
+   "photo": "57672008",
+   "size": [
+    960,
+    367
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 8.172
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.12
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.4375,
+     "found": true,
+     "seconds": 7.129
+    },
+    "trustmark, box detector": {
+     "miou": 0.02435302734375,
+     "found": true,
+     "seconds": 1.075
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 1.165
+    },
+    "Empty mask": {
+     "miou": 1.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  },
+  {
+   "marked": true,
+   "photo": "57672008",
+   "size": [
+    960,
+    367
+   ],
+   "methods": {
+    "marktrace": {
+     "miou": 0.19140625,
+     "found": true,
+     "seconds": 0.425
+    },
+    "trustmark, whole image": {
+     "miou": 1.0,
+     "found": true,
+     "seconds": 0.054
+    },
+    "trustmark, 142 windows": {
+     "miou": 0.171875,
+     "found": true,
+     "seconds": 7.637
+    },
+    "trustmark, box detector": {
+     "miou": 0.332305908203125,
+     "found": true,
+     "seconds": 1.102
+    },
+    "trustmark, box detector and valid message": {
+     "miou": 0.194549560546875,
+     "found": true,
+     "seconds": 1.173
+    },
+    "Empty mask": {
+     "miou": 0.0,
+     "found": false,
+     "seconds": 0.0
+    }
+   }
+  }
+ ]
+}

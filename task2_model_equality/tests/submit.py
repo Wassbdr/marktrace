@@ -24,7 +24,7 @@ if '--at' in sys.argv:
 key = os.environ['HACKATHON_API_KEY']; b = uuid.uuid4().hex
 body = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="{name}.csv"\r\nContent-Type: text/csv\r\n\r\n{csv}\r\n--{b}--\r\n').encode()
 for attempt in range(4):
-    req = urllib.request.Request(os.environ.get('HACKATHON_BASE', 'http://34.147.229.55') + '/submit/33-model-equality', data=body, headers={'X-API-Key': key, 'Content-Type': f'multipart/form-data; boundary={b}'})
+    req = urllib.request.Request(os.environ['HACKATHON_BASE'] + '/submit/33-model-equality', data=body, headers={'X-API-Key': key, 'Content-Type': f'multipart/form-data; boundary={b}'})
     try:
         with urllib.request.urlopen(req, timeout=600) as r: st, txt = r.status, r.read().decode()
     except urllib.error.HTTPError as e: st, txt = e.code, e.read().decode()

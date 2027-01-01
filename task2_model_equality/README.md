@@ -1,5 +1,7 @@
 # Task 2: model equality
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 33 black-box LLM endpoints (`ep-01` to `ep-33`): text in, text out, at most 100 answers per endpoint, no logprobs,
 sampling settings ignored. Decide which endpoints share a base model (family) and which serve exactly the same model.
 Disguises keep the model identity (system prompt, persona, watermark, decoding). Traps change it (fp8 quantisation,
@@ -9,7 +11,7 @@ LoRA adapters at different strengths). Score: MCC over the 528 pairs, 10 % famil
 **Final score (hidden 70 %): 1.0000**, 1st, tied with three other teams.
 
 
-## Run it from a clean clone (synthetic bench, CPU, about 1 minute)
+## Run it from a clean clone (synthetic bench, CPU)
 
 The real endpoints and checkpoints are gone, so [simlab/](simlab/) rebuilds the problem with toy language models:
 3 seeded bigram "base models", 11 endpoints each (6 disguises: plain, replaced system prompt, persona, temperature,
@@ -24,14 +26,17 @@ python -m simlab.run --seeds 0 1 2 3 4        # -> results/simlab.json, results/
 python -m pytest -q tests
 ```
 
+The run rewrites the tracked chart, which can change with the Matplotlib version; undo with `git checkout -- results/simlab_family_comparison.png`.
+
 | Synthetic bench (5 seeds, 33 endpoints each) | Value |
 |---|---|
 | Family MCC | **1.000** on every seed |
-| Same-model MCC | 0.882 mean (1.000, 0.931, 0.931, 0.863, 0.714) |
+| Same-model MCC | 0.882 mean (seeds 0 to 4: 0.7142, 1.0000, 0.9238, 0.9238, 0.8473) |
 | Task score (10 % family + 90 % model) | **0.894** mean |
 
-Setup: seeds 0-4, numpy only, 8-core CPU, about 8 s per seed. Errors are mostly the weakest adapter dose (0.2) read as the
-base and disguises left unresolved; they are listed per endpoint in `results/simlab.json`.
+Setup: seeds 0-4, numpy only, CPU. `make task2` took 2 min 46 s on a laptop with an AMD Ryzen 5 5600H (WSL). Of the 8 wrong endpoints over the five seeds, 4 are disguises or
+plain endpoints left unresolved, 3 are read as an adapter and 1 is the weakest adapter dose (0.2) read as the base. They
+are listed per endpoint in `results/simlab.json`.
 
 ![family comparison](results/simlab_family_comparison.png)
 
@@ -104,6 +109,7 @@ a diagnosis per endpoint and a confidence per pair out. Its run on all our answe
 
 ```
 export HACKATHON_API_KEY=...            # never committed
+export HACKATHON_BASE=...               # address of the organisers' server, not stored here
 python tests/collect.py answers.jsonl 16            # collection (resumable)
 python pipeline/me_pipeline.py --config pipeline/config_scored.json --answers answers.jsonl --out out/
 python tests/submit.py NAME 'ep-a+ep-b;ep-c+ep-d'   # groups, everything else is its own model

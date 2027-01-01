@@ -5,10 +5,10 @@ INVISIBLE_WORK ?= work/round4
 TRUSTMARK_STEM := $(INVISIBLE_WORK)/trustmark-decoder-128-0-1600
 
 .DEFAULT_GOAL := help
-.PHONY: help install photos corpus test test-task1 lint bench weights task2 task3 showcase
+.PHONY: help install photos corpus test test-task1 lint bench rivals weights task2 task3 showcase
 
 help:
-	@printf '%s\n' 'install test lint photos corpus bench weights task2 task3 showcase'
+	@printf '%s\n' 'install test lint photos corpus bench rivals weights task2 task3 showcase'
 
 install:
 	$(PYTHON) -m pip install -r benchmarks/requirements.txt -e '.[app,onnx,dev,showcase]'
@@ -33,6 +33,9 @@ corpus: photos
 
 bench:
 	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_bench --work "$(INVISIBLE_WORK)" $(BENCH_ARGS)
+
+rivals: photos
+	cd task1_watermark_localisation && $(PYTHON) -m src.invisible_rivals $(BENCH_ARGS)
 
 weights:
 	cd task1_watermark_localisation && { ls "$(INVISIBLE_WORK)"/trustmark-held-out-*.npz > /dev/null 2>&1 || $(MAKE) -C .. corpus PYTHON='$(PYTHON)'; }

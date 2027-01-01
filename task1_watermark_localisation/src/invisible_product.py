@@ -1,9 +1,8 @@
-"""Calibrate unknown-message TrustMark recovery and prepare the product artifact."""
+"""Calibrate unknown-message TrustMark recovery and write the weights and the card that the package ships."""
 
 import argparse
 import hashlib
 import json
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -11,8 +10,9 @@ import torch
 from numpy.typing import NDArray
 from PIL import Image
 
+from marktrace.download import DEFAULT_WEIGHTS
 from marktrace.invisible_model import ResNetUnet
-from marktrace.provenance import DEFAULT_WEIGHTS, Family, Gates, recover_local
+from marktrace.provenance import Family, Gates, recover_local
 from marktrace.trustmark import TrustMarkAdapter
 
 from .invisible_data import DEV, HELD_OUT, MAIN, EditConfig, make_invisible_scene
@@ -93,6 +93,14 @@ def calibrate(adapter: TrustMarkAdapter, model: Family, count: int = 60) -> dict
     return report
 
 
+def half(state: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+    """Convolutions in 16 bits: half the download, loaded back as 32-bit.
+
+    Normalisation statistics stay in 32 bits: some are so small that 16 bits would turn them into zeros.
+    """
+    return {name: value.half() if value.dim() > 1 else value for name, value in state.items()}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -107,19 +115,16 @@ def main() -> None:
     adapter = TrustMarkAdapter()
     gates = dict(zip(GATE_KEYS, stages[variant]["gates"]))
     model = ResNetUnet(imagenet=False).eval()
-    model.load_state_dict(torch.load(args.checkpoint, map_location="cpu", weights_only=True))
+    state = half(torch.load(args.checkpoint, map_location="cpu", weights_only=True))
+    model.load_state_dict(state)  # calibrated as shipped, after rounding
     calibration = calibrate(adapter, Family(model, adapter, Gates(confidence=1.01, **gates), args.resolution))
     if not calibration["dev"]["full_frame"]["accepted"]:
         raise SystemExit("No correctly recovered TrustMark messages passed calibration.")
     gates["confidence"] = calibration.pop("confidence")
     gates["local_confidence"] = calibration.pop("local_confidence")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(args.checkpoint, args.out)
-    digest = hashlib.sha256()
-    with args.out.open("rb") as weights:
-        for chunk in iter(lambda: weights.read(1024 * 1024), b""):
-            digest.update(chunk)
-    checksum = digest.hexdigest()
+    torch.save(state, args.out)
+    checksum = hashlib.sha256(args.out.read_bytes()).hexdigest()
     card = {"resolution": args.resolution, "gates": gates, "product_calibration": calibration,
             "variant": variant, "sha256": checksum}
     args.out.with_suffix(".json").write_text(json.dumps(card, indent=2) + "\n")

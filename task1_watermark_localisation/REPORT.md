@@ -1,6 +1,6 @@
 # Task 1: localisation after embedding
 
-Team Murmell, European championship, Paris, 21-22 Nov 2026. Numbers are 5-fold CV on the 510 train images,
+Team Murmell, [Paris regional stage of the European AI Championship](https://luma.com/iwlbokns), 21-22 Nov 2026. Numbers are 5-fold CV on the 510 train images,
 nested per stage, not end to end (section 5), unless stated; "public" is the public leaderboard (30 % of the test set).
 
 ## 1. Why localise

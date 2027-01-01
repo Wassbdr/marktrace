@@ -7,7 +7,6 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from app import overlay
 from PIL import Image
 from src.invisible_data import CELLS, SIZE, make_invisible_scene, photo, pool
 from src.invisible_product import EccEmbedder
@@ -49,7 +48,7 @@ def build_example() -> dict:
 
     EXAMPLE.parent.mkdir(parents=True, exist_ok=True)
     edited.save(EXAMPLE)
-    panels = (edited, target, overlay(edited, result.mask))
+    panels = (edited, target, result.overlay(edited))
     titles = ("Edited image", "Where the mark was applied", "Predicted regions")
     figure, axes = plt.subplots(1, 3, figsize=(12.8, 7.2), dpi=100, layout="constrained")
     for axis, title, panel in zip(axes, titles, panels):
@@ -65,30 +64,11 @@ def build_example() -> dict:
 
 
 def write_metadata(example: dict) -> None:
-    measured = json.loads((ROOT / "benchmarks/invisible.json").read_text())
-    prior = json.loads((SHOWCASE / "showcase.json").read_text())
-    data = {
-        "slug": "marktrace",
-        "title": "Marktrace: invisible watermark localisation",
-        "tagline": "Find the parts of an edited image that still carry an invisible provenance watermark.",
-        "problem": "An image may still carry bits of a watermark after splicing, inpainting, or cropping.",
-        "approach": "Turn the local bit logits of the TrustMark, WAM and PixelSeal decoders into evidence maps and fuse them with a U-Net.",
-        "stack": ["Python", "PyTorch", "ONNX Runtime", "Gradio", "Matplotlib", "ffmpeg"],
-        "demo": {"gif": "showcase/demo.gif", "mp4": "showcase/demo.mp4", "poster": "showcase/poster.png",
-                 "kind": "synthetic", "caption": f"Spliced example, seed {example['seed']}, index {example['index']}."},
-        "reproduce": ["python -m pip install -r benchmarks/requirements.txt -e .", "make weights",
-                      "marktrace-detect task1_watermark_localisation/examples/edited.png --method auto -o mask.png"],
-        "results": measured["showcase_results"] + prior["results"][-2:],
-        "limits": [
-            "The product ships the TrustMark path only and abstains unless a full-frame or local decode passes its gate.",
-            "Full frames with small holes are the weakest regime on TrustMark and PixelSeal.",
-            "An empty mask does not establish that a watermark is absent.",
-            "Tasks 2 and 3 simulate their competition settings.",
-        ],
-        "role": prior["role"],
-        "repo": "https://github.com/Wassbdr/marktrace",
-    }
-    (SHOWCASE / "showcase.json").write_text(json.dumps(data, indent=2) + "\n")
+    """Refresh the demo block only: the other fields of showcase.json are edited by hand."""
+    path = SHOWCASE / "showcase.json"
+    data = json.loads(path.read_text())
+    data["demo"]["caption"] = f"Spliced example, seed {example['seed']}, index {example['index']}."
+    path.write_text(json.dumps(data, indent=2) + "\n")
     print("Wrote edited example, showcase/poster.png and showcase/showcase.json")
 
 

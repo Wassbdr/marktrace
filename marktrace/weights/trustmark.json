@@ -1,0 +1,65 @@
+{
+  "resolution": 128,
+  "gates": {
+    "full_gate": 0.15,
+    "full_threshold": 0.25,
+    "small_threshold": 0.6,
+    "box_gate": 0.85,
+    "snap_gate": 1.01,
+    "confidence": 0.55,
+    "local_confidence": 0.84
+  },
+  "product_calibration": {
+    "scenes_per_class": 60,
+    "dev": {
+      "full_frame": {
+        "accepted": 20,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      },
+      "with_local_windows": {
+        "accepted": 25,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.4166666666666667,
+        "precision": 1.0
+      }
+    },
+    "hard": {
+      "full_frame": {
+        "accepted": 17,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.2833333333333333,
+        "precision": 1.0
+      },
+      "with_local_windows": {
+        "accepted": 19,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.31666666666666665,
+        "precision": 1.0
+      }
+    },
+    "held-out": {
+      "full_frame": {
+        "accepted": 4,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.06666666666666667,
+        "precision": 1.0
+      },
+      "with_local_windows": {
+        "accepted": 13,
+        "marked": 60,
+        "false_accepts": 0,
+        "recall": 0.21666666666666667,
+        "precision": 1.0
+      }
+    }
+  },
+  "variant": "boxes",
+  "sha256": "cf2d7621c046c884a93f60e7953894473e2e71276a3375f561627d4cf380636e"
+}

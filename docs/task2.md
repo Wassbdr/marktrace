@@ -1,9 +1,12 @@
 # Task 2: model equality
 
+Wassim Badraoui's teammates ran this task during the competition.
+
 Run `make task2` after installation, or `python -m simlab.run` from `task2_model_equality/`.
 The simulation groups 33 endpoints by shared base and exact model identity. It uses toy responses, not the
 competition API. It writes per-seed CSVs to `out/simlab/` and the summary and chart to `results/`.
 Use `--seeds`, `--out`, and `--results` to change the run.
+The chart is tracked and can change with the Matplotlib version; undo with `git checkout -- task2_model_equality/results/simlab_family_comparison.png`.
 
 ![Family likelihood and model comparisons](../task2_model_equality/results/simlab_family_comparison.png)
 

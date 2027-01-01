@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
-from marktrace.provenance import DEFAULT_WEIGHTS
+from marktrace.download import DEFAULT_WEIGHTS
 
 from .invisible_bench import fit_threshold
 from .invisible_corpus import SCORED, TRAIN, Corpus, load
@@ -220,7 +220,7 @@ def main() -> None:
                   f"the lowest correct decode above it on {gate['scenes_per_class']} marked and "
                   f"{gate['scenes_per_class']} unmarked dev scenes. A false "
                   "accept is a wrong message or any message from an unmarked scene. Recall is over marked scenes, "
-                  "precision over accepted decodes.",
+                  "precision over accepted decodes. These are the weights that the package ships.",
                   "| Split | Decoding | Accepted | False accepts | Recall | Precision |", "|---|---|---:|---:|---:|---:|"]
         for split in ("dev", "hard", "held-out"):
             for key, label in (("full_frame", "Full frame"), ("with_local_windows", "Full frame, then local windows")):

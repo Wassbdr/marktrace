@@ -1,5 +1,7 @@
 import csv
+import json
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,7 +12,7 @@ from src.invisible_bench import Data, EvidenceHead, fit_threshold, summarise
 from src.invisible_corpus import Corpus
 from src.invisible_data import DEV, HELD_OUT, MAIN, REGIMES, cell_mask, make_invisible_scene, pool
 from src.invisible_families import FAMILIES
-from src.invisible_product import fit_gate, gate_report
+from src.invisible_product import fit_gate, gate_report, half
 from src.metric import score
 
 from marktrace.cli import main
@@ -19,6 +21,7 @@ from marktrace.invisible_model import ResNetUnet
 from marktrace.localize import search_box
 from marktrace.onnx import ProbabilityMask, export_mask_model
 from marktrace.provenance import Family, Gates, Localisation, ProvenanceDetector, recover_local
+from marktrace.trustmark import TrustMarkAdapter
 
 
 class ConstantEmbedder:
@@ -231,31 +234,104 @@ def test_gate_report_counts_wrong_and_clean_decodes_against_precision():
                                             "precision": 2 / 3}
 
 
+def test_rounded_weights_load_back_as_the_same_mask():
+    torch.manual_seed(0)
+    model = ResNetUnet(imagenet=False).eval()
+    rounded = ResNetUnet(imagenet=False).eval()
+    model.encoder.bn1.running_var.fill_(1e-9)  # 16 bits would make it 0
+    state = half(model.state_dict())
+    assert state["mask.weight"].dtype == torch.float16 and state["encoder.bn1.running_var"].min() > 0
+    rounded.load_state_dict(state)
+    assert rounded.mask.weight.dtype == torch.float32
+    pixels = torch.rand(1, 3, 128, 128) * 2 - 1
+    with torch.inference_mode():
+        assert torch.allclose(model(pixels), rounded(pixels), atol=0.02)
+
+
 def test_product_gate_excludes_clean_calibration_decodes():
     assert fit_gate([0.6, 0.3, -1], [0.3, -1]) == (0.45, 1, 0)
     assert fit_gate([0.2, -1], [0.3]) == (1.01, 0, 0)
 
 
-@pytest.mark.parametrize(("confidence", "method", "expected"), [
-    (0.4, None, "no confident decode"), (0.8, "trustmark", "trustmark: full frame with edits"),
-])
-def test_cli_writes_mask_and_reports_decode(monkeypatch, tmp_path, capsys, confidence, method, expected):
-    class Stub:
-        def predict(self, image, selected):
-            assert selected == "auto"
-            regime = "full frame with edits" if method else "no confident decode"
-            return Localisation(Image.new("L", (128, 128), 255 if method else 0), method, regime, confidence)
+def test_message_is_read_back_as_its_author_wrote_it():
+    datalayer = pytest.importorskip("trustmark.datalayer")
+    ecc = datalayer.DataLayer(100, verbose=False, encoding_mode=1)
+    adapter = object.__new__(TrustMarkAdapter)
+    adapter.model = SimpleNamespace(ecc=ecc)
+    bits, text = adapter.read(ecc.encode_text(["mysecret"])[0].astype(np.uint8))
+    assert text == "mysecret" and len(bits) == 61
+    assert adapter.read(ecc.encode_binary(["1" * 61])[0].astype(np.uint8)) == ("1" * 61, None)
 
-    source = tmp_path / "edited.png"
-    output = tmp_path / "mask.png"
-    Image.new("RGB", (32, 40)).save(source)
-    monkeypatch.setattr(ProvenanceDetector, "load", lambda path: Stub())
-    monkeypatch.setattr(sys, "argv", ["marktrace-detect", str(source), "-o", str(output), "--threads", "1"])
+
+class StubDetector:
+    """A mark in the left quarter of images wider than tall, nothing in the others."""
+    def predict(self, image, method):
+        assert method == "auto"
+        mask = Image.new("L", (128, 128))
+        if image.width <= image.height:
+            return Localisation(mask, None, "no confident decode", None)
+        mask.paste(255, (0, 0, 32, 128))
+        return Localisation(mask, "trustmark", "local region", 0.8, "1010", "Hi")
+
+
+def detect(monkeypatch, *arguments):
+    monkeypatch.setattr(ProvenanceDetector, "load", lambda path: StubDetector())
+    monkeypatch.setattr(sys, "argv", ["marktrace-detect", *map(str, arguments), "--threads", "1"])
     main()
-    assert capsys.readouterr().out.strip() == expected
-    with Image.open(output) as mask:
-        assert mask.size == (128, 128)
-        assert (mask.getbbox() is not None) == (method is not None)
+
+
+@pytest.fixture
+def images(tmp_path):
+    Image.new("RGB", (400, 200)).save(tmp_path / "marked.png")
+    Image.new("RGB", (200, 400)).save(tmp_path / "plain.png")
+    return tmp_path
+
+
+def test_cli_says_what_it_found_and_where(monkeypatch, images, capsys):
+    detect(monkeypatch, images / "marked.png", images / "plain.png", "-o", images / "out")
+    marked, plain = capsys.readouterr().out.splitlines()
+    assert "trustmark mark in part of the image, 25.0% of its area, message 1010 ('Hi' as text)" in marked
+    assert "no readable mark" in plain and "does not prove" in plain
+    with Image.open(images / "out" / "marked-mask.png") as mask, Image.open(images / "plain.png") as source, \
+            Image.open(images / "out" / "plain-overlay.png") as untouched, \
+            Image.open(images / "out" / "marked-overlay.png") as overlay:
+        assert mask.getbbox() == (0, 0, 32, 128)
+        assert overlay.size == (400, 200)
+        assert overlay.getpixel((99, 100)) != (0, 0, 0) and overlay.getpixel((101, 100)) == (0, 0, 0)
+        assert untouched.tobytes() == source.tobytes()
+
+
+def test_cli_json_gives_pixels_of_the_original(monkeypatch, images, capsys):
+    detect(monkeypatch, images / "marked.png", images / "plain.png", "--json")
+    marked, plain = map(json.loads, capsys.readouterr().out.splitlines())
+    assert marked["found"] and marked["marked_area"] == 0.25 and marked["bounds_px"] == [0, 0, 100, 200]
+    assert marked["message"] == "1010" and marked["text"] == "Hi"
+    assert not plain["found"] and plain["bounds_px"] is None and plain["message"] is None
+
+
+def test_cli_one_bad_image_does_not_hide_the_others(monkeypatch, images, capsys):
+    (images / "broken.png").write_text("not an image")
+    with pytest.raises(SystemExit) as stop:
+        detect(monkeypatch, images / "missing.png", images / "broken.png", images / "marked.png")
+    out, err = capsys.readouterr()
+    assert stop.value.code == 2 and "marked.png: trustmark" in out
+    assert "not found" in err and "Cannot read image" in err and "Traceback" not in err
+
+
+@pytest.mark.parametrize(("names", "output", "hint"), [
+    (["marked.png", "plain.png"], "mask.png", "Give a folder instead"),
+    (["marked.png", "copy/marked.png"], "out", "overwrite each other"),
+])
+def test_cli_refuses_outputs_that_would_be_lost(monkeypatch, images, capsys, names, output, hint):
+    with pytest.raises(SystemExit) as stop:
+        detect(monkeypatch, *(images / name for name in names), "-o", images / output)
+    assert stop.value.code == 2 and hint in capsys.readouterr().err
+
+
+def test_cli_single_png_output_is_the_mask(monkeypatch, images):
+    detect(monkeypatch, images / "marked.png", "-o", images / "mask.png")
+    with Image.open(images / "mask.png") as mask:
+        assert mask.size == (128, 128) and mask.getbbox() == (0, 0, 32, 128)
 
 
 def test_onnx_export_keeps_rgb_normalization(tmp_path):
