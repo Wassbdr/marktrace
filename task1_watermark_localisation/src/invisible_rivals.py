@@ -171,7 +171,8 @@ def report(scenes: list[dict], photos: list[dict], threads: int) -> str:
         "# marktrace and the trustmark package", "",
         "Regenerate with `make rivals`. Per-image results: [rivals.json](rivals.json).", "",
         "No method is told the message, nor whether there is one. Masks are scored on 128 by 128 cells against the pixels",
-        "where the mark was applied. Photos were never used for training. Images come in a fixed order. Brackets are bootstrap 95% intervals over images.", "",
+        "where the mark was applied. Photos were never used for training. Images come in a fixed order. Brackets are",
+        "bootstrap 95% intervals over images.", "",
         f"trustmark {version('trustmark')}, torch {torch.__version__}, {cpu}, {threads} threads.", "",
         "## Edited images", "",
         f"{len(scenes) // 2} edited images with a TrustMark Q message and the same {len(scenes) // 2} without (held-out",
@@ -189,6 +190,12 @@ def report(scenes: list[dict], photos: list[dict], threads: int) -> str:
         scores = [np.mean([row["methods"][name]["miou"] for row in scenes if row["marked"] and row["regime"] == regime])
                   for regime in REGIMES]
         lines.append(f"| {name} | " + " | ".join(f"{score:.4f}" for score in scores) + " |")
+    lines += ["", "marktrace minus each method, on the same marked images. The difference is proven only when its interval",
+              "leaves out zero:", "", "| Method | Difference in mIoU |", "|---|---:|"]
+    ours = [row["methods"][names[0]]["miou"] for row in scenes if row["marked"]]
+    for name in names[1:]:
+        theirs = [value["miou"] for value in split(scenes, name)[0]]
+        lines.append(f"| {name} | {cell([a - b for a, b in zip(ours, theirs)])} |")
     lines += [
         "", "## Whole photos that nobody edited", "",
         f"{len(photos) // 2} photos at their own size, first without a mark, then with one over the whole photo.", "",
